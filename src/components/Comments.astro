@@ -89,7 +89,7 @@ import Icon from './Icon.astro';
       </div>
     </form>
 
-    <div class="reveal">
+    <div class="reveal min-w-0">
       <h3 class="font-display font-semibold text-sm uppercase tracking-wide text-muted">Що вже написали</h3>
       <div data-cm-list class="mt-4 space-y-4">
         {/* Порожній стан і стан помилки оформлені карткою, а не «голим»
@@ -135,7 +135,7 @@ import Icon from './Icon.astro';
 
     function renderCard(c: Comment): HTMLElement {
       const card = document.createElement('article');
-      card.className = 'rounded-card bg-surface border border-border p-5';
+      card.className = 'rounded-card bg-surface border border-border p-5 [overflow-wrap:anywhere]';
 
       const head = document.createElement('div');
       head.className = 'flex items-baseline justify-between gap-3';

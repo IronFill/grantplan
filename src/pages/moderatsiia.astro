@@ -1,0 +1,284 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+<Layout
+  title="Модерація коментарів | ГрантПлан"
+  description="Закрита сторінка власника сайту: перевірка й публікація коментарів."
+  path="/moderatsiia"
+  noindex
+>
+  <SiteHeader slot="header" />
+
+  <section class="pt-28 md:pt-36 pb-16 md:pb-24" data-mod>
+    <div class="container-site">
+      <h1 class="text-3xl sm:text-4xl">Модерація коментарів</h1>
+      <p class="mt-3 text-muted max-w-2xl">Закрита сторінка для власника сайту. Без токена тут нічого не видно.</p>
+
+      <form data-state="login" method="post" action="#" class="mt-8 max-w-md rounded-card-lg bg-surface border border-border p-5 md:p-6 grid gap-4" novalidate>
+        <label class="grid gap-1.5 text-sm">
+          <span class="text-muted">Токен модератора (COMMENTS_ADMIN_TOKEN)</span>
+          <input type="password" name="token" autocomplete="current-password" spellcheck="false" autocapitalize="off" required class="w-full rounded-xl bg-raised border border-border px-4 py-3 text-base focus:border-accent outline-none" />
+        </label>
+        <button type="submit" class="btn btn-primary">Увійти</button>
+        <p class="text-sm text-muted">Токен лишається в цій вкладці й зникає, щойно ви її закриєте.</p>
+      </form>
+
+      <div data-state="panel" hidden>
+        <div class="mt-8 flex flex-wrap items-center gap-2">
+          <button type="button" class="btn btn-primary" data-tab="pending" aria-pressed="true">На перевірці <span data-count="pending"></span></button>
+          <button type="button" class="btn btn-ghost" data-tab="published" aria-pressed="false">Опубліковані <span data-count="published"></span></button>
+          <span class="flex-1"></span>
+          <button type="button" class="btn btn-ghost" data-refresh>Оновити</button>
+          <button type="button" class="btn btn-ghost" data-logout>Вийти</button>
+        </div>
+        <div data-list class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4 max-w-3xl"></div>
+      </div>
+
+      <p class="mt-4 text-sm min-h-6 max-w-3xl" role="status" aria-live="polite" data-message></p>
+    </div>
+
+    <dialog data-viewer class="m-auto max-w-[96vw] max-h-[96vh] rounded-card-lg bg-surface border border-border p-3 backdrop:bg-black/70">
+      <img alt="Фото до коментаря" class="max-w-full max-h-[85vh] mx-auto rounded-xl" data-viewer-img />
+      <form method="dialog" class="mt-3 text-center"><button class="btn btn-ghost">Закрити</button></form>
+    </dialog>
+  </section>
+
+  <SiteFooter slot="footer" />
+</Layout>
+
+<script>
+  import {
+    MESSAGES, cleanToken, loadPending, loadPublished, approveComment, removeComment,
+    loadPendingPhoto, photoPath, formatWhen, formatSize,
+  } from '../lib/moderation.js';
+
+  const root = document.querySelector<HTMLElement>('[data-mod]')!;
+  const loginForm = root.querySelector<HTMLFormElement>('[data-state="login"]')!;
+  const panel = root.querySelector<HTMLElement>('[data-state="panel"]')!;
+  const list = root.querySelector<HTMLElement>('[data-list]')!;
+  const message = root.querySelector<HTMLElement>('[data-message]')!;
+  const viewer = root.querySelector<HTMLDialogElement>('[data-viewer]')!;
+  const viewerImg = root.querySelector<HTMLImageElement>('[data-viewer-img]')!;
+  const KEY = 'grantplan-mod-token';
+
+  let token = '';
+  let tab: 'pending' | 'published' = 'pending';
+  const counts: Record<string, number | null> = { pending: null, published: null };
+  let generation = 0; // відповіді застарілих запитів не перемальовують список
+
+  const say = (text: string, bad = false) => {
+    message.textContent = text;
+    message.className = 'mt-4 text-sm min-h-6 max-w-3xl ' + (bad ? 'text-accent' : 'text-muted');
+  };
+  const reasonText = (reason?: string) => (MESSAGES as Record<string, string>)[reason ?? 'server'] ?? MESSAGES.server;
+
+  const store = {
+    get: () => { try { return sessionStorage.getItem(KEY) || ''; } catch { return ''; } },
+    set: (v: string) => { try { sessionStorage.setItem(KEY, v); } catch { /* приватний режим */ } },
+    clear: () => { try { sessionStorage.removeItem(KEY); } catch { /* ignore */ } },
+  };
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function blobToDataUrl(blob: Blob): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function openViewer(src: string) {
+    viewerImg.src = src;
+    viewer.showModal();
+  }
+
+  function renderCounts() {
+    for (const key of ['pending', 'published']) {
+      const node = root.querySelector<HTMLElement>(`[data-count="${key}"]`)!;
+      node.textContent = counts[key] === null ? '' : `(${counts[key]})`;
+    }
+  }
+
+  function setTab(next: 'pending' | 'published') {
+    tab = next;
+    for (const btn of root.querySelectorAll<HTMLButtonElement>('[data-tab]')) {
+      const active = btn.dataset.tab === next;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.className = 'btn ' + (active ? 'btn-primary' : 'btn-ghost');
+    }
+  }
+
+  function photoGrid(c: any, mode: 'pending' | 'published'): HTMLElement | null {
+    if (!c.photos.length) return null;
+    const grid = el('div', 'flex flex-wrap gap-3');
+    for (const p of c.photos) {
+      const btn = el('button', 'block rounded-xl overflow-hidden border border-border bg-raised w-36 h-36 relative');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', `Відкрити фото ${p.n + 1}`);
+      const img = el('img', 'w-full h-full object-cover object-top');
+      img.alt = `Фото ${p.n + 1} до коментаря`;
+      img.loading = 'lazy';
+      btn.append(img);
+      const size = formatSize(p.size);
+      if (size) btn.append(el('span', 'absolute bottom-1 right-1 rounded bg-black/60 text-white text-xs px-1.5 py-0.5', size));
+      if (mode === 'published') {
+        const src = photoPath(c.id, p.n, false);
+        img.src = src;
+        btn.addEventListener('click', () => openViewer(src));
+      } else {
+        const gen = generation;
+        void loadPendingPhoto(token, c.id, p.n).then(async (res: any) => {
+          if (gen !== generation) return;
+          if (!res.ok) { btn.append(el('span', 'absolute inset-0 grid place-items-center text-xs text-muted p-2 text-center', 'Фото не завантажилось')); return; }
+          const url = await blobToDataUrl(res.blob);
+          img.src = url;
+          btn.addEventListener('click', () => openViewer(url));
+        });
+      }
+      grid.append(btn);
+    }
+    return grid;
+  }
+
+  function card(c: any, mode: 'pending' | 'published'): HTMLElement {
+    const art = el('article', 'min-w-0 rounded-card-lg bg-surface border border-border p-5 grid gap-3 [overflow-wrap:anywhere]');
+    const head = el('div', 'flex flex-wrap items-baseline gap-x-3 gap-y-1');
+    head.append(el('strong', 'text-lg font-display', c.name));
+    if (c.business) head.append(el('span', 'text-muted text-sm', c.business));
+    const when = formatWhen(c.createdAt);
+    if (when) head.append(el('span', 'text-muted text-sm', when));
+    art.append(head);
+
+    if (mode === 'pending' && c.email) {
+      const line = el('p', 'text-sm text-muted', 'Email (на сайті не показується): ');
+      const a = el('a', 'text-accent underline underline-offset-4', c.email);
+      a.href = `mailto:${encodeURIComponent(c.email).replace(/%40/g, '@')}`;
+      line.append(a);
+      art.append(line);
+    }
+    art.append(el('p', 'whitespace-pre-line', c.text));
+    const grid = photoGrid(c, mode);
+    if (grid) art.append(grid);
+
+    const actions = el('div', 'flex flex-wrap gap-3 pt-1');
+    const busy = (on: boolean) => { for (const b of actions.querySelectorAll('button')) b.disabled = on; };
+    if (mode === 'pending') {
+      const ok = el('button', 'btn btn-primary', 'Опублікувати');
+      ok.type = 'button';
+      ok.addEventListener('click', async () => {
+        busy(true); say('Публікуємо…');
+        const res: any = await approveComment(token, c.id);
+        if (res.ok) { say(`Опубліковано: ${c.name}. Коментар уже на сайті.`); await refresh(true); return; }
+        say(reasonText(res.reason), true);
+        if (res.reason === 'not_found') await refresh(true); else busy(false);
+      });
+      actions.append(ok);
+    }
+    const del = el('button', 'btn btn-ghost', 'Видалити');
+    del.type = 'button';
+    del.addEventListener('click', async () => {
+      const what = mode === 'pending' ? 'Видалити цей коментар разом з фото?' : 'Прибрати опублікований коментар із сайту разом з фото?';
+      if (!window.confirm(`${what}\n\n${c.name}\nДію не можна скасувати.`)) return;
+      busy(true); say('Видаляємо…');
+      const res: any = await removeComment(token, c.id);
+      if (res.ok) { say('Видалено.'); await refresh(true); return; }
+      say(reasonText(res.reason), true);
+      if (res.reason === 'not_found') await refresh(true); else busy(false);
+    });
+    actions.append(del);
+    art.append(actions);
+    return art;
+  }
+
+  function renderList(items: any[], mode: 'pending' | 'published') {
+    list.replaceChildren();
+    if (!items.length) {
+      list.append(el('p', 'rounded-card-lg border border-dashed border-border p-6 text-muted',
+        mode === 'pending' ? 'Нових коментарів немає.' : 'Опублікованих коментарів поки немає.'));
+      return;
+    }
+    for (const c of items) list.append(card(c, mode));
+  }
+
+  /** Перезавантажує обидва списки й показує поточну вкладку. keepMessage: не стирати повідомлення про щойно зроблену дію. */
+  async function refresh(keepMessage = false) {
+    const gen = ++generation;
+    if (!keepMessage) say('Завантажуємо…');
+    const [pending, published]: any[] = await Promise.all([loadPending(token), loadPublished()]);
+    if (gen !== generation) return;
+    if (!pending.ok) {
+      if (pending.reason === 'forbidden') { logout(); say(reasonText('forbidden'), true); return; }
+      say(reasonText(pending.reason), true);
+      return;
+    }
+    counts.pending = pending.comments.length;
+    counts.published = published.ok ? published.comments.length : null;
+    renderCounts();
+    renderList(tab === 'pending' ? pending.comments : published.ok ? published.comments : [], tab);
+    if (!published.ok && tab === 'published') say(reasonText(published.reason), true);
+    else if (!keepMessage) say('');
+    lastPublished = published.ok ? published.comments : [];
+    lastPending = pending.comments;
+  }
+  let lastPending: any[] = [];
+  let lastPublished: any[] = [];
+
+  function enter() {
+    loginForm.hidden = true;
+    panel.hidden = false;
+  }
+  function logout() {
+    token = '';
+    store.clear();
+    generation++;
+    panel.hidden = true;
+    loginForm.hidden = false;
+    list.replaceChildren();
+    counts.pending = counts.published = null;
+    renderCounts();
+    loginForm.querySelector<HTMLInputElement>('input[name="token"]')!.value = '';
+  }
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const clean = cleanToken(new FormData(loginForm).get('token'));
+    if (!clean.ok) { say(reasonText(clean.reason), true); return; }
+    token = clean.token!;
+    say('Перевіряємо…');
+    const res: any = await loadPending(token);
+    if (!res.ok) { token = ''; say(reasonText(res.reason), true); return; }
+    store.set(token);
+    enter();
+    setTab('pending');
+    await refresh();
+  });
+
+  for (const btn of root.querySelectorAll<HTMLButtonElement>('[data-tab]')) {
+    btn.addEventListener('click', () => {
+      setTab(btn.dataset.tab as 'pending' | 'published');
+      generation++;
+      renderList(tab === 'pending' ? lastPending : lastPublished, tab);
+      say('');
+    });
+  }
+  root.querySelector('[data-refresh]')!.addEventListener('click', () => void refresh());
+  root.querySelector('[data-logout]')!.addEventListener('click', () => { logout(); say('Ви вийшли.'); });
+  viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+
+  const saved = store.get();
+  if (saved) {
+    token = saved;
+    enter();
+    setTab('pending');
+    void refresh();
+  }
+</script>
