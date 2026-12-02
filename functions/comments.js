@@ -22,6 +22,18 @@
 //   GET    /comments?pending=1            — черга модерації (X-Admin-Token)
 //   POST   /comments?action=approve&id=…  — схвалити коментар (X-Admin-Token)
 //   DELETE /comments?id=…                 — видалити коментар (X-Admin-Token)
+//   GET    /comments?photo=<id>&n=<0-2>   — фото схваленого коментаря
+//   GET    /comments?photo=<id>&n=<0-2>&pending=1 — фото з черги модерації (X-Admin-Token)
+//
+// ФОТО (скріншоти). Форма надсилає multipart/form-data з полем `photos` (до трьох файлів), старий JSON без фото
+// теж працює. Перевірка файлів і ліміти — у src/lib/comment-images.js. Байти лежать окремими ключами
+// `img:<id>:<n>`, у самому коментарі лише метадані. Поки коментар на модерації, фото живуть із тим самим TTL,
+// а після схвалення переписуються без TTL.
+
+import {
+  IMAGE_LIMITS, PHOTO_ERROR_STATUS, parseCommentRequest, validateUpload, photoKey, photoMeta,
+  parsePhotoQuery, photoResponse, sendTelegramPhotos,
+} from '../src/lib/comment-images.js';
 
 const MAX_COMMENTS = 300;
 const NAME_MAX = 80;
@@ -74,7 +86,7 @@ async function checkRateLimit(env, request) {
   }
 }
 
-async function notifyTelegram(env, comment) {
+async function notifyTelegram(env, comment, images = []) {
   const token = env.TG_BOT_TOKEN;
   const chatId = env.TG_CHAT_ID;
   if (!token || !chatId) return;
@@ -85,6 +97,7 @@ async function notifyTelegram(env, comment) {
     comment.business ? `🏢 <b>Напрямок:</b> ${escapeHtml(comment.business)}` : '',
     `✉️ <b>Email:</b> ${escapeHtml(comment.email)}`,
     `📝 <b>Текст:</b> ${escapeHtml(comment.text)}`,
+    images.length ? `📷 <b>Фото:</b> ${images.length} (надсилаємо нижче)` : '',
     '',
     `<b>ID для схвалення:</b> <code>${escapeHtml(comment.id)}</code>`,
   ].filter(Boolean);
@@ -98,6 +111,7 @@ async function notifyTelegram(env, comment) {
   } catch (err) {
     console.error('Comment TG notify failed:', err);
   }
+  await sendTelegramPhotos(token, chatId, comment.id, images);
 }
 
 export async function onRequestGet(context) {
@@ -108,6 +122,23 @@ export async function onRequestGet(context) {
   }
 
   const url = new URL(request.url);
+
+  // Фото коментаря: схваленого публічно, з черги модерації лише адміністратору.
+  if (url.searchParams.has('photo')) {
+    const q = parsePhotoQuery(url);
+    if (!q) return Response.json({ ok: false, error: 'bad_request' }, { status: 400 });
+    const fromQueue = url.searchParams.get('pending') === '1';
+    if (fromQueue && !isAdmin(request, env)) {
+      return Response.json({ ok: false, error: 'forbidden' }, { status: 403 });
+    }
+    const comment = fromQueue
+      ? await kv.get(PENDING_PREFIX + q.id, { type: 'json' })
+      : (await getList(kv)).find((c) => c.id === q.id);
+    const meta = comment?.photos?.find((ph) => ph.n === q.n);
+    const bytes = meta ? await kv.get(photoKey(q.id, q.n), { type: 'arrayBuffer' }) : null;
+    if (!bytes) return Response.json({ ok: false, error: 'not_found' }, { status: 404 });
+    return photoResponse(bytes, meta.type, { isPrivate: fromQueue });
+  }
 
   // Черга модерації — тільки для адміністратора.
   if (url.searchParams.get('pending') === '1') {
@@ -153,9 +184,18 @@ export async function onRequestPost(context) {
       return Response.json({ ok: false, error: 'not_found' }, { status: 404 });
     }
 
+    // Фото схваленого коментаря мають жити без TTL: переписуємо їх, а відсутні прибираємо з метаданих.
+    const photos = [];
+    for (const meta of comment.photos || []) {
+      const bytes = await kv.get(photoKey(comment.id, meta.n), { type: 'arrayBuffer' });
+      if (!bytes) continue;
+      await kv.put(photoKey(comment.id, meta.n), bytes);
+      photos.push(meta);
+    }
+
     const list = await getList(kv);
     if (!list.some((c) => c.id === comment.id)) {
-      list.unshift({ ...comment, approvedAt: new Date().toISOString() });
+      list.unshift({ ...comment, photos, approvedAt: new Date().toISOString() });
       if (list.length > MAX_COMMENTS) list.length = MAX_COMMENTS;
       await kv.put('list', JSON.stringify(list));
     }
@@ -165,12 +205,11 @@ export async function onRequestPost(context) {
   }
 
   // --- Новий коментар від відвідувача ---
-  let data;
-  try {
-    data = await request.json();
-  } catch {
-    return Response.json({ ok: false, error: 'bad_json' }, { status: 400 });
+  const parsed = await parseCommentRequest(request);
+  if (parsed.error) {
+    return Response.json({ ok: false, error: parsed.error }, { status: PHOTO_ERROR_STATUS[parsed.error] ?? 400 });
   }
+  const { data, files } = parsed;
 
   if (data.hp_gp_comment) {
     return Response.json({ ok: true, status: 'pending' });
@@ -192,6 +231,11 @@ export async function onRequestPost(context) {
     return Response.json({ ok: false, error: 'invalid_text' }, { status: 422 });
   }
 
+  const upload = validateUpload(files);
+  if (!upload.ok) {
+    return Response.json({ ok: false, error: upload.error }, { status: PHOTO_ERROR_STATUS[upload.error] ?? 422 });
+  }
+
   const { allowed } = await checkRateLimit(env, request);
   if (!allowed) {
     return Response.json({ ok: false, error: 'rate_limited' }, { status: 429 });
@@ -203,8 +247,17 @@ export async function onRequestPost(context) {
     business,
     email,
     text,
+    photos: photoMeta(upload.images),
     createdAt: new Date().toISOString(),
   };
+
+  // Спочатку фото, потім сам коментар: коментар ніколи не посилається на неіснуючі файли.
+  for (let n = 0; n < upload.images.length; n++) {
+    const { bytes } = upload.images[n];
+    await kv.put(photoKey(comment.id, n), bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), {
+      expirationTtl: PENDING_TTL_SEC,
+    });
+  }
 
   // Пишемо в окремий ключ, а не в спільний масив: немає read-modify-write,
   // тож одночасні надсилання не затирають одне одного.
@@ -212,7 +265,7 @@ export async function onRequestPost(context) {
     expirationTtl: PENDING_TTL_SEC,
   });
 
-  await notifyTelegram(env, comment);
+  await notifyTelegram(env, comment, upload.images);
 
   // Коментар свідомо НЕ повертається для миттєвого показу — він ще не схвалений.
   return Response.json({ ok: true, status: 'pending' });
@@ -245,6 +298,7 @@ export async function onRequestDelete(context) {
     await kv.put('list', JSON.stringify(next));
   }
   await kv.delete(PENDING_PREFIX + id);
+  for (let n = 0; n < IMAGE_LIMITS.maxCount; n++) await kv.delete(photoKey(id, n));
 
   return Response.json({ ok: true, removed: list.length - next.length });
 }

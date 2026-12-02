@@ -66,6 +66,16 @@ import Icon from './Icon.astro';
         ></textarea>
       </div>
 
+      <div>
+        <label for="cm-photos" class="block text-sm font-medium mb-1.5">Скріншоти <span class="text-muted font-normal">(необов’язково, до 3)</span></label>
+        <input
+          id="cm-photos" type="file" accept="image/jpeg,image/png,image/webp" multiple data-cm-photos
+          class="w-full rounded-xl bg-raised border border-border px-3 py-2.5 text-sm text-muted file:mr-3 file:rounded-lg file:border-0 file:bg-accent file:px-4 file:py-2 file:text-sm file:font-semibold file:text-accent-ink file:cursor-pointer"
+        />
+        <p class="mt-1 text-xs text-muted">JPEG, PNG або WebP. Не додавайте паспорт, РНОКПП, номери карток і реквізити. Фото з’являться на сайті після перевірки, видалити їх можна за запитом.</p>
+        <ul data-cm-previews class="mt-3 grid grid-cols-3 gap-2 empty:hidden"></ul>
+      </div>
+
       <label class="flex items-start gap-3 text-sm text-muted">
         <input type="checkbox" name="consent" required class="mt-1 w-4 h-4 accent-accent shrink-0" />
         <span>Погоджуюсь на обробку персональних даних згідно з <a href="/privacy" class="text-accent underline">політикою конфіденційності</a></span>
@@ -94,6 +104,9 @@ import Icon from './Icon.astro';
 </section>
 
 <script>
+  import { prepareImage } from '../lib/comment-photos-client.js';
+  import { IMAGE_LIMITS } from '../lib/comment-images.js';
+
   const root = document.getElementById('comments');
   if (root) {
     const form = root.querySelector<HTMLFormElement>('#comments-form');
@@ -108,6 +121,7 @@ import Icon from './Icon.astro';
       name: string;
       business?: string;
       text: string;
+      photos?: { n: number; type: string }[];
       createdAt: string;
     }
 
@@ -149,6 +163,28 @@ import Icon from './Icon.astro';
       text.textContent = c.text;
 
       card.append(text);
+
+      if (Array.isArray(c.photos) && c.photos.length) {
+        const grid = document.createElement('div');
+        grid.className = 'mt-3 grid grid-cols-3 gap-2';
+        for (const ph of c.photos) {
+          const href = `/comments?photo=${encodeURIComponent(c.id)}&n=${Number(ph.n)}`;
+          const a = document.createElement('a');
+          a.href = href;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.className = 'block overflow-hidden rounded-lg border border-border bg-raised';
+          const img = document.createElement('img');
+          img.src = href;
+          img.alt = 'Скріншот до коментаря';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.className = 'w-full aspect-square object-cover object-top';
+          a.append(img);
+          grid.append(a);
+        }
+        card.append(grid);
+      }
       return card;
     }
 
@@ -185,6 +221,70 @@ import Icon from './Icon.astro';
       }
     }
 
+    // ---- вибір фото: стискаємо в браузері, показуємо мініатюри, надсилаємо вже готові файли
+    const photoInput = root.querySelector<HTMLInputElement>('[data-cm-photos]');
+    const previews = root.querySelector<HTMLElement>('[data-cm-previews]');
+    const selected: { blob: Blob; url: string }[] = [];
+
+    const PHOTO_ERRORS: Record<string, string> = {
+      type: 'Підтримуються лише JPEG, PNG і WebP.',
+      input_too_large: 'Файл завеликий, оберіть менший.',
+      decode: 'Не вдалося обробити файл. Спробуйте зробити скриншот ще раз.',
+      too_large: 'Не вдалося достатньо зменшити фото. Оберіть інше.',
+      limit: `Можна додати не більше ${IMAGE_LIMITS.maxCount} фото.`,
+    };
+
+    function renderPreviews() {
+      if (!previews) return;
+      previews.replaceChildren();
+      selected.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.className = 'relative';
+        const img = document.createElement('img');
+        img.src = item.url;
+        img.alt = `Фото ${index + 1}`;
+        img.className = 'w-full aspect-square object-cover object-top rounded-lg border border-border';
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.setAttribute('aria-label', `Прибрати фото ${index + 1}`);
+        remove.className = 'absolute -top-2 -right-2 grid h-8 w-8 place-items-center rounded-full bg-surface border border-border text-ink shadow';
+        remove.textContent = '×';
+        remove.addEventListener('click', () => {
+          URL.revokeObjectURL(item.url);
+          selected.splice(index, 1);
+          renderPreviews();
+        });
+        li.append(img, remove);
+        previews.append(li);
+      });
+    }
+
+    function clearPhotos() {
+      selected.forEach((item) => URL.revokeObjectURL(item.url));
+      selected.length = 0;
+      if (photoInput) photoInput.value = '';
+      renderPreviews();
+    }
+
+    photoInput?.addEventListener('change', async () => {
+      const files = Array.from(photoInput.files ?? []);
+      photoInput.value = '';
+      if (!files.length) return;
+      if (submitBtn) submitBtn.disabled = true;
+      showStatus('Обробляємо фото…');
+      let problem = '';
+      for (const file of files) {
+        if (selected.length >= IMAGE_LIMITS.maxCount) { problem = PHOTO_ERRORS.limit; break; }
+        const res = await prepareImage(file);
+        if (!res.ok) { problem = PHOTO_ERRORS[res.reason] ?? PHOTO_ERRORS.decode; continue; }
+        selected.push({ blob: res.blob, url: URL.createObjectURL(res.blob) });
+      }
+      renderPreviews();
+      if (problem) showStatus(problem, true);
+      else statusEl?.classList.add('hidden');
+      if (submitBtn) submitBtn.disabled = false;
+    });
+
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!form) return;
@@ -219,25 +319,35 @@ import Icon from './Icon.astro';
       showStatus('Надсилаємо…');
 
       try {
-        const res = await fetch('/comments', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, business, email, text }),
-        });
+        const body = new FormData();
+        body.set('name', name);
+        body.set('business', business);
+        body.set('email', email);
+        body.set('text', text);
+        body.set('hp_gp_comment', '');
+        selected.forEach((item, i) => body.append('photos', item.blob, `screenshot-${i + 1}.jpg`));
+        const res = await fetch('/comments', { method: 'POST', body });
         const data = await res.json();
         if (!res.ok || !data.ok) throw new Error(data.error || 'send_failed');
 
         // Коментар не додається в список одразу — він чекає на модерацію.
+        const hadPhotos = selected.length > 0;
         form.reset();
-        showStatus('Дякуємо! Коментар з’явиться на сайті після перевірки.');
+        clearPhotos();
+        showStatus(hadPhotos ? 'Дякуємо! Коментар і фото з’являться на сайті після перевірки.' : 'Дякуємо! Коментар з’явиться на сайті після перевірки.');
       } catch (err) {
         const reason = err instanceof Error ? err.message : '';
-        showStatus(
-          reason === 'rate_limited'
-            ? 'Забагато коментарів з вашої адреси. Спробуйте, будь ласка, за годину.'
-            : 'Не вдалося надіслати. Спробуйте ще раз трохи пізніше.',
-          true
-        );
+        const SERVER_ERRORS: Record<string, string> = {
+          rate_limited: 'Забагато коментарів з вашої адреси. Спробуйте, будь ласка, за годину.',
+          too_many_photos: PHOTO_ERRORS.limit,
+          photo_type: PHOTO_ERRORS.type,
+          photo_invalid: PHOTO_ERRORS.decode,
+          photo_dimensions: 'Фото занадто велике за розмірами. Оберіть інше.',
+          photo_too_large: PHOTO_ERRORS.too_large,
+          photos_too_large: 'Фото разом завеликі. Додайте менше або менші фото.',
+          request_too_large: 'Фото разом завеликі. Додайте менше або менші фото.',
+        };
+        showStatus(SERVER_ERRORS[reason] ?? 'Не вдалося надіслати. Спробуйте ще раз трохи пізніше.', true);
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }
