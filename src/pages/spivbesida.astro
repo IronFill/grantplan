@@ -79,9 +79,9 @@ const schema = {
   <SiteHeader slot="header" />
 
   {/* Hero */}
-  <section class="relative pt-28 md:pt-36 pb-12 md:pb-16 border-b border-border/70">
+  <section class="relative pt-28 md:pt-36 pb-8 md:pb-14 border-b border-border/70">
     <div class="container-site container-text">
-      <a href="/" class="inline-flex items-center gap-2 text-muted hover:text-ink text-sm py-2 -mt-2 mb-4">← На головну</a>
+      <a href="/" class="flex w-fit items-center gap-2 text-muted hover:text-ink text-sm py-2 -mt-2 mb-4">← На головну</a>
       <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
         <Icon name="mic" size={14} class="text-accent" /> Підготовка до співбесіди
       </span>
@@ -97,7 +97,7 @@ const schema = {
   {/* Тіло статті: колонка тексту + липкий зміст праворуч. Раніше кожна
        секція була окремою колонкою max-w-3xl по центру, через що сторінка
        була вужчою за шапку/футер і за головну. */}
-  <section class="py-12 md:py-16">
+  <section class="py-8 md:py-14">
     <div class="container-site lg:grid lg:grid-cols-[minmax(0,1fr)_260px] gap-10 lg:gap-16 items-start">
       <div class="space-y-10 md:space-y-14">
 
@@ -177,7 +177,7 @@ const schema = {
   </section>
 
   <div class="container-site pb-10">
-    <a href="/video/spivbesida-bez-boiu/" class="block rounded-card border border-border bg-surface px-5 py-4 hover:border-accent transition-colors">
+    <a href="/video/spivbesida-bez-boiu/" class="block rounded-card border border-border bg-surface px-5 py-4 hover:border-border-strong transition-colors">
       <span class="block font-semibold text-accent">Співбесіда на грант: очікування та реальність</span>
       <span class="mt-1 block text-muted">32-секундна комедійна історія про підготовку до розмови з комісією. Дивитися ролик →</span>
     </a>

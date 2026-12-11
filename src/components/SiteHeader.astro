@@ -15,7 +15,7 @@ const isCurrent = (href: string) => !href.includes('#') && href.replace(/\/$/, '
 <header id="site-header" class="fixed top-0 inset-x-0 z-[60] transition-colors" data-header>
   <div class="container-site flex items-center justify-between h-16 md:h-[72px]" data-header-bar>
     {/* Лого */}
-    <a href="/" class="flex items-center gap-2.5 font-display font-extrabold text-xl tracking-tight" aria-label="ГрантПлан — на головну">
+    <a href="/" class="flex items-center gap-2.5 font-display font-semibold text-xl tracking-tight" aria-label="ГрантПлан — на головну">
       <img src="/images/logo.png" alt="" width="36" height="36" class="h-9 w-9 shrink-0" />
       {/* Текст логотипа — одним flex-елементом: інакше gap контейнера
            розсовує «ГрантПлан» і крапку, і та висить окремо в повітрі. */}
@@ -33,13 +33,13 @@ const isCurrent = (href: string) => !href.includes('#') && href.replace(/\/$/, '
     <div class="flex items-center gap-3">
       <a
         href={`tel:${site.phone}`}
-        class="icon-btn hidden sm:inline-flex hover:text-accent hover:border-accent"
+        class="icon-btn hidden sm:inline-flex hover:text-accent hover:border-border-strong"
         aria-label="Зателефонувати"
         data-analytics="click_phone"
       >
         <Icon name="phone" size={20} />
       </a>
-      <a href={leadHref} class="hidden md:inline-flex btn btn-primary !min-h-[44px] !py-2.5 !px-5 text-[0.95rem] whitespace-nowrap">
+      <a href={leadHref} class="hidden md:inline-flex btn btn-ghost !min-h-[44px] !py-2.5 !px-5 text-[0.95rem] whitespace-nowrap">
         Безкоштовний аудит
       </a>
 
@@ -48,7 +48,7 @@ const isCurrent = (href: string) => !href.includes('#') && href.replace(/\/$/, '
            лише після прокрутки (див. скрипт нижче). */}
       <button
         type="button"
-        class="icon-btn hover:text-accent hover:border-accent hidden"
+        class="icon-btn hover:text-accent hover:border-border-strong hidden"
         aria-label="Прокрутити на початок сторінки"
         data-scroll-top
       >
@@ -59,7 +59,7 @@ const isCurrent = (href: string) => !href.includes('#') && href.replace(/\/$/, '
            щоб не захаращувати вузьку шапку. */}
       <button
         type="button"
-        class="icon-btn hover:text-accent hover:border-accent hidden xl:inline-flex"
+        class="icon-btn hover:text-accent hover:border-border-strong hidden xl:inline-flex"
         aria-label="Перемкнути тему"
         data-theme-toggle
       >
@@ -93,7 +93,7 @@ const isCurrent = (href: string) => !href.includes('#') && href.replace(/\/$/, '
   data-menu-panel
 >
   <div class="container-site flex items-center justify-between h-16">
-    <span class="flex items-center gap-2.5 font-display font-extrabold text-xl">
+    <span class="flex items-center gap-2.5 font-display font-semibold text-xl">
       <img src="/images/logo.png" alt="" width="36" height="36" class="h-9 w-9 shrink-0" />
       <span>ГрантПлан<span class="text-accent">.</span></span>
     </span>
@@ -117,7 +117,7 @@ const isCurrent = (href: string) => !href.includes('#') && href.replace(/\/$/, '
         class={`group flex items-center gap-3.5 rounded-xl border px-4 py-3 transition-colors ${
           isCurrent(item.href)
             ? 'border-accent bg-accent/10'
-            : 'border-border bg-surface hover:border-accent/60'
+            : 'border-border bg-surface hover:border-border-strong'
         }`}
         data-menu-link
       >
@@ -285,7 +285,7 @@ const isCurrent = (href: string) => !href.includes('#') && href.replace(/\/$/, '
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       const next = isLight ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', next);
-      if (themeMeta) themeMeta.setAttribute('content', next === 'light' ? '#F0E6D3' : '#14181C');
+      if (themeMeta) themeMeta.setAttribute('content', next === 'light' ? '#FAF8F5' : '#14181C');
       try {
         localStorage.setItem('theme', next);
       } catch (e) {}

@@ -11,33 +11,30 @@
 @import '@fontsource/inter/cyrillic-500.css';
 
 /* ============ ДИЗАЙН-ТОКЕНИ ============ */
+/* Світла тема за замовчуванням. Палітра тепла й спокійна: теплий білий фон, білі
+   картки з тонкою рамкою, один акцент (цегляно-оранжевий) лише для головних кнопок
+   і посилань. Цифри, ціни, надзаголовки, іконки й рамки карток нейтральні. */
 @theme {
-  /* Кольори — палітра «карбон + оранж», більше не вводити */
-  --color-bg: #14181c;
-  --color-surface: #1f252d;
-  --color-raised: #232b35;
-  --color-border: #313b47;
-  --color-ink: #f3f6f9;
-  --color-muted: #9aa7b4;
-  /* Трохи світліший за попередній #e86a00: той давав лише 4.42:1 на
-     --color-raised (#232b35), тобто дрібний акцентний текст на «піднятих»
-     картках не проходив WCAG AA 4.5:1. Новий відтінок дає 4.86:1 на raised,
-     5.25:1 на surface і 6.06:1 на bg, а як фон кнопки — 6.06:1 під
-     --color-accent-ink. Різниця на око майже непомітна, бренд той самий. */
-  --color-accent: #ee7409;
-  --color-accent-hover: #f2801e;
-  --color-accent-ink: #14181c;
-  --color-success: #3fbf7f;
-  /* Тонка підкладка під фотографіями для глибини — свідомо чистий білий/чорний
-     (не border-border), інакше на краю світлини "бруднить" її кольором поверхні. */
-  --color-image-outline: rgba(255, 255, 255, 0.1);
+  --color-bg: #faf8f5;
+  --color-surface: #ffffff;
+  --color-raised: #f4f0ea;
+  --color-border: #e8e3dc;
+  --color-border-strong: #d6cfc5;
+  --color-ink: #1c1a17;
+  --color-muted: #5f5a53;
+  /* Контраст: акцент на фоні сторінки 4.9:1, білий текст на кнопці 5.2:1,
+     другорядний текст #5f5a53 на фоні 6.4:1 (WCAG AA). */
+  --color-accent: #b54d08;
+  --color-accent-hover: #9a4106;
+  --color-accent-ink: #ffffff;
+  --color-success: #177544;
+  --color-image-outline: rgba(0, 0, 0, 0.08);
 
-  /* Радіуси — 16px базовий для карток, менший для вкладених підкарток,
-     більший для акцентних блоків (hero, лід-форма, відгук, тизер кейсу) */
-  --radius-card-sm: 14px;
-  --radius-card: 16px;
-  --radius-card-lg: 20px;
-  --radius-btn: 12px;
+  /* Радіуси: 12px картки, 10px кнопки й поля */
+  --radius-card-sm: 12px;
+  --radius-card: 12px;
+  --radius-card-lg: 12px;
+  --radius-btn: 10px;
 
   /* Шрифти */
   --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;
@@ -47,42 +44,24 @@
   --container-site: 1280px;
 }
 
-/* ============ СВІТЛА ТЕМА ============ */
-/* Перевизначення тих самих токенів під data-theme="light" на <html>.
-   Правило навмисно поза @layer: @theme Tailwind генерує :root як частину
-   layered "theme"-шару, тож неслоїстий CSS тут гарантовано має вищий
-   пріоритет і коректно перекриває базові (темні) значення токенів —
-   усі utility-класи (bg-bg, text-ink, text-accent тощо) підхоплюють це
-   автоматично, без правок у компонентах.
-   Акцент трохи темніший за базовий (#E86A00), щоб зберегти контраст
-   тексту на світлому тлі (той самий принцип, що й "світліше — на темному"
-   з розділу доступності). */
-:root[data-theme='light'] {
-  color-scheme: light;
-  /* Фон помітно темніший за карткові поверхні (раніше #FAF6F0 майже
-     збігався з білими картками — вони "губились" на сторінці). */
-  --color-bg: #f0e6d3;
-  --color-surface: #ffffff;
-  --color-raised: #fdf5e8;
-  --color-border: #ddd0b8;
-  --color-ink: #211c15;
-  --color-muted: #6e6558;
-  --color-image-outline: rgba(0, 0, 0, 0.1);
-  /* Затемнено відносно попередніх #C25400/#D66600: ці токени служать і
-     фоном кнопки (де вже був норм контраст), і кольором звичайного тексту
-     (лейбли-«eyebrow», дрібні посилання, текст помилок форм) — а в ролі
-     тексту попередні відтінки не проходили WCAG AA 4.5:1 (давали лише
-     3.72:1 і 2.95:1 на --color-bg). Нові значення проходять 4.5:1 в обох
-     ролях одночасно. */
-  --color-accent: #a94900;
-  --color-accent-hover: #a34e00;
-  --color-accent-ink: #ffffff;
-  /* Затемнено з #1e8f55: той не проходив AA у жодній ролі на світлому
-     (3.32:1 на bg, 4.11:1 на surface, 3.79:1 на raised), а text-success
-     використовується на сайті в ~35 місцях — здебільшого дрібним текстом
-     у бейджах «грант отримано» та чек-лістах. Нове значення дає
-     4.63 / 5.73 / 5.29:1 відповідно. */
-  --color-success: #177544;
+/* ============ ТЕМНА ТЕМА (за перемикачем) ============ */
+/* Правило поза @layer: @theme Tailwind генерує :root у шарі "theme", тож
+   неслоїстий CSS тут гарантовано має вищий пріоритет. Ті самі токени, лише
+   значення інші; усі utility-класи підхоплюють їх автоматично. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #14181c;
+  --color-surface: #1f252d;
+  --color-raised: #232b35;
+  --color-border: #313b47;
+  --color-border-strong: #45525f;
+  --color-ink: #f3f6f9;
+  --color-muted: #9aa7b4;
+  --color-accent: #ee7409;
+  --color-accent-hover: #f2801e;
+  --color-accent-ink: #14181c;
+  --color-success: #3fbf7f;
+  --color-image-outline: rgba(255, 255, 255, 0.1);
 }
 
 /* ============ БАЗА ============ */
@@ -92,7 +71,7 @@
    з "hidden md:inline-flex btn" ніколи не ховалась, бо .btn був поза @layer). */
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   html {
@@ -107,7 +86,10 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-weight: 400;
+    font-size: 16px;
     line-height: 1.6;
+    /* Табличні цифри: суми й дати стоять рівно */
+    font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     -webkit-tap-highlight-color: transparent;
@@ -120,9 +102,9 @@
   /* Заголовки — Manrope */
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
     /* Рівномірний перенос багаторядкових заголовків замість того, де випаде
        за замовчуванням; на короткому однорядковому тексті (лого, бейджі
        з .font-display) нічого не змінює. */
@@ -142,7 +124,7 @@
     border-radius: 8px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #45525f;
+    background: var(--color-border-strong);
   }
 
   /* Focus-visible кільця — доступність */
@@ -155,6 +137,15 @@
   a {
     color: inherit;
     text-decoration: none;
+  }
+
+  /* Довжина рядка тексту не більша за 68 символів. Утиліти (max-w-*) мають
+     вищий пріоритет і за потреби звужують або розширюють блок. */
+  p, li {
+    max-width: 68ch;
+  }
+  .text-center p, p.text-center, p.mx-auto, .mx-auto p {
+    max-width: none;
   }
 }
 
@@ -181,11 +172,11 @@
     max-width: 48rem;
   }
 
-  /* Хедер blur при скролі */
+  /* Шапка при прокрутці: майже суцільний фон, щоб текст під нею не просвічував */
   .header-blur {
-    background-color: color-mix(in srgb, var(--color-bg) 94%, transparent);
-    backdrop-filter: saturate(150%) blur(20px);
-    -webkit-backdrop-filter: saturate(150%) blur(20px);
+    background-color: color-mix(in srgb, var(--color-bg) 98%, transparent);
+    backdrop-filter: saturate(140%) blur(16px);
+    -webkit-backdrop-filter: saturate(140%) blur(16px);
     border-bottom: 1px solid var(--color-border);
   }
 
@@ -216,23 +207,16 @@
     }
   }
 
-  /* Скляна картка (hero-макет) — на токенах, щоб адаптуватись під тему */
+  /* Картка hero-макета: проста поверхня з рамкою, без скла й світіння */
   .glass-card {
-    background: linear-gradient(
-      160deg,
-      color-mix(in srgb, var(--color-raised) 92%, transparent),
-      color-mix(in srgb, var(--color-surface) 80%, transparent)
-    );
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
-    backdrop-filter: blur(6px);
   }
 
-  /* Градієнтний акцентний текст */
+  /* Колись тут був градієнтний акцентний текст. Акцент тепер лише для кнопок
+     і посилань, тож клас лишився для сумісності й нічого не фарбує. */
   .text-accent-gradient {
-    background: linear-gradient(120deg, var(--color-accent), var(--color-accent-hover));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: inherit;
   }
 
   /* ============ ІКОНКА-КНОПКА (хедер: телефон, тема, бургер, закрити) ============ */
@@ -249,6 +233,7 @@
   }
 
   /* ============ КНОПКИ ============ */
+  /* Одна залита кнопка на екран. Друга дія це контурна кнопка або текстове посилання. */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -262,7 +247,7 @@
     font-size: 1rem;
     line-height: 1.2;
     cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     border: 1px solid transparent;
     text-align: center;
   }
@@ -271,30 +256,39 @@
     color: var(--color-accent-ink);
   }
   .btn-ghost {
-    /* Обводка акцентна одразу, не лише на :hover — на дотикових екранах
-       "hover" ніколи не настає, тож кнопка з border-border (майже зливається
-       з темним фоном) виглядала як невидимий прямокутник на мобільному. */
+    /* Нейтральна контурна кнопка: рамка помітна й на дотикових екранах */
     background-color: transparent;
     color: var(--color-ink);
-    border-color: var(--color-accent);
+    border-color: var(--color-border-strong);
+  }
+  /* Текстове посилання-дія (друга кнопка в hero) */
+  .btn-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 48px;
+    padding: 0.5rem 0.25rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+    text-underline-offset: 5px;
   }
   @media (hover: hover) {
-    .btn:hover {
-      transform: translateY(-1px);
-    }
     .btn-primary:hover {
       background-color: var(--color-accent-hover);
-      box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--color-accent) 60%, transparent);
     }
     .btn-ghost:hover {
-      border-color: var(--color-accent-hover);
-      color: var(--color-accent);
-      background-color: color-mix(in srgb, var(--color-accent) 8%, transparent);
+      border-color: var(--color-ink);
+    }
+    .btn-text:hover {
+      color: var(--color-accent-hover);
+      text-decoration-color: currentColor;
     }
   }
   .btn:active {
-    transform: scale(0.96);
-    box-shadow: none;
+    transform: scale(0.98);
   }
 
   /* ============ АНІМАЦІЯ fade-up ============ */
@@ -311,24 +305,15 @@
     transform: translateY(0);
   }
 
-  /* Легкий "преміальний" hover для карток (тарифи, послуги, кейси, відгуки) —
-     підйом + м'яка тінь + акцентне кільце замість плаского стану.
-     Селектор навмисно повторює .js-reveal .reveal (з accent на .card-hover),
-     щоб мати вищу специфічність за .js-reveal .reveal(.is-visible) —
-     інакше transform/transition звідти "перемагають" у каскаді (однакова
-     специфічність — і .reveal.is-visible завжди зверху). Кільце — через
-     box-shadow, а не border-color: border-color утиліта (.border-border)
-     живе у шарі utilities, який у Tailwind v4 завжди має пріоритет над
-     @layer components незалежно від специфічності. */
+  /* Hover для карток: тонка нейтральна рамка й м'яка тінь, без підйому й без акценту */
   .js-reveal .reveal.card-hover {
-    transition: opacity 0.4s ease, transform 0.3s ease, box-shadow 0.25s ease;
+    transition: opacity 0.4s ease, box-shadow 0.2s ease;
   }
   @media (hover: hover) {
     .js-reveal .reveal.card-hover:hover {
-      transform: translateY(-4px);
       box-shadow:
-        0 0 0 1px color-mix(in srgb, var(--color-accent) 55%, transparent),
-        0 20px 40px -20px color-mix(in srgb, #000000 45%, transparent);
+        0 0 0 1px var(--color-border-strong),
+        0 10px 24px -18px color-mix(in srgb, #000000 35%, transparent);
     }
   }
 
@@ -389,3 +374,93 @@
 
 /* Standalone text links have a comfortable touch area; inline prose stays inline. */
 main nav a, main a.inline-flex { min-height: 32px; }
+
+/* ============ ТИПОГРАФІКА: шкала 14 / 16 / 18 / 22 / 28 / 40 ============ */
+/* Правила поза @layer навмисно: вони мають перекривати розмірні утиліти
+   (text-3xl, sm:text-5xl) у розмітці, щоб шкала була однаковою на всьому сайті. */
+h1 {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 768px) {
+  h1 { font-size: 40px; }
+}
+@media (min-width: 1024px) {
+  h1 { font-size: 44px; }
+}
+/* Заголовки розділів. Заголовки всередині карток (text-xl і менше) не чіпаємо. */
+h2:is([class*='text-2xl'], [class*='text-3xl'], [class*='text-4xl'], [class*='text-5xl']) {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+@media (min-width: 768px) {
+  h2:is([class*='text-2xl'], [class*='text-3xl'], [class*='text-4xl'], [class*='text-5xl']) {
+    font-size: 28px;
+  }
+}
+/* Дрібний текст (виноски, підписи) не менший за 13px */
+.text-xs {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ============ КУТИ ТА ПОЛЯ: 12px картки, 10px кнопки й поля ============ */
+.rounded-2xl,
+.rounded-3xl {
+  border-radius: 12px;
+}
+input:not([type='checkbox']):not([type='radio']):not([type='file']),
+textarea,
+select {
+  border-radius: 10px;
+}
+/* Поля форм не ширші за 560px */
+form input:not([type='checkbox']):not([type='radio']),
+form textarea,
+form select {
+  max-width: 560px;
+}
+
+/* ============ АКЦЕНТ: ЛИШЕ ГОЛОВНІ КНОПКИ Й ПОСИЛАННЯ ============ */
+/* Оранжевий несе одну роль: «тут можна натиснути». Цифри, ціни, надзаголовки, іконки,
+   бейджі й рамки карток нейтральні. Правила стоять в одному місці, щоб не правити
+   кількасот класів у розмітці: утиліта text-accent у посиланні й кнопці лишається
+   акцентною, а в усіх інших елементах стає нейтральною. */
+.text-accent:not(a):not(.btn-text):not(a.text-accent *):not(.btn-text *):not(.skip-link) {
+  color: var(--color-ink);
+}
+.text-accent.uppercase:not(a):not(.btn-text) {
+  color: var(--color-muted);
+}
+[class^='text-accent/']:not(a),
+[class*=' text-accent/']:not(a) {
+  color: var(--color-border-strong);
+}
+[class^='border-accent']:not(.btn),
+[class*=' border-accent']:not(.btn) {
+  border-color: var(--color-border-strong);
+}
+[class^='bg-accent/']:not(.btn),
+[class*=' bg-accent/']:not(.btn) {
+  background-color: var(--color-raised);
+}
+.bg-accent:not(a):not(.btn) {
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+}
+/* Обраний стан перемикача (контурна кнопка) */
+.btn-ghost.btn-selected {
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+}
+
+/* На мобільному лишається одна дія: нижня панель з кнопкою. Плаваючий чат
+   ховаємо там, де нижня панель є, щоб вони не накладались. */
+@media (max-width: 1023px) {
+  body:has([data-mobile-cta]) [data-contact-fab] {
+    display: none;
+  }
+}

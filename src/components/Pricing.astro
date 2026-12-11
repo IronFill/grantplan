@@ -56,7 +56,7 @@ const plans = [
   },
 ];
 ---
-<section id="pricing" class="py-14 md:py-20 scroll-mt-20" data-track-view="view_pricing">
+<section id="pricing" class="py-8 md:py-14 scroll-mt-20" data-track-view="view_pricing">
   <div class="container-site">
     <div class="reveal max-w-2xl">
       <span class="text-accent font-display font-semibold text-sm uppercase tracking-wide">Скільки коштує</span>
@@ -69,7 +69,7 @@ const plans = [
         <article
           class={`reveal card-hover relative flex flex-col rounded-card p-6 md:p-7 border ${
             p.featured
-              ? 'bg-raised border-accent shadow-[0_0_0_1px_var(--color-accent)]'
+              ? 'bg-surface border-ink shadow-[0_0_0_1px_var(--color-ink)]'
               : 'bg-surface border-border'
           }`}
         >
@@ -79,7 +79,7 @@ const plans = [
             </span>
           )}
           <h3 class="text-xl font-display font-semibold">{p.name}</h3>
-          <div class="mt-3 font-display font-extrabold text-2xl sm:text-[1.75rem] text-accent">{p.price}</div>
+          <div class="mt-3 font-display font-semibold text-2xl sm:text-[1.75rem] text-accent">{p.price}</div>
 
           <ul class="mt-6 space-y-3 flex-1">
             {p.features.map((f) => (

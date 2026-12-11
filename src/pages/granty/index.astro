@@ -20,7 +20,7 @@ const counts = grantCounts(today);
 >
   <SiteHeader slot="header" />
 
-  <section class="relative pt-28 md:pt-36 pb-10 md:pb-14 border-b border-border/70">
+  <section class="relative pt-28 md:pt-36 pb-8 md:pb-14 border-b border-border/70">
     <div class="container-site container-text">
       <a href="/" class="flex w-fit items-center gap-2 text-muted hover:text-ink text-sm py-2 -mt-2 mb-4">← На головну</a>
       <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
@@ -34,7 +34,7 @@ const counts = grantCounts(today);
     </div>
   </section>
 
-  <section class="py-10 md:py-14 scroll-mt-20" id="catalog">
+  <section class="py-8 md:py-14 scroll-mt-20" id="catalog">
     <div class="container-site">
       {/* Фільтри з'являються лише з JS: без нього каталог — просто список усіх карток. */}
       <form class="grid gap-4 md:grid-cols-4 rounded-card-lg bg-surface border border-border p-5 md:p-6" data-grant-filters hidden aria-label="Фільтри каталогу" method="get" action="/granty">

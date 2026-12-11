@@ -59,7 +59,7 @@ const tabs = [
   },
 ];
 ---
-<section id="programs" class="py-14 md:py-20 scroll-mt-20">
+<section id="programs" class="py-8 md:py-14 scroll-mt-20">
   <div class="container-site">
     <div class="reveal max-w-2xl">
       <span class="text-accent font-display font-semibold text-sm uppercase tracking-wide">Грантові напрями 2026</span>
@@ -68,8 +68,8 @@ const tabs = [
     </div>
 
     <div class="reveal mt-10" data-tabs>
-      {/* Перемикач: горизонтальний скрол на мобільному, ряд на десктопі */}
-      <div class="scroll-fade-x flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 snap-x snap-mandatory md:grid md:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] md:overflow-visible" role="tablist" aria-label="Грантові напрями">
+      {/* Перемикач: список в один стовпчик на мобільному (без горизонтальної прокрутки), ряд на десктопі */}
+      <div class="flex flex-col gap-2 md:grid md:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]" role="tablist" aria-label="Грантові напрями">
         {tabs.map((t, i) => (
           <button
             type="button"
@@ -79,16 +79,16 @@ const tabs = [
             aria-selected={i === 0 ? 'true' : 'false'}
             tabindex={i === 0 ? 0 : -1}
             data-tab-btn={t.id}
-            class={`shrink-0 snap-start flex items-center gap-2.5 rounded-xl border px-4 py-3.5 text-left transition-colors ${
-              i === 0 ? 'border-accent bg-raised' : 'border-border bg-surface hover:border-accent/60'
+            class={`flex items-center gap-2.5 rounded-xl border px-4 py-3.5 text-left transition-colors ${
+              i === 0 ? 'border-ink bg-surface' : 'border-border bg-raised hover:border-border-strong'
             }`}
           >
-            <span class={`inline-grid place-items-center w-9 h-9 rounded-lg shrink-0 ${i === 0 ? 'bg-accent/15 text-accent' : 'bg-accent/10 text-accent'}`}>
+            <span class="inline-grid place-items-center w-9 h-9 rounded-lg shrink-0 bg-raised text-ink">
               <Icon name={t.icon} size={18} />
             </span>
             <span>
-              <span class="block text-sm font-display font-semibold whitespace-nowrap md:whitespace-normal">{t.label}</span>
-              <span class="block text-xs text-accent font-medium whitespace-nowrap">{t.limit}</span>
+              <span class="block text-sm font-display font-semibold">{t.label}</span>
+              <span class="block text-xs text-muted font-medium whitespace-nowrap">{t.limit}</span>
             </span>
           </button>
         ))}
@@ -107,25 +107,25 @@ const tabs = [
             <div class="rounded-card-lg bg-surface border border-border p-6 md:p-8">
               <div class="flex items-start justify-between gap-4 flex-wrap">
                 <div>
-                  <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-accent/10 text-accent">
+                  <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-raised text-ink">
                     <Icon name={t.icon} size={22} />
                   </span>
                   <h3 class="mt-4 text-xl font-display font-semibold">{t.label}</h3>
                   <p class="mt-2 text-muted max-w-xl">{t.audience}</p>
                 </div>
-                <div class="font-display font-extrabold text-2xl sm:text-3xl text-accent whitespace-nowrap">{t.limit}</div>
+                <div class="font-display font-semibold text-2xl sm:text-[1.75rem] text-ink whitespace-nowrap">{t.limit}</div>
               </div>
 
               <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {t.tiers.map((tier) => (
-                  <div class="rounded-card-sm border border-border bg-raised p-4">
-                    <div class="font-display font-extrabold text-lg text-accent">{tier.sum}</div>
+                  <div class="border-l-2 border-border-strong pl-4">
+                    <div class="font-display font-semibold text-lg text-ink">{tier.sum}</div>
                     <p class="mt-1.5 text-sm text-muted leading-relaxed">{tier.cond}</p>
                   </div>
                 ))}
               </div>
 
-              <div class="mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-raised px-3.5 py-1.5 text-xs font-medium text-accent">
+              <div class="mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-raised px-3.5 py-1.5 text-xs font-medium text-muted">
                 <Icon name="clock" size={14} /> {t.chip}
               </div>
 
@@ -141,13 +141,13 @@ const tabs = [
                   </ul>
                 </div>
                 {t.note && (
-                  <div class="rounded-card-sm border border-border bg-raised p-4">
+                  <div class="border-l-2 border-border-strong pl-4">
                     <p class="text-sm text-muted leading-relaxed">{t.note}</p>
                   </div>
                 )}
               </div>
 
-              <a href={t.cta.href} class="btn btn-primary mt-7" data-analytics={`click_tab_${t.id}`}>
+              <a href={t.cta.href} class="btn-text mt-5" data-analytics={`click_tab_${t.id}`}>
                 {t.cta.text}
               </a>
             </div>
@@ -173,10 +173,10 @@ const tabs = [
         const active = b.dataset.tabBtn === id;
         b.setAttribute('aria-selected', String(active));
         b.tabIndex = active ? 0 : -1;
-        b.classList.toggle('border-accent', active);
-        b.classList.toggle('bg-raised', active);
+        b.classList.toggle('border-ink', active);
+        b.classList.toggle('bg-surface', active);
         b.classList.toggle('border-border', !active);
-        b.classList.toggle('bg-surface', !active);
+        b.classList.toggle('bg-raised', !active);
       });
       panels.forEach((p) => p.classList.toggle('hidden', p.dataset.tabPanel !== id));
     }

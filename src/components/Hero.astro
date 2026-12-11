@@ -9,38 +9,7 @@ const [caseA, caseB] = cases;
 // див. коментар у src/data/program.ts.
 const status = getProgramStatus();
 ---
-<section class="relative overflow-hidden pt-28 md:pt-36 pb-16 md:pb-24">
-  {/* Фото Харкова (нічна аерозйомка) як фон hero */}
-  <div
-    class="pointer-events-none absolute inset-0 opacity-[0.12]"
-    style={`background-image: url('/images/hero-kharkiv.webp'); background-size: cover; background-position: center 60%;`}
-    aria-hidden="true"
-  ></div>
-  {/* Затемнення поверх фото: зліва майже суцільне (читабельність тексту), праворуч м'якше */}
-  <div
-    class="pointer-events-none absolute inset-0"
-    style="background: linear-gradient(90deg, var(--color-bg) 0%, color-mix(in srgb, var(--color-bg) 90%, transparent) 55%, color-mix(in srgb, var(--color-bg) 75%, transparent) 100%);"
-    aria-hidden="true"
-  ></div>
-  {/* Ледь помітна карбонова фактура */}
-  <div
-    class="pointer-events-none absolute inset-0 opacity-[0.04]"
-    style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22><path d=%22M0 14h28M14 0v28%22 stroke=%22white%22 stroke-width=%220.5%22/></svg>');"
-    aria-hidden="true"
-  ></div>
-  {/* м'яке оранжеве світіння */}
-  <div
-    class="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[420px] rounded-full blur-[120px] opacity-[0.12]"
-    style="background: radial-gradient(circle, var(--color-accent), transparent 70%);"
-    aria-hidden="true"
-  ></div>
-  {/* другий, менший шар світла — кінематографічна глибина за карткою кейсу */}
-  <div
-    class="pointer-events-none absolute top-1/3 right-0 hidden lg:block w-[420px] h-[420px] rounded-full blur-[100px] opacity-[0.07]"
-    style="background: radial-gradient(circle, var(--color-accent-hover), transparent 70%);"
-    aria-hidden="true"
-  ></div>
-
+<section class="relative overflow-hidden pt-28 md:pt-36 pb-8 md:pb-14">
   <div class="container-site relative grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-10 items-center">
     {/* Ліва колонка. Кожен елемент — окремий .reveal з наростаючою
          transition-delay (той самий прийом, що й у AntiRisk.astro для
@@ -55,26 +24,26 @@ const status = getProgramStatus();
            людина бачила лише текст. Хто ми й хто рахує цифри, розказує
            окремий блок нижче, тут це зайве. */}
       <div class="reveal" style="transition-delay:0ms">
-        <span class="inline-flex items-center gap-2 rounded-full border border-accent/60 bg-accent/10 px-3.5 py-1.5 text-sm text-accent font-medium">
+        <span class="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-3.5 py-1.5 text-sm text-muted font-medium">
           <Icon name="alert-triangle" size={15} />
           {status.badge}
         </span>
       </div>
 
-      <h1 class="reveal mt-5 text-[1.9rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem] font-extrabold" style="transition-delay:70ms">
-        Підготовка бізнес-планів для грантів <span class="text-accent-gradient">по всій Україні</span>
+      <h1 class="reveal mt-5" style="transition-delay:70ms">
+        Підготовка бізнес-планів для грантів по всій Україні
       </h1>
 
       <p class="reveal mt-5 text-lg max-w-xl" style="transition-delay:140ms">
         Готовий пакет за {tiers.plan.term} після отримання заповненої анкети та авансу: форма Дії, кошторис із підтвердженими цінами та фінмодель, які між собою сходяться.
       </p>
 
-      <div class="reveal mt-7 flex flex-col sm:flex-row gap-3" style="transition-delay:190ms">
+      <div class="reveal mt-7 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6" style="transition-delay:190ms">
         <a href="/#lead" class="btn btn-primary" data-analytics="click_cta_hero">
           Записатися на безкоштовний аудит
         </a>
-        <a href="/case-bpla" class="btn btn-ghost">
-          Подивитись приклад плану
+        <a href="/case-bpla" class="btn-text">
+          Подивитись приклад плану <Icon name="arrow-right" size={16} />
         </a>
       </div>
 
@@ -102,25 +71,27 @@ const status = getProgramStatus();
         data-hero-flip
         aria-label="Показати інший приклад бізнес-плану"
         aria-pressed="false"
-        class="hero-flip block w-full text-left rotate-[0.5deg] cursor-pointer"
+        class="hero-flip block w-full text-left cursor-pointer"
       >
         <div class="hero-flip-inner">
-          <div class="hero-flip-face glass-card rounded-card-lg p-3 shadow-xl">
-            <img
-              src={caseA.cover}
-              alt={`Приклад бізнес-плану за формою Дії: ${caseA.title}`}
-              width="1280" height="800" fetchpriority="high" decoding="async"
-              class="w-full rounded-2xl block"
-            />
-          </div>
-          <div class="hero-flip-face hero-flip-back glass-card rounded-card-lg p-3 shadow-xl">
-            <img
-              src={caseB.cover}
-              alt={`Приклад бізнес-плану за формою Дії: ${caseB.title}`}
-              width="1280" height="800" decoding="async"
-              class="w-full rounded-2xl block"
-            />
-          </div>
+          {[caseA, caseB].map((c, i) => (
+            <div class={`hero-flip-face ${i === 1 ? 'hero-flip-back' : ''} rounded-card-lg border border-border bg-surface p-8 xl:p-10 flex flex-col`} aria-hidden={i === 1 ? 'true' : undefined}>
+              <div class="flex items-center justify-between gap-4 text-xs text-muted">
+                <span>Бізнес-план · програма «Власна справа» · 2026</span>
+                <span class="font-display font-semibold text-ink">ГрантПлан.</span>
+              </div>
+              <div class="mt-8 font-display font-semibold text-[1.75rem] leading-tight text-ink">{c.title}</div>
+              <p class="mt-3 text-muted">{c.pitch}</p>
+              <dl class="mt-auto pt-6 border-t border-border grid grid-cols-3 gap-4">
+                {c.stats.map((st) => (
+                  <div>
+                    <dd class="font-display font-semibold text-[1.375rem] text-ink tabular-nums whitespace-nowrap">{st.value}</dd>
+                    <dt class="mt-1 text-sm text-muted">{st.label}</dt>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
         </div>
       </button>
     </div>

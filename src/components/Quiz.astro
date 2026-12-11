@@ -142,7 +142,7 @@ const checks = [
 {/* Секція в тому самому .container-site, що й решта головної. Ліворуч —
      опис тесту, праворуч — сама картка: раніше блок був звужений до 768px
      і «провалювався» по ширині між сусідніми секціями. */}
-<section id="quiz" class="py-14 md:py-20 scroll-mt-20 bg-surface/30">
+<section id="quiz" class="py-8 md:py-14 scroll-mt-20 bg-surface/30">
   <div class="container-site grid lg:grid-cols-[0.9fr_1.25fr] gap-10 lg:gap-14 items-start">
     <div class="reveal lg:sticky lg:top-24">
       <span class="text-accent font-display font-semibold text-sm uppercase tracking-wide">Скоринг шансів</span>
@@ -170,7 +170,6 @@ const checks = [
     </div>
 
     <div class="reveal rounded-card-lg bg-raised border border-border p-6 md:p-10 relative overflow-hidden" data-quiz>
-      <div class="absolute -right-20 -top-20 w-64 h-64 rounded-full blur-[110px] opacity-15" style="background:radial-gradient(circle,var(--color-accent),transparent 70%)" aria-hidden="true"></div>
 
       {/* Інтро */}
       <div class="relative text-center" data-quiz-intro>
@@ -200,7 +199,7 @@ const checks = [
               {question.options.map((opt) => (
                 <button
                   type="button"
-                  class="text-left rounded-xl border border-border bg-surface px-5 py-4 hover:border-accent transition-colors flex items-center justify-between group"
+                  class="text-left rounded-xl border border-border bg-surface px-5 py-4 hover:border-border-strong transition-colors flex items-center justify-between group"
                   data-quiz-opt data-key={question.key} data-value={opt}
                 >
                   <span>{opt}</span>
@@ -222,7 +221,7 @@ const checks = [
           <div class="mt-5 grid gap-2.5">
             {bonusGrounds.map((g) => (
               <label
-                class="flex items-start gap-3 text-left rounded-xl border border-border bg-surface px-5 py-4 cursor-pointer hover:border-accent transition-colors has-[:disabled]:opacity-55 has-[:disabled]:cursor-not-allowed has-[:disabled]:hover:border-border"
+                class="flex items-start gap-3 text-left rounded-xl border border-border bg-surface px-5 py-4 cursor-pointer hover:border-border-strong transition-colors has-[:disabled]:opacity-55 has-[:disabled]:cursor-not-allowed has-[:disabled]:hover:border-border"
                 data-ground-row
               >
                 <input
@@ -247,7 +246,7 @@ const checks = [
                 <span class="font-display font-semibold text-accent text-sm shrink-0">+{g.pct}%</span>
               </label>
             ))}
-            <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-raised px-5 py-4 cursor-pointer hover:border-accent transition-colors">
+            <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-raised px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
               <input type="checkbox" class="mt-1 w-4 h-4 accent-accent shrink-0" data-ground-none />
               <span class="text-[0.95rem] leading-snug font-medium">Нічого з переліченого</span>
             </label>
@@ -265,7 +264,7 @@ const checks = [
           </p>
           <div class="mt-5 grid gap-2.5">
             {hardBlockers.map((b) => (
-              <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-surface px-5 py-4 cursor-pointer hover:border-accent transition-colors">
+              <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-surface px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
                 <input type="checkbox" class="mt-1 w-4 h-4 accent-accent shrink-0" data-blocker value={b.id} data-label={b.label} />
                 <span class="text-[0.95rem] leading-snug">{b.label}</span>
               </label>
@@ -277,12 +276,12 @@ const checks = [
           <p class="mt-6 text-sm font-medium">А це впливає на бали перевірки в банку:</p>
           <div class="mt-2.5 grid gap-2.5">
             {softBlockers.map((b) => (
-              <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-surface/60 px-5 py-4 cursor-pointer hover:border-accent transition-colors">
+              <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-surface/60 px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
                 <input type="checkbox" class="mt-1 w-4 h-4 accent-accent shrink-0" data-soft value={b.id} data-label={b.label} />
                 <span class="text-[0.95rem] leading-snug text-muted">{b.label}</span>
               </label>
             ))}
-            <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-raised px-5 py-4 cursor-pointer hover:border-accent transition-colors">
+            <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-raised px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
               <input type="checkbox" class="mt-1 w-4 h-4 accent-accent shrink-0" data-blocker-none />
               <span class="text-[0.95rem] leading-snug font-medium">Нічого з переліченого</span>
             </label>

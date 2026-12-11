@@ -35,11 +35,22 @@ const { leadHref = '/#lead' } = Astro.props;
   [data-mobile-cta][data-in-view="true"] { display: none; }
 </style>
 <script>
+  // Одна залита кнопка на екран: нижня панель ховається, поки на екрані видно
+  // форму заявки або іншу головну кнопку сторінки.
   const panel = document.querySelector<HTMLElement>('[data-mobile-cta]');
-  const lead = document.getElementById('lead');
-  if (panel && lead && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      panel.dataset.inView = String(entry.isIntersecting);
-    }, { threshold: 0 }).observe(lead);
+  if (panel && 'IntersectionObserver' in window) {
+    const targets = [
+      document.getElementById('lead'),
+      ...Array.from(document.querySelectorAll<HTMLElement>('main .btn-primary')),
+    ].filter((el): el is HTMLElement => Boolean(el));
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      panel.dataset.inView = String(visible.size > 0);
+    }, { threshold: 0 });
+    targets.forEach((el) => io.observe(el));
   }
 </script>
