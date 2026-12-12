@@ -10,6 +10,7 @@ import MobileCta from '../components/MobileCta.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Icon from '../components/Icon.astro';
 import { getProgramStatus } from '../data/program';
+import GrantTabs from '../components/GrantTabs.astro';
 import { site } from '../data/site';
 
 const status = getProgramStatus();
@@ -284,6 +285,8 @@ const schema = {
       </div>
     </div>
   </section>
+
+  <GrantTabs />
 
   {/* Головне попередження: програма оновлюється */}
   <section class="py-8 md:py-14">

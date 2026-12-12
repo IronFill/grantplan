@@ -1,0 +1,41 @@
+---
+// Інструменти для самоперевірки: тест, калькулятор і чек-лист.
+// Раніше вони стояли трьома блоками на головній.
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileCta from '../components/MobileCta.astro';
+import PageHero from '../components/PageHero.astro';
+import Quiz from '../components/Quiz.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Icon from '../components/Icon.astro';
+---
+<Layout
+  title="Інструменти: тест на грант, калькулятор, чек-лист | ГрантПлан"
+  description="Безкоштовні інструменти для підготовки до гранту: тест, чи підходить вам програма, калькулятор грошей на запуск на шість місяців і чек-лист із 17 пунктів."
+  path="/instrumenty"
+>
+  <SiteHeader slot="header" />
+  <PageHero
+    title="Інструменти для перевірки ідеї"
+    lead="Три способи самостійно перевірити себе до розмови з нами: тест на відповідність програмі, калькулятор грошей на запуск і чек-лист перед поданням."
+  />
+  <section class="py-8 md:py-14">
+    <div class="container-site grid md:grid-cols-2 gap-6">
+      <div class="rounded-card-lg bg-surface border border-border p-6 md:p-8 flex flex-col">
+        <h2 class="text-xl font-display font-semibold">Калькулятор грошей на запуск</h2>
+        <p class="mt-2 text-muted flex-1">Порахуйте запас на шість місяців і перевірте, що буде, якщо відкриття затримається або продажі будуть нижчими за план. Є приклади для кав’ярні, салону й майстерні.</p>
+        <a href="/cashflow/" class="btn btn-ghost mt-5 self-start">Відкрити калькулятор</a>
+      </div>
+      <div class="rounded-card-lg bg-surface border border-border p-6 md:p-8 flex flex-col">
+        <h2 class="text-xl font-display font-semibold">Чек-лист: чи пройде ваша ідея</h2>
+        <p class="mt-2 text-muted flex-1">17 пунктів самоперевірки перед поданням заявки, за якими найчастіше відмовляють. PDF, п’ять хвилин.</p>
+        <a href="/checklist-vlasna-sprava.pdf" download class="btn btn-ghost mt-5 self-start" data-analytics="download_checklist"><Icon name="file-text" size={18} /> Завантажити PDF</a>
+      </div>
+    </div>
+  </section>
+  <Quiz />
+  <LeadForm />
+  <SiteFooter slot="footer" />
+  <MobileCta />
+</Layout>
