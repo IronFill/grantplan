@@ -26,6 +26,11 @@ const fields = [
         <button type="button" class="btn btn-ghost" data-example="workshop" disabled>Майстерня</button>
       </div>
       <p id="example-note" class="mt-3 text-sm text-muted">Навчальний приклад «Кав’ярня». Замініть умовні суми власними даними.</p>
+      <noscript>
+        <p class="mt-6 max-w-2xl rounded-card border border-border bg-surface px-4 py-3 text-base text-muted">
+          Калькулятор працює лише з увімкненим JavaScript: поля нижче стануть активними, щойно ви його ввімкнете.
+        </p>
+      </noscript>
       <div class="mt-7 grid lg:grid-cols-2 gap-8 items-start">
         <form id="cashflow-form" method="dialog" class="rounded-card-lg bg-surface border border-border p-5 md:p-7">
           <fieldset id="cashflow-inputs" disabled>

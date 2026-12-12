@@ -1,0 +1,32 @@
+---
+// Сторінка після заявки, надісланої звичайною формою, без JavaScript.
+// Сюди веде редирект 303 з /submit (src/lib/lead-form-post.js). Коли скрипти
+// працюють, подяка показується прямо у формі, і ця сторінка не потрібна.
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<Layout
+  title="Заявку надіслано | ГрантПлан"
+  description="Заявку на безкоштовний аудит ідеї отримано. Зв’яжемося з вами у Telegram або телефоном."
+  path="/diakuiemo"
+  noindex
+>
+  <SiteHeader slot="header" />
+  <PageHero
+    title="Заявку надіслано"
+    lead="Зв’яжемося з вами у Telegram або телефоном, щоб узгодити безкоштовний аудит."
+  />
+  <section class="py-8 md:py-14">
+    <div class="container-site container-text">
+      <p>На розмові обговоримо ідею й визначимо наступні кроки. Заявка не зобов’язує замовляти послуги.</p>
+      <p class="mt-4">Поки чекаєте, можна подивитися, як виглядає готова робота.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/keisy/" class="btn btn-primary">Подивитися кейси</a>
+        <a href="/" class="btn btn-ghost">На головну</a>
+      </div>
+    </div>
+  </section>
+  <SiteFooter slot="footer" />
+</Layout>

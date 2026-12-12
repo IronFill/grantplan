@@ -7,6 +7,7 @@
 // у /comments (Netlify Blobs, парний ендпоінт — functions/comments.js для
 // Cloudflare Pages).
 import Icon from './Icon.astro';
+import { site } from '../data/site';
 ---
 {/* Секція в тому самому .container-site, що й решта головної: заголовок на
      всю ширину, нижче — форма (ліворуч, липка) і стрічка коментарів
@@ -21,7 +22,13 @@ import Icon from './Icon.astro';
       </p>
     </div>
 
-    <div class="mt-10 grid lg:grid-cols-[0.95fr_1.15fr] gap-8 lg:gap-12 items-start">
+    {/* Стрічку й форму обслуговує скрипт; без нього показуємо лише пояснення нижче. */}
+    <noscript>
+      <p class="mt-8 max-w-2xl rounded-card border border-border bg-surface px-4 py-3 text-base text-muted">
+        Коментарі завантажуються й надсилаються лише з увімкненим JavaScript. Без нього напишіть нам у <a href={site.telegram} target="_blank" rel="noopener" class="text-accent underline underline-offset-4">Telegram</a>, відповімо в робочий час.
+      </p>
+    </noscript>
+    <div class="mt-10 grid lg:grid-cols-[0.95fr_1.15fr] gap-8 lg:gap-12 items-start" data-js-only>
     <form id="comments-form" method="post" novalidate class="reveal lg:sticky lg:top-24 rounded-card-lg bg-surface border border-border p-5 md:p-6 space-y-4">
       {/* Honeypot */}
       <div class="hidden" aria-hidden="true">

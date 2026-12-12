@@ -88,6 +88,7 @@ const isCurrentGroup = (g: (typeof navGroups)[number]) =>
         class="icon-btn hover:text-accent hover:border-border-strong hidden lg:inline-flex"
         aria-label="Перемкнути тему"
         data-theme-toggle
+        data-js-only
       >
         <Icon name="sun" size={20} class="icon-sun" />
         <Icon name="moon" size={20} class="icon-moon" />
@@ -201,6 +202,7 @@ const isCurrentGroup = (g: (typeof navGroups)[number]) =>
         type="button"
         class="inline-flex items-center gap-2 min-h-[44px] text-sm text-muted hover:text-accent transition-colors"
         data-theme-toggle
+        data-js-only
       >
         <Icon name="sun" size={17} class="icon-sun" />
         <Icon name="moon" size={17} class="icon-moon" />

@@ -68,8 +68,9 @@ const tabs = [
     </div>
 
     <div class="reveal mt-10" data-tabs>
-      {/* Перемикач: список в один стовпчик на мобільному (без горизонтальної прокрутки), ряд на десктопі */}
-      <div class="flex flex-col gap-2 md:grid md:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]" role="tablist" aria-label="Грантові напрями">
+      {/* Перемикач: список в один стовпчик на мобільному (без горизонтальної прокрутки), ряд на десктопі.
+           Без JavaScript його не показуємо: усі три панелі й так відкриті, кожна зі своїм заголовком. */}
+      <div class="flex flex-col gap-2 md:grid md:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]" role="tablist" aria-label="Грантові напрями" data-js-only>
         {tabs.map((t, i) => (
           <button
             type="button"
