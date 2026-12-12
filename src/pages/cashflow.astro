@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import LeadForm from '../components/LeadForm.astro';
@@ -16,8 +17,8 @@ const fields = [
 <Layout title="Чи вистачить грошей на запуск? Калькулятор | ГрантПлан" description="Перевірте залишок грошей на шість місяців: витрати на старт, затримка відкриття та падіння продажів. Три навчальні приклади й таблиця для завантаження." path="/cashflow">
   <SiteHeader slot="header" />
     <section class="container-site pt-28 md:pt-36 pb-8 md:pb-14">
-      <a href="/poslugy/" class="text-muted underline underline-offset-4">Послуги ГрантПлан</a>
-      <h1 class="mt-5 max-w-4xl text-4xl md:text-6xl leading-tight">Обладнання купили.<br /><span class="text-accent">На запуск вистачить?</span></h1>
+      <Breadcrumbs crumbs={[{ label: 'Інструменти', href: '/instrumenty/' }]} />
+      <h1 class="max-w-4xl text-4xl md:text-6xl leading-tight">Обладнання купили.<br /><span class="text-accent">На запуск вистачить?</span></h1>
       <p class="mt-5 max-w-2xl text-lg text-muted">Перевірте гроші на наступні шість місяців. Змініть дату відкриття або прогноз продажів і подивіться, коли може знадобитися додатковий резерв.</p>
       <div class="mt-8 flex flex-wrap gap-3" role="group" aria-label="Навчальні приклади">
         <button type="button" class="btn btn-ghost" data-example="cafe" disabled>Кав’ярня</button>

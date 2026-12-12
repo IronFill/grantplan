@@ -17,7 +17,7 @@ const sums = [
     <dl class="mt-8 grid sm:grid-cols-3 gap-x-8 gap-y-6">
       {sums.map((s) => (
         <div class="border-l-2 border-border-strong pl-4">
-          <dd class="font-display font-semibold text-[1.375rem] sm:text-[1.75rem] leading-tight text-ink tabular-nums whitespace-nowrap">{s.value}</dd>
+          <dd class="font-display font-semibold text-2xl sm:text-3xl leading-tight text-ink tabular-nums whitespace-nowrap">{s.value}</dd>
           <dt class="mt-1 text-muted">{s.label}</dt>
         </div>
       ))}
@@ -26,6 +26,6 @@ const sums = [
       <a href="/umovy-prohramy/" class="btn-text" data-analytics="click_umovy_strip">Умови програми з офіційних джерел <Icon name="arrow-right" size={16} /></a>
       <a href="/instrumenty/#quiz" class="btn-text" data-analytics="click_quiz_strip">Перевірити, чи підходить вам грант <Icon name="arrow-right" size={16} /></a>
     </div>
-    <p class="mt-4 text-sm text-muted max-w-3xl">Суми з надбавками, за постановою КМУ від 15 травня 2026 р. № 616. Точну суму під ваш випадок рахуємо на безкоштовному аудиті.</p>
+    <p class="mt-4 text-base text-muted max-w-3xl">Суми з надбавками, за постановою КМУ від 15 травня 2026 р. № 616. Точну суму під ваш випадок рахуємо на безкоштовному аудиті.</p>
   </div>
 </section>

@@ -113,14 +113,14 @@ const tabs = [
                   <h3 class="mt-4 text-xl font-display font-semibold">{t.label}</h3>
                   <p class="mt-2 text-muted max-w-xl">{t.audience}</p>
                 </div>
-                <div class="font-display font-semibold text-2xl sm:text-[1.75rem] text-ink whitespace-nowrap">{t.limit}</div>
+                <div class="font-display font-semibold text-2xl sm:text-3xl text-ink whitespace-nowrap">{t.limit}</div>
               </div>
 
               <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {t.tiers.map((tier) => (
                   <div class="border-l-2 border-border-strong pl-4">
                     <div class="font-display font-semibold text-lg text-ink">{tier.sum}</div>
-                    <p class="mt-1.5 text-sm text-muted leading-relaxed">{tier.cond}</p>
+                    <p class="mt-1.5 text-base text-muted leading-relaxed">{tier.cond}</p>
                   </div>
                 ))}
               </div>
@@ -142,7 +142,7 @@ const tabs = [
                 </div>
                 {t.note && (
                   <div class="border-l-2 border-border-strong pl-4">
-                    <p class="text-sm text-muted leading-relaxed">{t.note}</p>
+                    <p class="text-base text-muted leading-relaxed">{t.note}</p>
                   </div>
                 )}
               </div>
@@ -156,7 +156,7 @@ const tabs = [
       </div>
     </div>
 
-    <p class="reveal mt-6 text-sm text-muted max-w-3xl">
+    <p class="reveal mt-6 text-base text-muted max-w-3xl">
       Умови подано за постановою КМУ від 15 травня 2026 р. № 616, чинною з 1 вересня 2026 року. Деталі та посилання на <a href="/umovy-prohramy/" class="text-accent underline underline-offset-2 decoration-accent/40 hover:decoration-accent">офіційні джерела</a> — на сторінці умов програми.
     </p>
   </div>

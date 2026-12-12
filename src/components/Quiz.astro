@@ -155,7 +155,7 @@ const checks = [
         <h3 class="font-display font-semibold text-sm uppercase tracking-wide text-muted">Що перевіряємо</h3>
         <ul class="mt-4 space-y-2.5">
           {checks.map((c) => (
-            <li class="flex items-start gap-3 text-[0.95rem] leading-snug">
+            <li class="flex items-start gap-3 text-base leading-snug">
               <Icon name="check" size={16} class="text-success shrink-0 mt-1" />
               <span>{c}</span>
             </li>
@@ -163,7 +163,7 @@ const checks = [
         </ul>
       </div>
 
-      <p class="mt-7 flex items-start gap-2.5 text-sm text-muted">
+      <p class="mt-7 flex items-start gap-2.5 text-base text-muted">
         <Icon name="shield" size={16} class="text-accent shrink-0 mt-0.5" />
         <span>Відповіді бачите лише ви — нам вони потраплять, тільки якщо самі залишите контакти в кінці.</span>
       </p>
@@ -235,7 +235,7 @@ const checks = [
                   data-requires-entity={g.requiresEntity ? '' : undefined}
                 />
                 <span class="flex-1 min-w-0">
-                  <span class="block text-[0.95rem] leading-snug">{g.label}</span>
+                  <span class="block text-base leading-snug">{g.label}</span>
                   {g.hint && <span class="block mt-1 text-xs text-muted leading-relaxed">{g.hint}</span>}
                   {g.requiresEntity && (
                     <span class="mt-1 text-xs text-accent leading-relaxed hidden" data-entity-note>
@@ -248,7 +248,7 @@ const checks = [
             ))}
             <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-raised px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
               <input type="checkbox" class="mt-1 w-4 h-4 accent-accent shrink-0" data-ground-none />
-              <span class="text-[0.95rem] leading-snug font-medium">Нічого з переліченого</span>
+              <span class="text-base leading-snug font-medium">Нічого з переліченого</span>
             </label>
           </div>
           <button type="button" class="btn btn-primary w-full mt-5" data-quiz-next>Далі</button>
@@ -266,7 +266,7 @@ const checks = [
             {hardBlockers.map((b) => (
               <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-surface px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
                 <input type="checkbox" class="mt-1 w-4 h-4 accent-accent shrink-0" data-blocker value={b.id} data-label={b.label} />
-                <span class="text-[0.95rem] leading-snug">{b.label}</span>
+                <span class="text-base leading-snug">{b.label}</span>
               </label>
             ))}
           </div>
@@ -278,12 +278,12 @@ const checks = [
             {softBlockers.map((b) => (
               <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-surface/60 px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
                 <input type="checkbox" class="mt-1 w-4 h-4 accent-accent shrink-0" data-soft value={b.id} data-label={b.label} />
-                <span class="text-[0.95rem] leading-snug text-muted">{b.label}</span>
+                <span class="text-base leading-snug text-muted">{b.label}</span>
               </label>
             ))}
             <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-raised px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
               <input type="checkbox" class="mt-1 w-4 h-4 accent-accent shrink-0" data-blocker-none />
-              <span class="text-[0.95rem] leading-snug font-medium">Нічого з переліченого</span>
+              <span class="text-base leading-snug font-medium">Нічого з переліченого</span>
             </label>
           </div>
           <button type="button" class="btn btn-primary w-full mt-5" data-quiz-finish>Показати результат</button>

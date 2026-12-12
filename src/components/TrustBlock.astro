@@ -54,10 +54,10 @@ const triggers = [
             <div class="text-sm text-muted">Юрист, ГрантПлан</div>
           </div>
         </div>
-        <p class="mt-5 text-[0.95rem] sm:text-base leading-relaxed">
+        <p class="mt-5 text-base sm:text-base leading-relaxed">
           Грант «Власна справа» — це не лотерея. Це процедура з бальною системою: спочатку банк перевіряє ділову репутацію й дані заявки, і без 99 балів на цьому етапі до співбесіди просто не доходить; сама співбесіда додає ще до 50 балів, а підсумково для розгляду потрібно 130. Людина, яка цього не знає, подається наосліп і щиро вважає відмову несправедливістю.
         </p>
-        <p class="mt-3 text-[0.95rem] sm:text-base leading-relaxed text-muted">
+        <p class="mt-3 text-base sm:text-base leading-relaxed text-muted">
           Перед поданням ми перевіряємо відповідність формальним критеріям, узгодженість опису, кошторису та фінансової моделі, а також готуємо заявника пояснювати розрахунки своїми словами. Не кожну перешкоду можна усунути підготовкою документів: виявлені обмеження обговорюємо до оплати. Остаточне рішення залишається за грантодавцем.
         </p>
         <a href="/#lead" class="btn btn-primary mt-6" data-analytics="click_trust_cta">
@@ -71,7 +71,7 @@ const triggers = [
           <div class="py-5 first:pt-0 last:pb-0">
             <div class="font-display font-semibold text-lg text-accent">{t.value}</div>
             <div class="mt-1 text-sm font-medium">{t.label}</div>
-            <p class="mt-2 text-sm text-muted leading-relaxed">{t.text}</p>
+            <p class="mt-2 text-base text-muted leading-relaxed">{t.text}</p>
             {t.href && (
               <a href={t.href} class="mt-3 py-1 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:gap-2 transition-all">
                 Дивитись кейс <Icon name="arrow-right" size={15} />

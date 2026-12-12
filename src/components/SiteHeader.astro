@@ -33,7 +33,7 @@ const isCurrentGroup = (g: (typeof navGroups)[number]) =>
           <a
             href={g.href}
             aria-current={isCurrentGroup(g) ? 'true' : undefined}
-            class={`inline-flex items-center gap-1 rounded-lg px-3 min-h-[44px] text-[0.95rem] whitespace-nowrap transition-colors hover:text-ink ${isCurrentGroup(g) ? 'text-ink font-semibold' : 'text-muted'}`}
+            class={`inline-flex items-center gap-1 rounded-lg px-3 min-h-[44px] text-base whitespace-nowrap transition-colors hover:text-ink ${isCurrentGroup(g) ? 'text-ink font-semibold' : 'text-muted'}`}
           >
             {g.label}
             {g.links.length > 1 && <Icon name="chevron-down" size={14} class="opacity-60" />}
@@ -45,7 +45,7 @@ const isCurrentGroup = (g: (typeof navGroups)[number]) =>
                   <a
                     href={l.href}
                     aria-current={isCurrent(l.href) ? 'page' : undefined}
-                    class={`block rounded-lg px-3 py-2.5 text-[0.95rem] hover:bg-raised transition-colors ${isCurrent(l.href) ? 'font-semibold text-ink' : 'text-ink'}`}
+                    class={`block rounded-lg px-3 py-2.5 text-base hover:bg-raised transition-colors ${isCurrent(l.href) ? 'font-semibold text-ink' : 'text-ink'}`}
                   >{l.label}</a>
                 </li>
               ))}
@@ -65,7 +65,7 @@ const isCurrentGroup = (g: (typeof navGroups)[number]) =>
       >
         <Icon name="phone" size={20} />
       </a>
-      <a href={leadHref} class="hidden md:inline-flex lg:hidden xl:inline-flex btn btn-ghost !min-h-[44px] !py-2.5 !px-5 text-[0.95rem] whitespace-nowrap">
+      <a href={leadHref} class="hidden md:inline-flex lg:hidden xl:inline-flex btn btn-ghost !min-h-[44px] !py-2.5 !px-5 text-base whitespace-nowrap">
         Безкоштовний аудит
       </a>
 

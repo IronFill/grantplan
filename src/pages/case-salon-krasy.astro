@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import MobileCta from '../components/MobileCta.astro';
@@ -77,9 +78,7 @@ const risks = [
   {/* Hero кейса */}
   <section class="relative pt-28 md:pt-36 pb-8 md:pb-14 border-b border-border/70">
     <div class="container-site">
-      <a href="/keisy/" class="inline-flex items-center gap-2 text-muted hover:text-ink text-sm mb-6">
-        ← Приклади робіт
-      </a>
+      <Breadcrumbs crumbs={[{ label: 'Кейси', href: '/keisy/' }]} />
       <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
         <Icon name="badge-check" size={14} class="text-success" /> Реальний кейс · грант отримано
       </span>
@@ -165,7 +164,7 @@ const risks = [
           </div>
         ))}
       </div>
-      <p class="reveal mt-4 text-sm text-muted flex items-center gap-2">
+      <p class="reveal mt-4 text-base text-muted flex items-center gap-2">
         <Icon name="wallet" size={16} class="text-accent" /> Змішана модель знижує ефективну матеріаломісткість салону з 23,4% до 20,4% від доходу
       </p>
     </div>
@@ -198,7 +197,7 @@ const risks = [
           </tbody>
         </table>
       </div>
-      <p class="reveal mt-4 text-sm text-muted">Плюс власний внесок заявника 95 000 ₴ — стартові витратні матеріали, оренда за перші два місяці, оформлення документів.</p>
+      <p class="reveal mt-4 text-base text-muted">Плюс власний внесок заявника 95 000 ₴ — стартові витратні матеріали, оренда за перші два місяці, оформлення документів.</p>
     </div>
   </section>
 
@@ -228,7 +227,7 @@ const risks = [
           <div class="reveal rounded-card bg-surface border border-border p-6">
             <span class="inline-grid place-items-center w-9 h-9 rounded-lg bg-accent text-accent-ink font-display font-semibold">{s.n}</span>
             <h3 class="mt-4 font-display font-semibold">{s.title}</h3>
-            <p class="mt-2 text-sm text-muted">{s.text}</p>
+            <p class="mt-2 text-base text-muted">{s.text}</p>
           </div>
         ))}
       </div>
@@ -262,7 +261,7 @@ const risks = [
               <Icon name="shield-check" size={22} class="text-accent shrink-0 mt-0.5" />
               <div>
                 <h3 class="font-display font-semibold">{r.title}</h3>
-                <p class="mt-1.5 text-sm text-muted">{r.text}</p>
+                <p class="mt-1.5 text-base text-muted">{r.text}</p>
               </div>
             </div>
           </div>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import MobileCta from '../../components/MobileCta.astro';
@@ -53,7 +54,7 @@ const locked = [
 
   <section class="relative pt-28 md:pt-36 pb-8 md:pb-14 border-b border-border/70">
     <div class="container-site container-text">
-      <a href="/granty/" class="flex w-fit items-center gap-2 text-muted hover:text-ink text-sm py-2 -mt-2 mb-4">← Усі програми</a>
+      <Breadcrumbs crumbs={[{ label: 'Каталог грантів', href: '/granty/' }]} />
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <span class="inline-flex items-center rounded-full bg-accent/10 text-accent px-2.5 py-1 font-medium">{KIND[p.kind].label}</span>
         <span data-status-badge class={'inline-flex items-center rounded-full px-2.5 py-1 font-medium ' + tone[info.tone]}>{info.label}</span>
@@ -69,7 +70,7 @@ const locked = [
       <div class="grid gap-6">
         <div class="rounded-card bg-surface border border-border p-6 md:p-7">
           <h2 class="text-xl font-display font-semibold">Коротко про програму</h2>
-          <dl class="mt-4 grid gap-4 text-[0.97rem]">
+          <dl class="mt-4 grid gap-4 text-base">
             {amount && (
               <div><dt class="text-sm text-muted">Сума</dt><dd class="mt-0.5 font-medium">{amount}</dd></div>
             )}
@@ -126,12 +127,12 @@ const locked = [
           <Icon name="shield-check" size={15} /> Повна карточка
         </span>
         <h2 class="mt-2 text-xl font-display font-semibold">Що ще ми знаємо про цю програму</h2>
-        <ul class="mt-4 grid gap-2.5 text-[0.95rem]">
+        <ul class="mt-4 grid gap-2.5 text-base">
           {locked.map((item) => (
             <li class="flex gap-2.5"><Icon name="check" size={17} class="text-success shrink-0 mt-0.5" /> <span>{item}</span></li>
           ))}
         </ul>
-        <p class="mt-5 text-sm text-muted leading-relaxed">
+        <p class="mt-5 text-base text-muted leading-relaxed">
           Ми готуємо платну підписку з повними умовами й сповіщеннями про нові набори. Поки що повний розбір під вашу ситуацію робимо на безкоштовному аудиті.
         </p>
         <div class="mt-5 grid gap-3">
@@ -153,7 +154,7 @@ const locked = [
     </div>
 
     <div class="container-site mt-10">
-      <p class="max-w-3xl text-sm text-muted leading-relaxed">
+      <p class="max-w-3xl text-base text-muted leading-relaxed">
         Це довідкова інформація, а не юридична консультація й не гарантія отримання коштів. Умови програм змінюються, тому перед поданням
         звіряйте їх з офіційним джерелом. Кінцеве рішення про фінансування ухвалює оператор програми.
       </p>

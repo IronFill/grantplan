@@ -79,11 +79,11 @@ const plans = [
             </span>
           )}
           <h3 class="text-xl font-display font-semibold">{p.name}</h3>
-          <div class="mt-3 font-display font-semibold text-2xl sm:text-[1.75rem] text-accent">{p.price}</div>
+          <div class="mt-3 font-display font-semibold text-2xl sm:text-3xl text-accent">{p.price}</div>
 
           <ul class="mt-6 space-y-3 flex-1">
             {p.features.map((f) => (
-              <li class="flex items-start gap-2.5 text-[0.95rem]">
+              <li class="flex items-start gap-2.5 text-base">
                 <Icon name="check" size={18} class="text-success shrink-0 mt-0.5" />
                 <span>{f}</span>
               </li>
@@ -110,13 +110,13 @@ const plans = [
       ))}
     </div>
 
-    <p class="reveal mt-6 text-sm text-muted text-center">
+    <p class="reveal mt-6 text-base text-muted text-center">
       Доопрацювання плану після відмови — {rework.label} · Оплата частинами: 50% аванс, 50% після готовності
     </p>
     <p class="reveal mt-2 text-sm text-muted text-center">
       Строки підготовки рахуємо з моменту отримання заповненої анкети та авансу.
     </p>
-    <p class="reveal mt-3 text-sm text-muted text-center max-w-3xl mx-auto">
+    <p class="reveal mt-3 text-base text-muted text-center max-w-3xl mx-auto">
       «Бізнес-план» — для самостійного подання. «Під ключ» додає супровід подання та підготовку до співбесіди.
       Два раунди правок стосуються погодженого завдання; новий напрям або зміна вихідних даних можуть потребувати окремої оцінки.
     </p>
