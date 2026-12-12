@@ -113,7 +113,7 @@ const risks = [
   <SiteHeader slot="header" />
 
   {/* Hero кейса */}
-  <section class="relative pt-28 md:pt-36 pb-12 md:pb-16 border-b border-border/70">
+  <section class="relative pt-28 md:pt-36 pb-8 md:pb-14 border-b border-border/70">
     <div class="container-site">
       <a href="/#case" class="inline-flex items-center gap-2 text-muted hover:text-ink text-sm mb-6">
         ← Приклади робіт
@@ -131,7 +131,7 @@ const risks = [
   </section>
 
   {/* Факти */}
-  <section class="py-12 md:py-16">
+  <section class="py-8 md:py-14">
     <div class="container-site grid grid-cols-2 lg:grid-cols-4 gap-4">
       {facts.map((f) => (
         <div class="reveal rounded-card bg-surface border border-border p-5">
@@ -157,7 +157,7 @@ const risks = [
   </section>
 
   {/* Що знайшов аудит */}
-  <section class="py-12 md:py-16 border-t border-border/70 bg-surface/30">
+  <section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">
     <div class="container-site">
       <h2 class="reveal text-2xl sm:text-3xl">Що показала перевірка наданих документів</h2>
       <p class="reveal mt-2 text-muted max-w-2xl">Три моменти, які потрібно було врегулювати до подання заявки — жоден із них не «дрібниця».</p>
@@ -174,11 +174,11 @@ const risks = [
   </section>
 
   {/* Кошторис */}
-  <section class="py-12 md:py-16">
+  <section class="py-8 md:py-14">
     <div class="container-site">
       <h2 class="reveal text-2xl sm:text-3xl">Кошторис закупівлі обладнання</h2>
       <p class="reveal mt-2 text-muted">За п'ятьма договорами постачання та двома ціновими пропозиціями — сума перевищує ліміт гранту.</p>
-      <div class="reveal mt-6 overflow-x-auto rounded-card border border-border">
+      <div class="reveal mt-6 overflow-x-auto rounded-card border border-border" tabindex="0" role="group" aria-label="Таблиця: кошторис закупівлі обладнання">
         <table class="w-full text-left border-collapse min-w-[420px]">
           <thead>
             <tr class="bg-surface text-sm text-muted">
@@ -195,7 +195,7 @@ const risks = [
             ))}
             <tr class="border-t border-border bg-surface/60">
               <td class="py-4 px-5 font-display font-semibold">Разом за наданими документами</td>
-              <td class="py-4 px-5 text-right font-display font-extrabold text-accent tabular-nums">{uah(estimateTotal)}</td>
+              <td class="py-4 px-5 text-right font-display font-semibold text-accent tabular-nums">{uah(estimateTotal)}</td>
             </tr>
           </tbody>
         </table>
@@ -207,14 +207,14 @@ const risks = [
   </section>
 
   {/* Врегулювання ліміту */}
-  <section class="py-12 md:py-16 border-t border-border/70 bg-surface/30">
+  <section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">
     <div class="container-site">
       <h2 class="reveal text-2xl sm:text-3xl">Як вклались у ліміт без втрати обладнання</h2>
       <p class="reveal mt-2 text-muted">Винести за межі гранту можна було лише одну позицію — ту, без якої сервіс усе одно запрацює з першого дня.</p>
       <div class="mt-6 grid sm:grid-cols-3 gap-4">
         {funding.map((f) => (
           <div class="reveal rounded-card bg-surface border border-border p-6">
-            <div class="font-display font-extrabold text-2xl text-accent">{uah(f.value)}</div>
+            <div class="font-display font-semibold text-2xl text-accent">{uah(f.value)}</div>
             <div class="mt-2 font-medium">{f.label}</div>
             <p class="mt-1.5 text-sm text-muted">{f.note}</p>
           </div>
@@ -227,7 +227,7 @@ const risks = [
   </section>
 
   {/* Чого бракувало */}
-  <section class="py-12 md:py-16">
+  <section class="py-8 md:py-14">
     <div class="container-site">
       <h2 class="reveal text-2xl sm:text-3xl">Обладнання, якого бракувало в закупівлі</h2>
       <p class="reveal mt-2 text-muted max-w-2xl">
@@ -251,11 +251,11 @@ const risks = [
   </section>
 
   {/* Ціни */}
-  <section class="py-12 md:py-16 border-t border-border/70 bg-surface/30">
+  <section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">
     <div class="container-site">
       <h2 class="reveal text-2xl sm:text-3xl">Прайс-лист звірено з ринком</h2>
       <p class="reveal mt-2 text-muted">Ціни звірено з відкритим прайс-листом діючого харківського СТО — ставки на 10–15% нижчі за мережеві сервіси саме за рахунок відсутності оренди, а не економії на якості.</p>
-      <div class="reveal mt-6 overflow-x-auto rounded-card border border-border">
+      <div class="reveal mt-6 overflow-x-auto rounded-card border border-border" tabindex="0" role="group" aria-label="Таблиця: прайс-лист і ринкові ціни">
         <table class="w-full text-left border-collapse min-w-[420px]">
           <thead>
             <tr class="bg-surface text-sm text-muted">
@@ -280,7 +280,7 @@ const risks = [
   </section>
 
   {/* Фінрезультати */}
-  <section class="py-12 md:py-16">
+  <section class="py-8 md:py-14">
     <div class="container-site">
       <h2 class="reveal text-2xl sm:text-3xl">Фінансовий прогноз</h2>
       <p class="reveal mt-2 text-muted">На плановій потужності 60% завантаження постів: дохід 136,9 тис ₴/міс, витрати 89,0 тис ₴/міс.</p>
@@ -288,7 +288,7 @@ const risks = [
         {financials.map((f) => (
           <div class="reveal rounded-card bg-raised border border-border p-6 text-center sm:text-left">
             <Icon name="trending-up" size={22} class="text-success mx-auto sm:mx-0" />
-            <div class="mt-3 font-display font-extrabold text-2xl sm:text-3xl text-accent">{f.value}</div>
+            <div class="mt-3 font-display font-semibold text-2xl sm:text-3xl text-accent">{f.value}</div>
             <div class="mt-1 text-sm text-muted">{f.label}</div>
           </div>
         ))}
@@ -298,11 +298,11 @@ const risks = [
   </section>
 
   {/* Оподаткування */}
-  <section class="py-12 md:py-16 border-t border-border/70 bg-surface/30">
+  <section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">
     <div class="container-site container-text">
       <h2 class="reveal text-2xl sm:text-3xl">Податковий режим: 2 група проти 3 групи</h2>
       <p class="reveal mt-2 text-muted">Для СТО на другій групі податок фіксований і не залежить від обороту — істотна економія за помітного обмеження.</p>
-      <div class="reveal mt-6 overflow-x-auto rounded-card border border-border">
+      <div class="reveal mt-6 overflow-x-auto rounded-card border border-border" tabindex="0" role="group" aria-label="Таблиця: порівняння податкових режимів">
         <table class="w-full text-left border-collapse min-w-[420px]">
           <thead>
             <tr class="bg-surface text-sm text-muted">
@@ -315,7 +315,7 @@ const risks = [
             {taxRows.map((r) => (
               <tr class={'border-t border-border' + (r.label === 'РАЗОМ на рік' ? ' bg-surface/60' : '')}>
                 <td class={'py-3.5 px-5' + (r.label === 'РАЗОМ на рік' ? ' font-display font-semibold' : '')}>{r.label}</td>
-                <td class={'py-3.5 px-5 text-right tabular-nums' + (r.label === 'РАЗОМ на рік' ? ' font-display font-extrabold text-accent' : ' font-medium')}>{r.g2}</td>
+                <td class={'py-3.5 px-5 text-right tabular-nums' + (r.label === 'РАЗОМ на рік' ? ' font-display font-semibold text-accent' : ' font-medium')}>{r.g2}</td>
                 <td class="py-3.5 px-5 text-right font-medium tabular-nums">{r.g3}</td>
               </tr>
             ))}
@@ -327,13 +327,13 @@ const risks = [
   </section>
 
   {/* Календар запуску */}
-  <section class="py-12 md:py-16">
+  <section class="py-8 md:py-14">
     <div class="container-site">
       <h2 class="reveal text-2xl sm:text-3xl">Календарний план запуску</h2>
       <div class="mt-6 grid md:grid-cols-4 gap-4">
         {stages.map((s) => (
           <div class="reveal rounded-card bg-surface border border-border p-6">
-            <span class="inline-grid place-items-center w-9 h-9 rounded-lg bg-accent text-accent-ink font-display font-extrabold">{s.n}</span>
+            <span class="inline-grid place-items-center w-9 h-9 rounded-lg bg-accent text-accent-ink font-display font-semibold">{s.n}</span>
             <h3 class="mt-4 font-display font-semibold">{s.title}</h3>
             <p class="mt-2 text-sm text-muted">{s.text}</p>
           </div>
@@ -343,7 +343,7 @@ const risks = [
   </section>
 
   {/* Ризики */}
-  <section class="py-12 md:py-16 border-t border-border/70 bg-surface/30">
+  <section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">
     <div class="container-site">
       <h2 class="reveal text-2xl sm:text-3xl">Ризики та їх мінімізація</h2>
       <p class="reveal mt-2 text-muted">Перші два з цих ризиків визначають життєздатність проєкту найбільше — тому прописані з конкретними, а не загальними заходами.</p>
@@ -364,10 +364,9 @@ const risks = [
   </section>
 
   {/* CTA */}
-  <section class="py-14 md:py-20 border-t border-border/70">
+  <section class="py-8 md:py-14 border-t border-border/70">
     <div class="container-site">
       <div class="reveal rounded-card-lg bg-raised border border-accent/70 p-8 md:p-12 text-center relative overflow-hidden">
-        <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full blur-[100px] opacity-15" style="background:radial-gradient(circle,var(--color-accent),transparent 70%)" aria-hidden="true"></div>
         <h2 class="relative text-2xl sm:text-4xl">Хочу такий план під свою ідею</h2>
         <p class="relative mt-4 text-muted text-lg max-w-xl mx-auto">Почніть із безкоштовного аудиту — чесно скажемо, чи проходить ваша ідея, ще до оплати.</p>
         <a href="/#lead" class="relative btn btn-primary mt-7" data-analytics="click_cta_case">Отримати безкоштовний аудит</a>

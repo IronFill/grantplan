@@ -54,7 +54,7 @@ export const audiences: Audience[] = [
         text: 'Пріоритетний сектор, прифронтовий регіон, робочі місця — надбавки підсумовуються. Підкажемо, як структурувати проєкт, щоб зібрати їх максимум у межах стелі напряму.',
       },
     ],
-    exampleCaseHref: '/case-ripak',
+    exampleCaseHref: '/case-ripak/',
   },
   {
     slug: 'veteranam',

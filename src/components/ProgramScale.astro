@@ -15,7 +15,7 @@ const rows = [
   { label: 'Повторний грант', sum: 'один раз', kh: 'після виконання умов попереднього' },
 ];
 ---
-<section class="py-14 md:py-20 border-t border-border/70 bg-surface/30">
+<section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">
   <div class="container-site">
     <div class="reveal max-w-2xl">
       <h2 class="text-3xl sm:text-4xl">Скільки можна отримати у 2026 році</h2>
@@ -28,7 +28,7 @@ const rows = [
             <Icon name="wallet" size={20} class="text-accent" />
             <span class="font-medium">{r.label}</span>
           </div>
-          <div class="mt-3 font-display font-extrabold text-xl text-accent">{r.sum}</div>
+          <div class="mt-3 font-display font-semibold text-xl text-accent">{r.sum}</div>
           {r.kh && <div class="mt-1 text-sm text-success">{r.kh}</div>}
         </div>
       ))}
@@ -36,7 +36,7 @@ const rows = [
 
     <p class="reveal mt-6 text-sm text-muted max-w-3xl">
       Умови за постановою КМУ від 15 травня 2026 р. № 616, чинною з 1 вересня 2026 року. Надбавки підсумовуються, але сума не може перевищити стелю напряму. Перевіряємо чинну на дату подання редакцію порядку перед кожною заявкою.
-      <a href="/umovy-prohramy" class="text-accent underline underline-offset-2 decoration-accent/40 hover:decoration-accent">Повні умови з посиланнями на офіційні джерела →</a>
+      <a href="/umovy-prohramy/" class="text-accent underline underline-offset-2 decoration-accent/40 hover:decoration-accent">Повні умови з посиланнями на офіційні джерела →</a>
     </p>
 
     <div class="reveal mt-8 rounded-card bg-surface border border-border p-6 md:p-7 max-w-3xl">

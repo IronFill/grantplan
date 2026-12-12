@@ -2,23 +2,18 @@
 // Повний список відгуків — для сторінки /vidhuky. Короткий тизер на
 // головній — у ReviewsTeaser.astro; обидва читають один масив із
 // ../data/reviews, щоб тексти не розходились.
+// Власного заголовка блок не має: заголовок і лід дає шапка сторінки /vidhuky.
+// Раніше той самий текст стояв двічі поспіль.
 import Icon from './Icon.astro';
 import { reviews } from '../data/reviews';
 ---
-<section class="py-14 md:py-20 border-t border-border/70">
+<section class="py-8 md:py-14" aria-label="Відгуки клієнтів">
   <div class="container-site">
-    <div class="reveal max-w-2xl">
-      <span class="text-accent font-display font-semibold text-sm uppercase tracking-wide">Досвід клієнтів</span>
-      <h2 class="mt-2 text-3xl sm:text-4xl">Що кажуть клієнти</h2>
-      <p class="mt-3 text-muted text-lg">
-        Не «дякую, все супер», а розбір по етапах: що знайшли на аудиті, як рахували кошторис і фінмодель, як минула співбесіда і що було після рішення.
-      </p>
-    </div>
 
     {/* Статична сітка замість каруселі: до правки тут була автопрокрутка
          по 2 картки за раз, і половина відгуків фізично не долистувалась.
          Відгуків лише чотири і кожен цінний — усі мають бути одразу видимі. */}
-    <div class="reveal mt-8 grid sm:grid-cols-2 gap-5">
+    <div class="reveal grid sm:grid-cols-2 gap-5">
       {reviews.map((r) => (
         <figure class="h-full rounded-card bg-surface border border-border p-6 flex flex-col">
           <Icon name="quote" size={28} class="text-accent/40" />

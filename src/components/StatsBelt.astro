@@ -12,24 +12,21 @@ const stats = [
   { to: 34000, suffix: '+', value: `${fmt(34000)}+`, label: 'підприємців по Україні вже отримали грант за програмою' },
 ];
 ---
-<section class="py-12 md:py-16 border-y border-border/70 bg-surface/40">
+<section class="py-8 md:py-14 border-y border-border/70 bg-surface/40">
   {/* На вузькому екрані — один стовпчик з розділювачами-лініями.
        Дві колонки тут ламали головне: «до 500 000 ₴» переносилось на три
        рядки з осиротілою гривнею, а вертикальні лінії між рядками сітки
        не збігались, бо підписи різної довжини. */}
-  <div class="container-site grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-x-8 sm:gap-y-10">
-    {stats.map((s, i) => (
+  <div class="container-site grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 sm:gap-x-8">
+    {stats.map((s) => (
       <div
-        class={`reveal py-4 border-t border-border/60 first:border-t-0 first:pt-0 last:pb-0
-                sm:py-0 sm:border-t-0 sm:pl-6 sm:border-l sm:border-border/60
-                ${i % 2 === 0 ? 'sm:border-l-0 sm:pl-0' : ''}
-                ${i > 0 ? 'lg:border-l lg:pl-6' : 'lg:border-l-0 lg:pl-0'}`}
+        class="reveal min-w-0"
       >
         <div
-          class="font-display font-extrabold text-[2rem] sm:text-4xl lg:text-[2.5rem] leading-none text-accent tabular-nums whitespace-nowrap"
+          class="font-display font-semibold text-[1.375rem] sm:text-[1.75rem] leading-tight text-ink tabular-nums"
           {...(s.to != null ? { 'data-counter': '', 'data-to': s.to, 'data-prefix': s.prefix ?? '', 'data-suffix': s.suffix ?? '' } : {})}
         >{s.value}</div>
-        <div class="mt-2.5 text-sm text-muted leading-snug sm:max-w-[16rem]">{s.label}</div>
+        <div class="mt-2 text-sm text-muted leading-snug">{s.label}</div>
       </div>
     ))}
   </div>
@@ -59,7 +56,9 @@ const stats = [
     const start = performance.now();
 
     function frame(now: number) {
-      const t = Math.min((now - start) / duration, 1);
+      // now із requestAnimationFrame може бути раніше за start: без обмеження знизу t < 0
+      // давав від'ємні числа («до -575 634 ₴»)
+      const t = Math.min(Math.max((now - start) / duration, 0), 1);
       const val = to * easeOutCubic(t);
       el.textContent = `${prefix}${fmt(val)}${suffix}`;
       if (t < 1) requestAnimationFrame(frame);

@@ -16,9 +16,9 @@ const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '';
 >
   <SiteHeader slot="header" />
 
-  <section class="pt-28 md:pt-36 pb-16 md:pb-24" data-kabinet data-url={url} data-key={key}>
+  <section class="pt-28 md:pt-36 pb-8 md:pb-14" data-kabinet data-url={url} data-key={key}>
     <div class="container-site container-text">
-      <a href="/granty" class="flex w-fit items-center gap-2 text-muted hover:text-ink text-sm py-2 -mt-2 mb-4">← Каталог грантів</a>
+      <a href="/granty/" class="flex w-fit items-center gap-2 text-muted hover:text-ink text-sm py-2 -mt-2 mb-4">← Каталог грантів</a>
       <h1 class="text-3xl sm:text-5xl">Вхід для передплатників</h1>
       <p class="mt-5 text-muted text-lg">Повні карточки програм: надбавки, ліміти витрат, порядок подання й підводні камені з практики.</p>
 
@@ -36,7 +36,7 @@ const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '';
           <h2 class="text-xl font-display font-semibold">Увійдіть за поштою</h2>
           <label class="grid gap-1.5 text-sm">
             <span class="text-muted">Пошта, на яку видано доступ</span>
-            <input type="email" name="email" autocomplete="email" maxlength="254" required class="rounded-btn bg-raised border border-border px-3 py-3 text-ink" />
+            <input type="email" name="email" autocomplete="email" maxlength="254" required class="field" />
           </label>
           <button type="submit" class="btn btn-primary">Надіслати код</button>
         </form>
@@ -45,7 +45,7 @@ const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '';
           <h2 class="text-xl font-display font-semibold">Введіть код з листа</h2>
           <label class="grid gap-1.5 text-sm">
             <span class="text-muted">Код із листа</span>
-            <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required class="rounded-btn bg-raised border border-border px-3 py-3 text-ink tracking-widest" />
+            <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required class="field tracking-widest" />
           </label>
           <button type="submit" class="btn btn-primary">Увійти</button>
           <button type="button" class="btn btn-ghost" data-back>Інша пошта</button>
@@ -54,7 +54,7 @@ const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '';
         <div data-state="account" class="grid gap-4" hidden>
           <h2 class="text-xl font-display font-semibold">Ваш доступ</h2>
           <p data-account-line class="text-muted"></p>
-          <a href="/granty" class="btn btn-primary">Відкрити каталог</a>
+          <a href="/granty/" class="btn btn-primary">Відкрити каталог</a>
           <button type="button" class="btn btn-ghost" data-signout>Вийти</button>
         </div>
 
@@ -63,7 +63,7 @@ const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '';
 
       <p class="mt-6 max-w-xl text-sm text-muted leading-relaxed">
         Доступ видає власник вручну. Якщо у вас його ще немає, напишіть у <a href={site.telegram} target="_blank" rel="noopener" class="text-accent underline underline-offset-4">Telegram</a>.
-        Пошту ми використовуємо лише для входу, докладніше в <a href="/privacy" class="text-accent underline underline-offset-4">політиці конфіденційності</a>.
+        Пошту ми використовуємо лише для входу, докладніше в <a href="/privacy/" class="text-accent underline underline-offset-4">політиці конфіденційності</a>.
       </p>
     </div>
   </section>
@@ -88,7 +88,7 @@ const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '';
 
   const say = (text: string, bad = false) => {
     message.textContent = text;
-    message.className = 'mt-4 text-sm min-h-6 ' + (bad ? 'text-accent' : 'text-muted');
+    message.className = 'mt-4 text-sm min-h-6 ' + (bad ? 'text-danger' : 'text-muted');
   };
   const show = (name: string) => { for (const [key, el] of Object.entries(states)) el.hidden = key !== name; };
 

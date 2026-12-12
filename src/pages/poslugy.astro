@@ -15,10 +15,10 @@ import { tiers } from '../data/pricing';
 const preparationGuides = blogPosts.slice(0, 3);
 const serviceQuestions = [
   { question: 'Скільки коштує підготовка бізнес-плану для гранту?', answer: `Пакет «Бізнес-план» — ${tiers.plan.label}, «Під ключ» — ${tiers.turnkey.label}. Перший аудит — безкоштовний, ${tiers.audit.term}. Остаточну ціну та обсяг роботи погоджуємо до початку підготовки.`, href: '#pricing', label: 'Порівняти пакети' },
-  { question: 'За який час буде готовий бізнес-план?', answer: `Орієнтир для пакета «Бізнес-план» — ${tiers.plan.term}, для «Під ключ» — ${tiers.turnkey.term}. Для бізнес-плану відлік починається після отримання заповненої анкети та авансу. Якщо бракує вихідних даних або змінюється завдання, строк уточнюємо.`, href: '/umovy-spivpratsi-biznes-plan', label: 'Строки та умови співпраці' },
+  { question: 'За який час буде готовий бізнес-план?', answer: `Орієнтир для пакета «Бізнес-план» — ${tiers.plan.term}, для «Під ключ» — ${tiers.turnkey.term}. Для бізнес-плану відлік починається після отримання заповненої анкети та авансу. Якщо бракує вихідних даних або змінюється завдання, строк уточнюємо.`, href: '/umovy-spivpratsi-biznes-plan/', label: 'Строки та умови співпраці' },
   { question: 'Чи можна замовити бізнес-план з іншого міста?', answer: 'Так, працюємо онлайн з клієнтами по всій Україні. На першій розмові уточнюємо вашу ідею, бюджет та потрібний склад роботи. Для початку не потрібно приїжджати до Харкова.', href: '#lead', label: 'Записатися на аудит' },
   { question: 'Що підготувати до першої консультації?', answer: 'Коротко опишіть ідею, клієнтів, основні покупки та ресурси, які вже маєте. Орієнтовних цифр достатньо для першої розмови. Якщо є попередня заявка або відмова — повідомте про це; не надсилайте паспорт, податковий номер чи банківські дані через форму.', href: '/blog/dokumenty-dlya-konsultatsii/', label: 'Перелік для підготовки до розмови' },
-  { question: 'Чи входять правки та подання заявки у вартість?', answer: 'У пакет «Бізнес-план» входить до двох раундів правок у межах погодженого завдання; готові документи клієнт подає самостійно. У пакеті «Під ключ» передбачені також супровід подання та підготовка до співбесіди. Обсяг додаткових робіт погоджуємо окремо.', href: '/umovy-spivpratsi-pid-kluch', label: 'Умови пакета «Під ключ»' },
+  { question: 'Чи входять правки та подання заявки у вартість?', answer: 'У пакет «Бізнес-план» входить до двох раундів правок у межах погодженого завдання; готові документи клієнт подає самостійно. У пакеті «Під ключ» передбачені також супровід подання та підготовка до співбесіди. Обсяг додаткових робіт погоджуємо окремо.', href: '/umovy-spivpratsi-pid-kluch/', label: 'Умови пакета «Під ключ»' },
   { question: 'Чи гарантує готовий бізнес-план отримання гранту?', answer: 'Ні. Оплачується підготовка документів, а рішення щодо фінансування ухвалює уповноважений орган. На аудиті обговорюємо вихідні дані та ризики, щоб ви могли вирішити, чи продовжувати підготовку.', href: '/poslugy/#service-result', label: 'Що входить у результат роботи' },
 ];
 ---
@@ -29,7 +29,7 @@ const serviceQuestions = [
 >
   <SiteHeader slot="header" />
 
-  <section class="pt-28 md:pt-36 pb-10 md:pb-14 border-b border-border/70">
+  <section class="pt-28 md:pt-36 pb-8 md:pb-14 border-b border-border/70">
     <div class="container-site max-w-3xl">
       <a href="/" class="flex w-fit items-center gap-2 text-muted hover:text-ink text-sm py-2 -mt-2 mb-4">← На головну</a>
       <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
@@ -49,7 +49,7 @@ const serviceQuestions = [
   </section>
 
 
-  <section class="py-12 md:py-16 border-b border-border/70" aria-labelledby="choose-service">
+  <section class="py-8 md:py-14 border-b border-border/70" aria-labelledby="choose-service">
     <div class="container-site">
       <h2 id="choose-service" class="text-2xl sm:text-3xl">Як обрати послугу та підготуватися до розмови</h2>
       <div class="mt-6 grid md:grid-cols-2 gap-6">
@@ -81,17 +81,17 @@ const serviceQuestions = [
       <nav aria-label="Бізнес-плани за напрямами" class="mt-8">
         <h3 class="text-lg">Підготовка під вашу ситуацію</h3>
         <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-          <li><a href="/grant/agrobiznes" class="inline-block py-2 text-accent underline underline-offset-4">Агробізнес</a></li>
-          <li><a href="/grant/veteranam" class="inline-block py-2 text-accent underline underline-offset-4">Ветерани та родини</a></li>
-          <li><a href="/grant/molod" class="inline-block py-2 text-accent underline underline-offset-4">Перший бізнес для молоді</a></li>
-          <li><a href="/grant/povtorny" class="inline-block py-2 text-accent underline underline-offset-4">Повторна заявка</a></li>
+          <li><a href="/grant/agrobiznes/" class="inline-block py-2 text-accent underline underline-offset-4">Агробізнес</a></li>
+          <li><a href="/grant/veteranam/" class="inline-block py-2 text-accent underline underline-offset-4">Ветерани та родини</a></li>
+          <li><a href="/grant/molod/" class="inline-block py-2 text-accent underline underline-offset-4">Перший бізнес для молоді</a></li>
+          <li><a href="/grant/povtorny/" class="inline-block py-2 text-accent underline underline-offset-4">Повторна заявка</a></li>
         </ul>
       </nav>
-      <p class="mt-5 text-muted">Маєте відмову? <a href="/prychyny-vidmov" class="text-accent underline underline-offset-4">Перегляньте можливі причини</a> та обговоріть доопрацювання на аудиті. Перед поданням звіряємо <a href="/umovy-prohramy" class="text-accent underline underline-offset-4">умови програми з офіційними джерелами</a>.</p>
+      <p class="mt-5 text-muted">Маєте відмову? <a href="/prychyny-vidmov/" class="text-accent underline underline-offset-4">Перегляньте можливі причини</a> та обговоріть доопрацювання на аудиті. Перед поданням звіряємо <a href="/umovy-prohramy/" class="text-accent underline underline-offset-4">умови програми з офіційними джерелами</a>.</p>
     </div>
   </section>
 
-  <section class="py-12 md:py-16 border-b border-border/70" aria-labelledby="service-result">
+  <section class="py-8 md:py-14 border-b border-border/70" aria-labelledby="service-result">
     <div class="container-site max-w-3xl">
       <h2 id="service-result" class="text-2xl sm:text-3xl scroll-mt-24">Що ви отримаєте після підготовки бізнес-плану</h2>
       <p class="mt-4 text-muted">У пакеті «Бізнес-план» — опис проєкту у Word та розрахунки у XLS: кошторис, фінансова модель і пояснення вихідних припущень. Перед початком погоджуємо конкретний склад файлів і завдання. Презентація, супровід подання та репетиція співбесіди входять до пакета «Під ключ».</p>
@@ -100,11 +100,11 @@ const serviceQuestions = [
         <li>Погоджуємо обсяг роботи, ціну, строки та перелік вихідних даних.</li>
         <li>Готуємо документи, звіряємо цифри між файлами й опрацьовуємо погоджені правки.</li>
       </ol>
-      <p class="mt-5 text-muted">Для прикладу структури та розрахунків перегляньте <a href="/case-sto" class="text-accent underline underline-offset-4">план майстерні</a>. Остаточне рішення щодо гранту приймає уповноважений орган; підготовка документів не гарантує фінансування.</p>
+      <p class="mt-5 text-muted">Для прикладу структури та розрахунків перегляньте <a href="/case-sto/" class="text-accent underline underline-offset-4">план майстерні</a>. Остаточне рішення щодо гранту приймає уповноважений орган; підготовка документів не гарантує фінансування.</p>
       <a href="#lead" data-analytics="start_audit" data-analytics-location="service_result" class="btn btn-primary mt-6">Обговорити свій бізнес-план на аудиті</a>
     </div>
   </section>
-  <section class="py-12 md:py-16" aria-labelledby="service-guides">
+  <section class="py-8 md:py-14" aria-labelledby="service-guides">
     <div class="container-site">
       <h2 id="service-guides" class="text-2xl sm:text-3xl">Перед замовленням: ціна, підготовка та доопрацювання</h2>
       <div class="mt-6 grid md:grid-cols-3 gap-5">
@@ -116,7 +116,7 @@ const serviceQuestions = [
   <PlanContents />
   <Services />
   <Pricing />
-  <section class="py-12 md:py-16 border-t border-border/70 scroll-mt-24" id="service-questions" aria-labelledby="service-questions-title">
+  <section class="py-8 md:py-14 border-t border-border/70 scroll-mt-24" id="service-questions" aria-labelledby="service-questions-title">
     <div class="container-site max-w-3xl">
       <h2 id="service-questions-title" class="text-2xl sm:text-3xl">Питання перед замовленням бізнес-плану</h2>
       <p class="mt-4 text-muted">Коротко про вартість, строки та порядок роботи. Деталі конкретного проєкту погоджуємо на консультації.</p>

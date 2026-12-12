@@ -11,7 +11,7 @@ export default defineConfig({
   output: 'static',
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/privacy') && !page.includes('/pamyatka') && !page.includes('/granty/kabinet') && !page.includes('/moderatsiia'),
+      filter: (page) => !page.includes('/privacy') && !page.includes('/granty/kabinet') && !page.includes('/moderatsiia'),
     }),
   ],
   vite: {

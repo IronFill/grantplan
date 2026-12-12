@@ -100,11 +100,11 @@ const schema = {
             </ul>
           );
           if (block.type === 'links') return (
-            <nav aria-label="Корисні посилання до статті" class="rounded-card border border-border p-5">
+            <div class="rounded-card border border-border p-5">
               <ul class="space-y-3">
                 {block.items.map(item => <li><a href={localLeadHref(item.href)} class="inline-block py-2 text-accent underline underline-offset-4" {...(item.href.startsWith('https://') ? { target: '_blank', rel: 'noopener' } : {})}>{item.label}</a></li>)}
               </ul>
-            </nav>
+            </div>
           );
           if (block.type === 'download') return (
             <div class="rounded-card border border-accent/50 bg-raised p-5 sm:p-6">
@@ -123,7 +123,7 @@ const schema = {
           );
           if (block.type === 'table') return (
             // На телефоні рядки стають картками: третя колонка («Що входить») не ховається за горизонтальним скролом.
-            <div class="rounded-card border border-border sm:overflow-x-auto">
+            <div class="rounded-card border border-border sm:overflow-x-auto" tabindex="0" role="group" aria-label="Таблиця">
               <table class="block sm:table w-full text-left border-collapse sm:min-w-[480px] text-[0.95rem]">
                 <thead class="hidden sm:table-header-group">
                   <tr class="bg-surface text-sm text-muted">
@@ -150,7 +150,7 @@ const schema = {
       </div>
 
       {p.relatedHref && (
-        <a href={localLeadHref(p.relatedHref)} class="reveal mt-8 flex items-center justify-between gap-3 rounded-card bg-surface border border-border p-5 hover:border-accent transition-colors">
+        <a href={localLeadHref(p.relatedHref)} class="reveal mt-8 flex items-center justify-between gap-3 rounded-card bg-surface border border-border p-5 hover:border-border-strong transition-colors">
           <span>
             <span class="block text-xs text-muted">Дивіться також</span>
             <span class="font-medium">{p.relatedLabel}</span>

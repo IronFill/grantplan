@@ -28,11 +28,11 @@ const triggers = [
     value: '3 кейси з розбором',
     label: 'Кошторис і фінмодель у відкритому доступі',
     text: 'Не скріншот таблиці як «доказ», а повний розбір: цифри, робочі місця, сума податків за 3 роки. Дивіться самі, а не вірте на слово.',
-    href: '/case-bpla',
+    href: '/case-bpla/',
   },
 ];
 ---
-<section class="py-14 md:py-20 border-t border-border/70 bg-surface/30">
+<section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">
   <div class="container-site">
     <div class="reveal max-w-2xl">
       <span class="text-accent font-display font-semibold text-sm uppercase tracking-wide">Замість анонімності</span>
@@ -69,7 +69,7 @@ const triggers = [
       <div class="reveal divide-y divide-border">
         {triggers.map((t) => (
           <div class="py-5 first:pt-0 last:pb-0">
-            <div class="font-display font-extrabold text-lg text-accent">{t.value}</div>
+            <div class="font-display font-semibold text-lg text-accent">{t.value}</div>
             <div class="mt-1 text-sm font-medium">{t.label}</div>
             <p class="mt-2 text-sm text-muted leading-relaxed">{t.text}</p>
             {t.href && (

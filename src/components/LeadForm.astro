@@ -4,7 +4,7 @@ import { site } from '../data/site';
 import { LEAD_LIMITS } from '../lib/lead-validation.js';
 
 ---
-<section id="lead" class="py-14 md:py-20 scroll-mt-20">
+<section id="lead" class="py-8 md:py-14 scroll-mt-20">
   <div class="container-site">
     <div class="reveal max-w-2xl">
       <h2 class="text-3xl sm:text-4xl">Запишіться на безкоштовний аудит ідеї</h2>
@@ -40,9 +40,9 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
       </div>
     </div>
 
-    <div class="reveal mt-8 rounded-card-lg bg-surface border border-border p-5 md:p-8">
+    <div class="reveal mt-8 rounded-card-lg bg-surface border border-border p-5 md:p-8 max-w-[640px]" data-lf-card>
       <div class="flex flex-wrap gap-3 mb-6" role="group" aria-label="Як зв’язатися з вами">
-        <button type="button" class="btn btn-primary" data-lf-mode="callback" aria-pressed="true">Зв’яжіться зі мною</button>
+        <button type="button" class="btn btn-ghost btn-selected" data-lf-mode="callback" aria-pressed="true">Зв’яжіться зі мною</button>
         <button type="button" class="btn btn-ghost" data-lf-mode="scheduled" aria-pressed="false">Обрати дату й час</button>
       </div>
       <div id="lf-form-wrap" class="grid gap-8 lg:gap-12">
@@ -50,12 +50,12 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
         <div data-lf-calendar hidden>
           <div class="flex items-center justify-between mb-4">
             <button type="button" data-lf-prev aria-label="Попередній місяць"
-              class="inline-grid place-items-center w-11 h-11 rounded-xl border border-border text-muted hover:text-ink hover:border-accent transition-colors disabled:opacity-30 disabled:pointer-events-none">
+              class="inline-grid place-items-center w-11 h-11 rounded-xl border border-border text-muted hover:text-ink hover:border-border-strong transition-colors disabled:opacity-30 disabled:pointer-events-none">
               <Icon name="chevron-down" size={18} class="rotate-90" />
             </button>
             <div data-lf-month class="font-display font-semibold text-lg capitalize">—</div>
             <button type="button" data-lf-next aria-label="Наступний місяць"
-              class="inline-grid place-items-center w-11 h-11 rounded-xl border border-border text-muted hover:text-ink hover:border-accent transition-colors">
+              class="inline-grid place-items-center w-11 h-11 rounded-xl border border-border text-muted hover:text-ink hover:border-border-strong transition-colors">
               <Icon name="chevron-down" size={18} class="-rotate-90" />
             </button>
           </div>
@@ -65,7 +65,7 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
           <div data-lf-days class="grid grid-cols-7 gap-1"></div>
           <p class="mt-3 text-sm text-muted">Запис — з наступного дня за київським часом.</p>
           <p class="mt-4 text-xs text-muted flex items-center gap-2">
-            <span class="inline-block w-3 h-3 rounded-full bg-accent"></span> обрана дата · неділя — вихідний
+            <span class="inline-block w-3 h-3 rounded-full bg-ink"></span> обрана дата · неділя — вихідний
           </p>
         </div>
 
@@ -100,20 +100,22 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
                 <label for="lf-name" class="block text-sm font-medium mb-1.5">Ім’я <span class="text-accent">*</span></label>
                 <input
                   id="lf-name" name="name" type="text" required autocomplete="name" maxlength={LEAD_LIMITS.name}
-                  class="w-full rounded-xl bg-raised border border-border px-4 py-3 text-base placeholder:text-muted focus:border-accent outline-none"
+                  class="field w-full"
                   placeholder="Ваше ім’я"
+                  aria-describedby="lf-name-error"
                 />
+                <p id="lf-name-error" class="field-error hidden" role="alert" data-name-error>Вкажіть, будь ласка, ваше ім’я.</p>
               </div>
 
               <div>
                 <label for="lf-phone" class="block text-sm font-medium mb-1.5">Телефон <span class="text-accent">*</span></label>
                 <input
                   id="lf-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel"
-                  class="w-full rounded-xl bg-raised border border-border px-4 py-3 text-base placeholder:text-muted focus:border-accent outline-none"
+                  class="field w-full"
                   placeholder="+380 __ ___ __ __" value="+380"
                   aria-describedby="lf-phone-error"
                 />
-                <p id="lf-phone-error" class="mt-1 text-xs hidden text-accent-hover" role="alert" data-phone-error>Введіть коректний номер у форматі +380XXXXXXXXX</p>
+                <p id="lf-phone-error" class="field-error hidden" role="alert" data-phone-error>Введіть коректний номер у форматі +380XXXXXXXXX</p>
               </div>
 
               <fieldset>
@@ -122,7 +124,7 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
                   {['Telegram', 'Viber', 'Дзвінок'].map((m, i) => (
                     <label class="cursor-pointer">
                       <input type="radio" name="messenger" value={m} class="peer sr-only" checked={i === 0} />
-                      <span class="inline-flex items-center rounded-xl border border-border px-4 py-2.5 text-sm peer-checked:border-accent peer-checked:text-accent peer-checked:bg-accent/10 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent transition-colors">{m}</span>
+                      <span class="inline-flex items-center rounded-xl border border-control px-4 py-2.5 text-sm peer-checked:border-ink peer-checked:text-ink peer-checked:bg-raised peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent transition-colors">{m}</span>
                     </label>
                   ))}
                 </div>
@@ -132,21 +134,24 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
                 <label for="lf-idea" class="block text-sm font-medium mb-1.5">Коротко про ідею <span class="text-muted font-normal">(необов’язково)</span></label>
                 <textarea
                   id="lf-idea" name="idea" rows="3" maxlength={LEAD_LIMITS.idea} aria-describedby="lf-idea-count"
-                  class="w-full rounded-xl bg-raised border border-border px-4 py-3 text-base placeholder:text-muted focus:border-accent outline-none resize-y"
+                  class="field w-full resize-y"
                   placeholder="Наприклад: майстерня з ремонту техніки, 1 робоче місце"
                 ></textarea>
                 <p id="lf-idea-count" class="mt-1 text-xs text-muted text-right" data-idea-count>0 / {LEAD_LIMITS.idea}</p>
               </div>
 
-              <label class="flex items-start gap-3 text-sm text-muted">
-                <input type="checkbox" name="consent" required class="mt-1 w-4 h-4 accent-accent shrink-0" />
-                <span>Погоджуюсь на обробку персональних даних згідно з <a href="/privacy" class="text-accent underline">політикою конфіденційності</a> <span class="text-accent">*</span></span>
-              </label>
+              <div>
+                <label class="flex items-start gap-3 text-sm text-muted">
+                  <input type="checkbox" name="consent" required class="mt-1 w-4 h-4 accent-accent shrink-0" aria-describedby="lf-consent-error" />
+                  <span>Погоджуюсь на обробку персональних даних згідно з <a href="/privacy/" class="text-accent underline">політикою конфіденційності</a> <span class="text-accent">*</span></span>
+                </label>
+                <p id="lf-consent-error" class="field-error hidden" role="alert" data-consent-error>Потрібна згода на обробку персональних даних.</p>
+              </div>
 
               <button type="submit" class="btn btn-primary w-full" data-submit>
                 Зв’яжіться зі мною
               </button>
-              <p class="text-sm text-accent-hover text-center hidden" role="alert" data-lead-error data-tg={site.telegram}></p>
+              <p class="text-sm text-danger text-center hidden" role="alert" data-lead-error data-tg={site.telegram}></p>
             </div>
           </form>
         </div>
@@ -190,6 +195,16 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
     const timeInput = root.querySelector('[data-lf-time]') as HTMLInputElement;
     const phoneInput = root.querySelector('#lf-phone') as HTMLInputElement;
     const phoneError = root.querySelector('[data-phone-error]') as HTMLElement;
+    const nameInput = root.querySelector('#lf-name') as HTMLInputElement;
+    const nameError = root.querySelector('[data-name-error]') as HTMLElement;
+    const consentInput = form.elements.namedItem('consent') as HTMLInputElement;
+    const consentError = root.querySelector('[data-consent-error]') as HTMLElement;
+    // Помилка показується під своїм полем і позначає його для скринрідера (aria-invalid).
+    const setFieldError = (input: HTMLElement | null, errorEl: HTMLElement | null, invalid: boolean) => {
+      errorEl?.classList.toggle('hidden', !invalid);
+      if (invalid) input?.setAttribute('aria-invalid', 'true');
+      else input?.removeAttribute('aria-invalid');
+    };
     const submitBtn = root.querySelector('[data-submit]') as HTMLButtonElement;
     const success = root.querySelector('#lead-success') as HTMLElement;
     const formWrap = root.querySelector('#lf-form-wrap') as HTMLElement;
@@ -231,6 +246,8 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
       scheduled = button.dataset.lfMode === 'scheduled';
       calendar.hidden = !scheduled;
       formWrap.classList.toggle('lg:grid-cols-2', scheduled);
+      // Вузька картка для простої форми, широка, коли поруч календар
+      root.querySelector('[data-lf-card]')?.classList.toggle('max-w-[640px]', !scheduled);
       selected = null;
       dateInput.value = '';
       timeInput.value = '';
@@ -243,8 +260,7 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
       modeButtons.forEach((b) => {
         const active = b === button;
         b.setAttribute('aria-pressed', String(active));
-        b.classList.toggle('btn-primary', active);
-        b.classList.toggle('btn-ghost', !active);
+        b.classList.toggle('btn-selected', active);
       });
       hideError();
       renderCalendar();
@@ -280,10 +296,10 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
         btn.className = 'aspect-square min-h-[44px] rounded-xl text-sm font-medium transition-colors ' +
           (disabled
             ? 'text-muted/30 pointer-events-none'
-            : 'border border-border hover:border-accent hover:text-accent');
+            : 'border border-border hover:border-border-strong hover:text-accent');
         if (disabled) btn.disabled = true;
         if (isSelected) {
-          btn.className = 'aspect-square min-h-[44px] rounded-xl text-sm font-semibold bg-accent text-accent-ink';
+          btn.className = 'aspect-square min-h-[44px] rounded-xl text-sm font-semibold bg-ink text-bg';
         }
         btn.addEventListener('click', () => pickDate(d));
         daysGrid.appendChild(btn);
@@ -309,7 +325,7 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
         b.type = 'button';
         b.textContent = t;
         b.setAttribute('aria-pressed', 'false');
-        b.className = 'rounded-xl border border-border px-2 py-2.5 text-sm hover:border-accent hover:text-accent transition-colors';
+        b.className = 'rounded-xl border border-border px-2 py-2.5 text-sm hover:border-border-strong hover:text-accent transition-colors';
         b.addEventListener('click', () => pickTime(t, b));
         slotsGrid.appendChild(b);
       });
@@ -324,10 +340,10 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
       if (requestId) requestId.value = '';
       slotsGrid.querySelectorAll('button').forEach((b) => {
         b.setAttribute('aria-pressed', 'false');
-        b.className = 'rounded-xl border border-border px-2 py-2.5 text-sm hover:border-accent hover:text-accent transition-colors';
+        b.className = 'rounded-xl border border-border px-2 py-2.5 text-sm hover:border-border-strong hover:text-accent transition-colors';
       });
       el.setAttribute('aria-pressed', 'true');
-      el.className = 'rounded-xl border border-accent bg-accent/10 text-accent px-2 py-2.5 text-sm font-semibold';
+      el.className = 'rounded-xl border border-ink bg-raised text-ink px-2 py-2.5 text-sm font-semibold';
       form.removeAttribute('hidden');
     }
 
@@ -380,26 +396,16 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
         return;
       }
 
-      const name = (form.elements.namedItem('name') as HTMLInputElement)?.value.trim();
-      if (!name) {
-        showError('Вкажіть, будь ласка, ваше імʼя.');
-        (form.elements.namedItem('name') as HTMLInputElement)?.focus();
-        return;
-      }
-
-      const phone = phoneInput?.value ?? '';
-      if (!validPhone(phone)) {
-        phoneError?.classList.remove('hidden');
-        phoneInput?.setAttribute('aria-invalid', 'true');
-        phoneInput?.focus();
-        return;
-      }
-      phoneError?.classList.add('hidden');
-      phoneInput?.removeAttribute('aria-invalid');
-
-      const consent = (form.elements.namedItem('consent') as HTMLInputElement)?.checked;
-      if (!consent) {
-        showError('Потрібна згода на обробку персональних даних.');
+      // Перевіряємо всі поля одразу: людина бачить усе, що треба виправити,
+      // а фокус стає на перше поле з помилкою.
+      const nameBad = !nameInput?.value.trim();
+      const phoneBad = !validPhone(phoneInput?.value ?? '');
+      const consentBad = !consentInput?.checked;
+      setFieldError(nameInput, nameError, nameBad);
+      setFieldError(phoneInput, phoneError, phoneBad);
+      setFieldError(consentInput, consentError, consentBad);
+      if (nameBad || phoneBad || consentBad) {
+        (nameBad ? nameInput : phoneBad ? phoneInput : consentInput)?.focus();
         return;
       }
 
@@ -427,7 +433,8 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
             submitBtn.textContent = submitLabel();
           }
           showError(rejectionMessage(result));
-          const target = result.field === 'idea' ? ideaInput : result.field === 'phone' ? phoneInput : (form.elements.namedItem('name') as HTMLInputElement | null);
+          const target = result.field === 'idea' ? ideaInput : result.field === 'phone' ? phoneInput : nameInput;
+          target?.setAttribute('aria-invalid', 'true');
           target?.focus();
           return; // подію submit_form не відправляємо: заявку не прийнято
         }
@@ -459,7 +466,12 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
     });
 
     form.addEventListener('input', (event) => {
-      if ((event.target as HTMLInputElement).name === 'consent' && leadError?.textContent?.startsWith('Потрібна згода')) leadError?.classList.add('hidden');
+      // Помилка зникає, щойно поле виправлено
+      const field = event.target;
+      if (field === nameInput && nameInput.value.trim()) setFieldError(nameInput, nameError, false);
+      else if (field === phoneInput && validPhone(phoneInput.value)) setFieldError(phoneInput, phoneError, false);
+      else if (field === consentInput && consentInput.checked) setFieldError(consentInput, consentError, false);
+      else if (field === ideaInput) ideaInput?.removeAttribute('aria-invalid');
       const requestId = form.querySelector<HTMLInputElement>('[data-request-id]');
       if (requestId) requestId.value = '';
     });
