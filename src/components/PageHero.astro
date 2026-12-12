@@ -1,0 +1,16 @@
+---
+// Єдина шапка внутрішньої сторінки: хлібні крихти, заголовок, лід.
+// Завжди по лівому краю контейнера, текст не ширший за 48rem.
+import Breadcrumbs from './Breadcrumbs.astro';
+interface Crumb { label: string; href: string }
+interface Props { title: string; lead?: string; crumbs?: Crumb[] }
+const { title, lead, crumbs = [] } = Astro.props;
+---
+<section class="pt-28 md:pt-36 pb-8 md:pb-14 border-b border-border/70">
+  <div class="container-site">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1 class="max-w-3xl">{title}</h1>
+    {lead && <p class="mt-5 max-w-3xl text-muted text-lg leading-relaxed">{lead}</p>}
+    <slot />
+  </div>
+</section>

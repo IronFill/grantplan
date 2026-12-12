@@ -11,7 +11,9 @@ export default defineConfig({
   output: 'static',
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/privacy') && !page.includes('/granty/kabinet') && !page.includes('/moderatsiia'),
+      // Закриті від пошуку сторінки: службові та сторінки результату заявки.
+      filter: (page) => !['/privacy', '/granty/kabinet', '/moderatsiia', '/diakuiemo', '/zaiavka-ne-nadislana']
+        .some((hidden) => page.includes(hidden)),
     }),
   ],
   vite: {

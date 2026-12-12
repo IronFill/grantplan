@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import MobileCta from '../../components/MobileCta.astro';
@@ -22,7 +23,7 @@ const counts = grantCounts(today);
 
   <section class="relative pt-28 md:pt-36 pb-8 md:pb-14 border-b border-border/70">
     <div class="container-site container-text">
-      <a href="/" class="flex w-fit items-center gap-2 text-muted hover:text-ink text-sm py-2 -mt-2 mb-4">← На головну</a>
+      <Breadcrumbs />
       <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
         <Icon name="check-circle" size={14} class="text-accent" /> Оновлено {formatDate(grantsGeneratedAt)}
       </span>
@@ -83,7 +84,7 @@ const counts = grantCounts(today);
         <a href="#lead" class="mt-5 btn btn-primary" data-analytics="click_cta_granty_empty">Запитати безкоштовно</a>
       </div>
 
-      <p class="mt-10 max-w-3xl text-sm text-muted leading-relaxed">
+      <p class="mt-10 max-w-3xl text-base text-muted leading-relaxed">
         Це довідкова інформація, а не юридична консультація й не гарантія отримання коштів. Умови програм змінюються, тому перед поданням
         звіряйте їх з офіційним джерелом. Кінцеве рішення про фінансування ухвалює оператор програми.
       </p>

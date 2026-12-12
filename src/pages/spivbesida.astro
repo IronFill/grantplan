@@ -6,6 +6,7 @@
 // п. 6), а не «злитий» офіційний білет — такого не існує і обіцяти
 // його не можна.
 import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import MobileCta from '../components/MobileCta.astro';
@@ -81,7 +82,7 @@ const schema = {
   {/* Hero */}
   <section class="relative pt-28 md:pt-36 pb-8 md:pb-14 border-b border-border/70">
     <div class="container-site container-text">
-      <a href="/" class="flex w-fit items-center gap-2 text-muted hover:text-ink text-sm py-2 -mt-2 mb-4">← На головну</a>
+      <Breadcrumbs />
       <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
         <Icon name="mic" size={14} class="text-accent" /> Підготовка до співбесіди
       </span>
@@ -125,14 +126,14 @@ const schema = {
             </span>
             <div>
               <h2 class="text-lg font-display font-semibold">{c.title}</h2>
-              <p class="text-sm text-muted">{c.text}</p>
+              <p class="text-base text-muted">{c.text}</p>
             </div>
           </div>
           <ul class="mt-5 space-y-3">
             {c.questions.map((q) => (
               <li class="flex items-start gap-3 pl-14">
                 <Icon name="message-circle" size={16} class="text-accent shrink-0 mt-1" />
-                <span class="text-[0.95rem] leading-relaxed">{q}</span>
+                <span class="text-base leading-relaxed">{q}</span>
               </li>
             ))}
           </ul>
@@ -144,7 +145,7 @@ const schema = {
       <div class="reveal rounded-card border border-border bg-raised p-6">
         <div class="flex items-start gap-3">
           <Icon name="shield-check" size={20} class="text-success shrink-0 mt-0.5" />
-          <p class="text-sm text-muted leading-relaxed">
+          <p class="text-base text-muted leading-relaxed">
             <span class="text-ink font-medium">Чесно.</span> Це не «злиті» офіційні питання — такого списку не існує і публічно ніхто ним не володіє. Це типові питання, зібрані на основі практики підготовки заявників і найпоширенішої причини відмов на співбесіді (<a href="/prychyny-vidmov/" class="text-accent underline underline-offset-2 decoration-accent/40 hover:decoration-accent">пункт 6 у переліку причин</a>): заявник не може своїми словами пояснити план, який подав. Мета — щоб ви вільно відповідали на подібні питання, а не завчили конкретні відповіді.
           </p>
         </div>

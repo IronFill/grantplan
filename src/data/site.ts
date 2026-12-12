@@ -34,23 +34,58 @@ export const legalEntity = {
 /** Чи заповнені реквізити виконавця — керує показом юридичного блоку. */
 export const hasLegalEntity = Boolean(legalEntity.legalName);
 
-// Головна навігація: свідомо коротка. Вісім пунктів не вміщались навіть на
-// 1440px — «Блог» налазив на кнопки праворуч. Лишили п'ять, що ведуть до
-// рішення (умови, процес, ціна, склад послуги, докази); решта доступна
-// з блоку «Розібратись глибше» на головній і з футера.
-// icon — лише для мобільного меню (у шапці пункти текстові).
-export const nav = [
-  { label: 'Умови програми', href: '/umovy-prohramy/', icon: 'landmark' },
-  { label: 'Як це працює', href: '/#how', icon: 'target' },
-  { label: 'Тарифи', href: '/#pricing', icon: 'wallet' },
-  { label: 'Послуги', href: '/poslugy/', icon: 'badge-check' },
-  { label: 'Відгуки', href: '/vidhuky/', icon: 'quote' },
-] as const;
+// Навігація сайту: п'ять розділів. Той самий масив малює шапку (випадні списки
+// від 1024px), мобільне меню та футер, тож карта сайту всюди однакова.
+// Головній більше не треба бути змістом: з будь-якої сторінки видно весь сайт.
+export interface NavLink { label: string; href: string }
+export interface NavGroup { label: string; href: string; icon: string; links: NavLink[] }
 
-// Другорядні розділи: у мобільному меню та футері, але не в шапці.
-export const navSecondary = [
-  { label: 'Каталог грантів', href: '/granty/', icon: 'landmark' },
-  { label: 'Про нас', href: '/pro-nas/', icon: 'users' },
-  { label: 'Приклад роботи', href: '/case-bpla/', icon: 'file-text' },
-  { label: 'Блог', href: '/blog/', icon: 'message-circle' },
-] as const;
+export const navGroups: NavGroup[] = [
+  {
+    label: 'Послуги і ціни', href: '/poslugy/', icon: 'wallet',
+    links: [
+      { label: 'Тарифи і склад робіт', href: '/poslugy/' },
+      { label: 'Умови співпраці: «Бізнес-план»', href: '/umovy-spivpratsi-biznes-plan/' },
+      { label: 'Умови співпраці: «Під ключ»', href: '/umovy-spivpratsi-pid-kluch/' },
+    ],
+  },
+  {
+    label: 'Гранти', href: '/umovy-prohramy/', icon: 'landmark',
+    links: [
+      { label: 'Умови «Власної справи»', href: '/umovy-prohramy/' },
+      { label: 'Каталог грантів і підтримки', href: '/granty/' },
+      { label: 'Для агробізнесу', href: '/grant/agrobiznes/' },
+      { label: 'Ветеранам', href: '/grant/veteranam/' },
+      { label: 'Молоді 18–25', href: '/grant/molod/' },
+      { label: 'Повторний грант', href: '/grant/povtorny/' },
+    ],
+  },
+  {
+    label: 'Кейси', href: '/keisy/', icon: 'file-text',
+    links: [
+      { label: 'Усі кейси', href: '/keisy/' },
+      { label: 'Майстерня для БпЛА', href: '/case-bpla/' },
+      { label: 'Салон краси', href: '/case-salon-krasy/' },
+      { label: 'Озимий ріпак, 30 га', href: '/case-ripak/' },
+      { label: 'СТО у власному гаражі', href: '/case-sto/' },
+    ],
+  },
+  {
+    label: 'Матеріали', href: '/instrumenty/', icon: 'target',
+    links: [
+      { label: 'Інструменти: тест, калькулятор, чек-лист', href: '/instrumenty/' },
+      { label: 'Причини відмов', href: '/prychyny-vidmov/' },
+      { label: 'Питання на співбесіді', href: '/spivbesida/' },
+      { label: 'Що буде після гранту', href: '/pislya-hrantu/' },
+      { label: 'Блог і відео', href: '/blog/' },
+      { label: 'Питання і відповіді', href: '/pytannia/' },
+    ],
+  },
+  {
+    label: 'Про нас', href: '/pro-nas/', icon: 'users',
+    links: [
+      { label: 'Команда', href: '/pro-nas/' },
+      { label: 'Відгуки', href: '/vidhuky/' },
+    ],
+  },
+];

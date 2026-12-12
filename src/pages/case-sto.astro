@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import MobileCta from '../components/MobileCta.astro';
@@ -115,9 +116,7 @@ const risks = [
   {/* Hero кейса */}
   <section class="relative pt-28 md:pt-36 pb-8 md:pb-14 border-b border-border/70">
     <div class="container-site">
-      <a href="/#case" class="inline-flex items-center gap-2 text-muted hover:text-ink text-sm mb-6">
-        ← Приклади робіт
-      </a>
+      <Breadcrumbs crumbs={[{ label: 'Кейси', href: '/keisy/' }]} />
       <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
         <Icon name="badge-check" size={14} class="text-success" /> Реальний кейс · грант отримано
       </span>
@@ -166,7 +165,7 @@ const risks = [
           <div class="reveal rounded-card bg-surface border border-border p-6">
             <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-accent/10 text-accent"><Icon name={f.icon} size={22} /></span>
             <h3 class="mt-4 font-display font-semibold">{f.title}</h3>
-            <p class="mt-2 text-sm text-muted">{f.text}</p>
+            <p class="mt-2 text-base text-muted">{f.text}</p>
           </div>
         ))}
       </div>
@@ -200,7 +199,7 @@ const risks = [
           </tbody>
         </table>
       </div>
-      <p class="reveal mt-4 text-sm text-muted flex items-start gap-2">
+      <p class="reveal mt-4 text-base text-muted flex items-start gap-2">
         <Icon name="alert-triangle" size={16} class="text-accent shrink-0 mt-0.5" /> Ліміт гранту для Харківської області за умови створення двох робочих місць — 500 000 ₴. Перевищення 6 460 ₴ потрібно було врегулювати до подання.
       </p>
     </div>
@@ -220,7 +219,7 @@ const risks = [
           </div>
         ))}
       </div>
-      <p class="reveal mt-4 text-sm text-muted">
+      <p class="reveal mt-4 text-base text-muted">
         Джамп стартер винесено, бо функцію запуску двигуна вже забезпечує пуско-зарядний пристрій, що лишається в кошторисі. Підйомник, візок з інструментом чи зварювальний інвертор винести було не можна — без них зупиняється основна діяльність.
       </p>
     </div>
@@ -244,7 +243,7 @@ const risks = [
           </div>
         ))}
       </div>
-      <p class="reveal mt-4 text-sm text-muted">
+      <p class="reveal mt-4 text-base text-muted">
         Показано шість критичних позицій із {uah(missingCriticalTotal)} — повний перелік дооснащення (разом із стелажами й освітленням для перших місяців роботи) складає 146 000 ₴ і покривається власним внеском заявника та звільненим залишком ліміту гранту.
       </p>
     </div>
@@ -293,7 +292,7 @@ const risks = [
           </div>
         ))}
       </div>
-      <p class="reveal mt-4 text-sm text-muted">Оренда боксу такої площі в Харкові коштувала б 25–35 тис ₴/міс і підняла б точку беззбитковості з 46% до 62% завантаження постів — власне приміщення є визначальною перевагою проєкту.</p>
+      <p class="reveal mt-4 text-base text-muted">Оренда боксу такої площі в Харкові коштувала б 25–35 тис ₴/міс і підняла б точку беззбитковості з 46% до 62% завантаження постів — власне приміщення є визначальною перевагою проєкту.</p>
     </div>
   </section>
 
@@ -322,7 +321,7 @@ const risks = [
           </tbody>
         </table>
       </div>
-      <p class="reveal mt-4 text-sm text-muted">Економія близько 138 тис ₴ на рік. Обмеження другої групи: послуги дозволено надавати лише населенню та платникам єдиного податку — робота з корпоративними автопарками на загальній системі оподаткування на цій групі неможлива.</p>
+      <p class="reveal mt-4 text-base text-muted">Економія близько 138 тис ₴ на рік. Обмеження другої групи: послуги дозволено надавати лише населенню та платникам єдиного податку — робота з корпоративними автопарками на загальній системі оподаткування на цій групі неможлива.</p>
     </div>
   </section>
 
@@ -335,7 +334,7 @@ const risks = [
           <div class="reveal rounded-card bg-surface border border-border p-6">
             <span class="inline-grid place-items-center w-9 h-9 rounded-lg bg-accent text-accent-ink font-display font-semibold">{s.n}</span>
             <h3 class="mt-4 font-display font-semibold">{s.title}</h3>
-            <p class="mt-2 text-sm text-muted">{s.text}</p>
+            <p class="mt-2 text-base text-muted">{s.text}</p>
           </div>
         ))}
       </div>
@@ -354,7 +353,7 @@ const risks = [
               <Icon name="shield-check" size={22} class="text-accent shrink-0 mt-0.5" />
               <div>
                 <h3 class="font-display font-semibold">{r.title}</h3>
-                <p class="mt-1.5 text-sm text-muted">{r.text}</p>
+                <p class="mt-1.5 text-base text-muted">{r.text}</p>
               </div>
             </div>
           </div>

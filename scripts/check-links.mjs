@@ -38,6 +38,17 @@ const routes = new Set(
   })
 );
 
+// Адреси обробників (Cloudflare Pages Functions: functions/submit.js → /submit).
+// Це не сторінки, але форма веде на них через action, щоб працювати без
+// JavaScript. Список беремо з теки functions/: action на обробник, якого немає,
+// лишається помилкою. Звичайне посилання (href) на обробник теж помилка: він
+// відповідає лише на POST.
+const endpoints = new Set(
+  fs.existsSync('functions')
+    ? fs.readdirSync('functions').filter((f) => f.endsWith('.js')).map((f) => '/' + f.replace(/\.js$/, ''))
+    : []
+);
+
 const EXTERNAL = /^(https?:|mailto:|tel:|viber:|data:|#)/;
 const broken = [];
 // Посилання на сторінку без «/» в кінці: хостинг відповідає редиректом 308,
@@ -50,9 +61,10 @@ for (const page of pages) {
   if (html.includes('\uFFFD')) {
     broken.push(`  ${path.relative(DIST, page)}: damaged UTF-8 text`);
   }
-  const hrefs = [...html.matchAll(/(?:href|action)="([^"]+)"/g)].map((m) => m[1]);
-  for (const href of hrefs) {
+  const links = [...html.matchAll(/(href|action)="([^"]+)"/g)].map((m) => [m[1], m[2]]);
+  for (const [attr, href] of links) {
     if (EXTERNAL.test(href)) continue;
+    if (attr === 'action' && endpoints.has(href)) continue;
     const pathPart = href.split('#')[0].split('?')[0];
     const clean = pathPart.replace(/\/$/, '') || '/';
     if (routes.has(clean)) {

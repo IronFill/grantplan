@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LEAD_LIMITS } from '../src/lib/lead-validation.js';
+import { LEAD_FAILURE_REASONS, LEAD_RESULT_PAGES } from '../src/lib/lead-form-post.js';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 if (!fs.existsSync(DIST)) {
@@ -66,6 +67,14 @@ for (const file of htmlFiles(DIST)) {
   }
   if (hasLead) {
     formPages++;
+    // Без JavaScript браузер відправляє форму сам. Їй потрібна адреса обробника
+    // (інакше POST піде на статичну сторінку й поверне помилку) і перевірка
+    // браузера: novalidate вмикає скрипт, у розмітці його бути не повинно.
+    const [leadForm] = tagWith(html, 'form', 'id="lead-form"');
+    if (!leadForm || !/\baction="\/submit"/.test(leadForm) || /\bnovalidate\b/.test(leadForm)) {
+      console.error(`✗ ${rel}: форма запису має мати action="/submit" і не мати novalidate у розмітці: ${String(leadForm).slice(0, 80)}`);
+      failures++;
+    }
     for (const [marker, tag, limit] of [['id="lf-name"', 'input', LEAD_LIMITS.name], ['id="lf-idea"', 'textarea', LEAD_LIMITS.idea]]) {
       const found = tagWith(html, tag, marker);
       const actual = found.length === 1 ? maxlengthOf(found[0]) : 'не знайдено';
@@ -79,11 +88,42 @@ for (const file of htmlFiles(DIST)) {
   // Форма квізу: поле імені
   if (html.includes('data-quiz-form')) {
     quizPages++;
+    const [quizForm] = tagWith(html, 'form', 'data-quiz-form');
+    if (!quizForm || !/\baction="\/submit"/.test(quizForm)) {
+      console.error(`✗ ${rel}: форма квізу має мати action="/submit"`);
+      failures++;
+    }
     const form = html.slice(html.indexOf('data-quiz-form'));
     const nameInput = (form.match(/<input\b[^>]*name="name"[^>]*>/) ?? [])[0];
     const actual = nameInput ? maxlengthOf(nameInput) : 'не знайдено';
     if (actual !== LEAD_LIMITS.name) {
       console.error(`✗ ${rel}: квіз, ім'я maxlength=${actual}, очікувалось ${LEAD_LIMITS.name}`);
+      failures++;
+    }
+  }
+}
+
+// Сторінки результату для форми без JavaScript: обробник /submit веде на них
+// редиректом, тож вони мають існувати, бути закритими від пошуку, а сторінка
+// помилки — містити блок для кожної причини, яку обробник уміє назвати.
+for (const [kind, route] of Object.entries(LEAD_RESULT_PAGES)) {
+  const file = path.join(DIST, route, 'index.html');
+  if (!fs.existsSync(file)) {
+    console.error(`✗ Немає сторінки результату заявки ${route} (${kind})`);
+    failures++;
+    continue;
+  }
+  const html = fs.readFileSync(file, 'utf8');
+  if (!/<meta name="robots" content="[^"]*noindex/.test(html)) {
+    console.error(`✗ ${route}: сторінка результату заявки має бути noindex`);
+    failures++;
+  }
+  if (kind !== 'failed') continue;
+  for (const reason of LEAD_FAILURE_REASONS) {
+    const [block] = tagWith(html, 'p', `id="reason-${reason}"`);
+    // target:block показує блок лише для своєї причини, без скриптів.
+    if (!block || !/\bhidden\b/.test(block) || !/target:block/.test(block)) {
+      console.error(`✗ ${route}: немає блоку причини #reason-${reason} (hidden + target:block)`);
       failures++;
     }
   }

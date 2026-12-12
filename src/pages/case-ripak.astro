@@ -1,10 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import MobileCta from '../components/MobileCta.astro';
 import Icon from '../components/Icon.astro';
 import PhotoCascadeGrid from '../components/PhotoCascadeGrid.astro';
+import CaseSlides from '../components/CaseSlides.astro';
 
 const ripakPhotos = [
   { src: '/case/ripak-illus-1.webp', alt: 'Ілюстративне фото: поле озимого ріпаку до цвітіння', caption: 'Ілюстративне фото' },
@@ -30,6 +32,42 @@ const estimate = [
 ];
 const estimateTotal = estimate.reduce((a, b) => a + b.sum, 0);
 const uah = (n: number) => n.toLocaleString('uk-UA').replace(/,/g, ' ') + ' ₴';
+
+// Слайди презентації (компонент CaseSlides). Текст і цифри перенесено зі
+// слайдів один до одного; рядки кошторису беруться з того самого масиву, що й
+// таблиця нижче, тож розійтися вони не можуть.
+const slideCover = {
+  title: 'Вирощування озимого ріпаку на 30 гектарах',
+  subtitle: 'Харківська область · чорноземи · без власної техніки',
+  stats: [
+    { value: '1,43 млн ₴', label: 'потреба в обігових' },
+    { value: '87 т', label: 'валовий збір' },
+    { value: '306 тис ₴', label: 'прибуток сезону 1' },
+  ],
+};
+const slideEstimate = {
+  eyebrow: 'Кошторис прямих витрат',
+  total: uah(estimateTotal),
+  totalLabel: 'Разом прямі витрати',
+  rows: estimate.map((row) => ({ item: row.item, sum: uah(row.sum) })),
+  note: 'Ринкові ціни, липень 2026 · комерційні пропозиції двох постачальників на кожну позицію',
+};
+const slideFinance = {
+  eyebrow: 'Фінансовий план · три сезони',
+  title: 'Прибуток зростає, собівартість падає',
+  measure: 'Прибуток за сезон, ₴',
+  bars: [
+    { label: 'Сезон 1', value: 306, text: '306 тис' },
+    { label: 'Сезон 2', value: 480, text: '480 тис' },
+    { label: 'Сезон 3', value: 588, text: '588 тис' },
+  ],
+  stats: [
+    { value: '2,45 т/га', label: 'врожайність беззбитковості' },
+    { value: '15,7–24,5%', label: 'рентабельність до виручки, сезон 1→3' },
+    { value: '1,37 млн ₴', label: 'накопичений прибуток за 3 сезони' },
+  ],
+  note: '4 група єдиного податку · товарний кредит постачальників · форвардний контракт на 40–50% врожаю',
+};
 
 const funding = [
   { label: 'Власні кошти засновника', value: '500 000 ₴', note: 'мінімальний внесок, який очікує будь-який кредитор' },
@@ -83,9 +121,7 @@ const risks = [
   {/* Hero кейса */}
   <section class="relative pt-28 md:pt-36 pb-8 md:pb-14 border-b border-border/70">
     <div class="container-site">
-      <a href="/grant/agrobiznes/" class="inline-flex items-center gap-2 text-muted hover:text-ink text-sm mb-6">
-        ← До гранту для агробізнесу
-      </a>
+      <Breadcrumbs crumbs={[{ label: 'Кейси', href: '/keisy/' }]} />
       <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
         <Icon name="badge-check" size={14} class="text-success" /> Реальний кейс · грант отримано
       </span>
@@ -124,22 +160,8 @@ const risks = [
     </div>
   </section>
 
-  {/* Слайди презентації */}
-  <section class="pb-4">
-    <div class="container-site">
-      <div class="grid md:grid-cols-2 gap-4">
-        <img src="/case/ripak-1-cover.webp" alt="Слайд презентації: вирощування озимого ріпаку на 30 гектарах"
-          width="1280" height="800" loading="lazy" decoding="async"
-          class="reveal w-full rounded-2xl border border-border md:col-span-2" />
-        <img src="/case/ripak-2-koshtorys.webp" alt="Слайд презентації: кошторис прямих витрат сезону"
-          width="1280" height="800" loading="lazy" decoding="async"
-          class="reveal w-full rounded-2xl border border-border" />
-        <img src="/case/ripak-3-finmodel.webp" alt="Слайд презентації: фінансовий план на три сезони"
-          width="1280" height="800" loading="lazy" decoding="async"
-          class="reveal w-full rounded-2xl border border-border" />
-      </div>
-    </div>
-  </section>
+  {/* Слайди презентації: зверстані, а не картинки */}
+  <CaseSlides cover={slideCover} estimate={slideEstimate} finance={slideFinance} />
 
   {/* Проблема і мета */}
   <section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">
@@ -249,7 +271,7 @@ const risks = [
           </tbody>
         </table>
       </div>
-      <p class="reveal mt-4 text-sm text-muted">Економія 108 330 ₴ на рік — третина прибутку першого сезону. Новоствореному господарству підтвердити 75% частку сільгоспдіяльності для 4 групи в перший рік може бути неможливо — це питання з’ясовується в податковій до реєстрації.</p>
+      <p class="reveal mt-4 text-base text-muted">Економія 108 330 ₴ на рік — третина прибутку першого сезону. Новоствореному господарству підтвердити 75% частку сільгоспдіяльності для 4 групи в перший рік може бути неможливо — це питання з’ясовується в податковій до реєстрації.</p>
     </div>
   </section>
 
@@ -262,7 +284,7 @@ const risks = [
           <div class="reveal rounded-card bg-surface border border-border p-6">
             <span class="inline-grid place-items-center w-9 h-9 rounded-lg bg-accent text-accent-ink font-display font-semibold">{s.n}</span>
             <h3 class="mt-4 font-display font-semibold">{s.title}</h3>
-            <p class="mt-2 text-sm text-muted">{s.text}</p>
+            <p class="mt-2 text-base text-muted">{s.text}</p>
           </div>
         ))}
       </div>
@@ -296,7 +318,7 @@ const risks = [
               <Icon name="shield-check" size={22} class="text-accent shrink-0 mt-0.5" />
               <div>
                 <h3 class="font-display font-semibold">{r.title}</h3>
-                <p class="mt-1.5 text-sm text-muted">{r.text}</p>
+                <p class="mt-1.5 text-base text-muted">{r.text}</p>
               </div>
             </div>
           </div>
