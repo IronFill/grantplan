@@ -6,6 +6,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import MobileCta from '../components/MobileCta.astro';
 import Icon from '../components/Icon.astro';
 import PhotoCascadeGrid from '../components/PhotoCascadeGrid.astro';
+import CaseSlides from '../components/CaseSlides.astro';
 
 const salonPhotos = [
   { src: '/case/salon-illus-1.webp', alt: 'Ілюстративне фото: інтер\'єр перукарського залу', caption: 'Ілюстративне фото' },
@@ -32,6 +33,42 @@ const estimate = [
 ];
 const estimateTotal = estimate.reduce((a, b) => a + b.sum, 0);
 const uah = (n: number) => n.toLocaleString('uk-UA').replace(/,/g, ' ') + ' ₴';
+
+// Слайди презентації (компонент CaseSlides). Текст і цифри перенесено зі
+// слайдів один до одного; рядки кошторису беруться з того самого масиву, що й
+// таблиця нижче, тож розійтися вони не можуть.
+const slideCover = {
+  title: 'Салон краси повного циклу',
+  subtitle: 'Перукар · Манікюр · Косметологія · Масаж · 42 м² · м. Харків',
+  stats: [
+    { value: '500 000 ₴', label: 'грант на обладнання' },
+    { value: '2 + 2', label: 'наймані та майстри-ФОП' },
+    { value: '155,0 тис ₴', label: 'дохід на потужності, міс' },
+  ],
+};
+const slideEstimate = {
+  eyebrow: 'Кошторис гранту',
+  total: uah(estimateTotal),
+  totalLabel: 'Разом за рахунок гранту',
+  rows: estimate.map((row) => ({ item: row.item, sum: uah(row.sum) })),
+  note: 'Ринкові ціни, липень 2026 · комерційні пропозиції двох постачальників на кожну позицію',
+};
+const slideFinance = {
+  eyebrow: 'Фінансовий план · консервативний сценарій',
+  title: 'Дохід зростає, прибуток стабільний',
+  measure: 'Дохід за рік, ₴',
+  bars: [
+    { label: 'Рік 1', value: 1471.9, text: '1 471,9 тис' },
+    { label: 'Рік 2', value: 2045.8, text: '2 045,8 тис' },
+    { label: 'Рік 3', value: 2209.5, text: '2 209,5 тис' },
+  ],
+  stats: [
+    { value: '5-й місяць', label: 'точка беззбитковості' },
+    { value: '19,6–19,8%', label: 'рентабельність у 2–3 роки' },
+    { value: '750,2 тис ₴', label: 'податків за 3 роки' },
+  ],
+  note: 'ФОП 2 група (фіксований платіж) · 2 наймані працівники офіційно · консервативний сценарій',
+};
 
 const financials = [
   { label: 'Дохід за перший рік', value: '1,47 млн ₴' },
@@ -117,22 +154,8 @@ const risks = [
     </div>
   </section>
 
-  {/* Слайди презентації */}
-  <section class="pb-4">
-    <div class="container-site">
-      <div class="grid md:grid-cols-2 gap-4">
-        <img src="/case/salon-1-cover.webp" alt="Слайд презентації: салон краси повного циклу на грант 500 000 ₴"
-          width="1280" height="800" loading="lazy" decoding="async"
-          class="reveal w-full rounded-2xl border border-border md:col-span-2" />
-        <img src="/case/salon-2-koshtorys.webp" alt="Слайд презентації: кошторис гранту на 500 000 ₴"
-          width="1280" height="800" loading="lazy" decoding="async"
-          class="reveal w-full rounded-2xl border border-border" />
-        <img src="/case/salon-3-finmodel.webp" alt="Слайд презентації: фінансова модель на 3 роки"
-          width="1280" height="800" loading="lazy" decoding="async"
-          class="reveal w-full rounded-2xl border border-border" />
-      </div>
-    </div>
-  </section>
+  {/* Слайди презентації: зверстані, а не картинки */}
+  <CaseSlides cover={slideCover} estimate={slideEstimate} finance={slideFinance} />
 
   {/* Проблема і мета */}
   <section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">

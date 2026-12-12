@@ -1,0 +1,229 @@
+---
+// Слайди презентації кейсу: обкладинка, кошторис і фінансовий план.
+// Раніше це були три темні картинки з текстом усередині: на світлій сторінці
+// вони виглядали чужими, скринрідер їх не читав, а на телефоні текст був
+// дрібний і розмитий. Тепер слайди зверстані: текст справжній, кольори беруться
+// з токенів сайту, тож працюють обидві теми.
+//
+// Графік — три тонкі стовпчики від нуля, одна серія й один колір. Значення
+// підписані текстом над кожним стовпчиком, тому окрема таблиця чи підказка не
+// потрібні: список <ol> і є табличним поданням (підпис + значення).
+interface Stat { value: string; label: string }
+interface Props {
+  cover: { title: string; subtitle: string; stats: Stat[] };
+  estimate: { eyebrow: string; total: string; totalLabel: string; rows: { item: string; sum: string }[]; note: string };
+  finance: {
+    eyebrow: string;
+    title: string;
+    /** Що відкладено по стовпчиках, з одиницею: «Дохід за рік, ₴». */
+    measure: string;
+    /** value — число для висоти стовпчика, text — підпис, як у презентації. */
+    bars: { label: string; value: number; text: string }[];
+    stats: Stat[];
+    note: string;
+  };
+}
+const { cover, estimate, finance } = Astro.props;
+const barMax = Math.max(...finance.bars.map((b) => b.value));
+const slide = 'case-slide reveal rounded-card-lg border border-border bg-surface p-5 md:p-8 flex flex-col';
+const eyebrow = 'text-sm text-muted uppercase tracking-wide';
+const brand = 'hidden sm:inline font-display font-semibold text-ink shrink-0';
+---
+<section class="pt-6 md:pt-10 pb-8 md:pb-14">
+  <div class="container-site">
+    <h2 class="reveal text-2xl sm:text-3xl">Слайди презентації</h2>
+    <div class="mt-6 grid md:grid-cols-2 gap-4 md:gap-6">
+
+      {/* Обкладинка */}
+      <div class={`${slide} md:col-span-2`}>
+        <div class="flex items-start justify-between gap-4">
+          <span class={eyebrow}>Бізнес-план · програма «Власна справа» · 2026</span>
+          <span class={brand} aria-hidden="true">ГрантПлан.</span>
+        </div>
+        <p class="mt-6 font-display font-semibold text-3xl md:text-5xl leading-tight text-ink max-w-3xl">{cover.title}</p>
+        <p class="mt-3 text-lg text-muted max-w-3xl">{cover.subtitle}</p>
+        <dl class="case-stats case-stats--lead mt-6 md:mt-8">
+          {cover.stats.map((st) => (
+            <div class="case-stat">
+              <dt>{st.label}</dt>
+              <dd>{st.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      {/* Кошторис */}
+      <div class={slide}>
+        <div class="flex items-start justify-between gap-4">
+          <span class={eyebrow}>{estimate.eyebrow}</span>
+          <span class={brand} aria-hidden="true">ГрантПлан.</span>
+        </div>
+        <h3 class="mt-4 text-2xl">Кошторис: {estimate.total}</h3>
+        <dl class="mt-5">
+          {estimate.rows.map((row) => (
+            <div class="flex items-baseline justify-between gap-4 py-2.5 border-b border-border">
+              <dt>{row.item}</dt>
+              <dd class="font-medium tabular-nums whitespace-nowrap">{row.sum}</dd>
+            </div>
+          ))}
+          <div class="flex items-baseline justify-between gap-4 pt-4">
+            <dt class="font-display font-semibold">{estimate.totalLabel}</dt>
+            <dd class="font-display font-semibold tabular-nums whitespace-nowrap">{estimate.total}</dd>
+          </div>
+        </dl>
+        <p class="mt-auto pt-6 text-sm text-muted">{estimate.note}</p>
+      </div>
+
+      {/* Фінансовий план */}
+      <div class={slide}>
+        <div class="flex items-start justify-between gap-4">
+          <span class={eyebrow}>{finance.eyebrow}</span>
+          <span class={brand} aria-hidden="true">ГрантПлан.</span>
+        </div>
+        <h3 class="mt-4 text-2xl">{finance.title}</h3>
+        <figure class="mt-5">
+          <figcaption class="text-sm text-muted">{finance.measure}</figcaption>
+          <ol class="case-chart mt-2">
+            {finance.bars.map((b) => (
+              <li style={`--v:${(b.value / barMax).toFixed(4)}`}>
+                <span class="case-chart__cat">{b.label}</span>
+                <span class="case-chart__plot">
+                  <span class="case-chart__val">{b.text}</span>
+                  <span class="case-chart__bar" aria-hidden="true"></span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </figure>
+        <dl class="case-stats mt-6">
+          {finance.stats.map((st) => (
+            <div class="case-stat">
+              <dt>{st.label}</dt>
+              <dd>{st.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-auto pt-6 text-sm text-muted">{finance.note}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Показники слайда. У вузькій картці (телефон, дві колонки на планшеті) це
+     рядки «значення + підпис»: три плитки одна під одною забирали цілий екран.
+     Коли картка ширша за 30rem, рядки стають трьома плитками. Ширину міряємо в
+     самої картки (container query), а не у вікна: та сама картка буває і на
+     всю ширину, і в половину. */
+  .case-slide {
+    container-type: inline-size;
+  }
+  .case-stats {
+    display: grid;
+    margin-bottom: 0;
+  }
+  .case-stat {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.625rem 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .case-stat dt {
+    order: 2;
+    text-align: right;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--color-muted);
+  }
+  .case-stat dd {
+    order: 1;
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+  @container (min-width: 30rem) {
+    .case-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .case-stat {
+      flex-direction: column-reverse; /* у розмітці підпис перший, на плитці значення зверху */
+      justify-content: flex-end;
+      align-items: flex-start;
+      gap: 0.25rem;
+      padding: 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      background-color: var(--color-raised);
+    }
+    .case-stat dt,
+    .case-stat dd {
+      order: 0;
+      text-align: left;
+    }
+    .case-stats--lead .case-stat dd {
+      font-size: 1.375rem;
+    }
+  }
+
+  /* Стовпчики ростуть від спільної базової лінії (нуль), висота пропорційна
+     значенню. Товщина 24px: решта місця в колонці лишається повітрям. */
+  .case-chart {
+    --plot: 9rem;
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .case-chart li {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column-reverse; /* у розмітці спершу підпис, на екрані він під стовпчиком */
+    align-items: stretch;
+    text-align: center;
+  }
+  .case-chart__plot {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    height: calc(var(--plot) + 2rem); /* місце під значення над найвищим стовпчиком */
+    border-bottom: 1px solid var(--color-border-strong);
+  }
+  .case-chart__val {
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-ink);
+    white-space: nowrap;
+    padding-bottom: 0.25rem;
+  }
+  .case-chart__bar {
+    width: 24px;
+    height: calc(var(--plot) * var(--v));
+    background-color: var(--color-accent);
+    border-radius: 4px 4px 0 0;
+    transition: background-color 0.15s ease;
+  }
+  .case-chart li:hover .case-chart__bar {
+    background-color: var(--color-accent-hover);
+  }
+  .case-chart__cat {
+    padding-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--color-muted);
+  }
+  @media (forced-colors: active) {
+    .case-chart__bar {
+      background-color: CanvasText;
+    }
+  }
+</style>
