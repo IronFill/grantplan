@@ -1,14 +1,16 @@
 @import 'tailwindcss';
 
-/* Шрифти: Manrope (заголовки) + Inter (текст), subset latin+cyrillic, swap */
+/* Шрифти: Manrope 600 (заголовки) + Inter 400/500/600 (текст), subset latin+cyrillic, swap.
+   Inter 600 потрібен для напівжирного тексту (font-semibold, strong): без нього браузер
+   малює штучний жирний з накреслення 500. */
 @import '@fontsource/manrope/latin-600.css';
-@import '@fontsource/manrope/latin-800.css';
 @import '@fontsource/manrope/cyrillic-600.css';
-@import '@fontsource/manrope/cyrillic-800.css';
 @import '@fontsource/inter/latin-400.css';
 @import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
 @import '@fontsource/inter/cyrillic-400.css';
 @import '@fontsource/inter/cyrillic-500.css';
+@import '@fontsource/inter/cyrillic-600.css';
 
 /* ============ ДИЗАЙН-ТОКЕНИ ============ */
 /* Світла тема за замовчуванням. Палітра тепла й спокійна: теплий білий фон, білі
@@ -28,6 +30,10 @@
   --color-accent-hover: #9a4106;
   --color-accent-ink: #ffffff;
   --color-success: #177544;
+  /* Межа полів форм: 3.6:1 до картки, 3.4:1 до фону сторінки (WCAG 1.4.11, норма 3:1) */
+  --color-control: #8e867b;
+  /* Помилки у формах: 6.5:1 до картки. Не акцент, щоб помилку не сплутали з посиланням */
+  --color-danger: #b3261e;
   --color-image-outline: rgba(0, 0, 0, 0.08);
 
   /* Радіуси: 12px картки, 10px кнопки й поля */
@@ -61,6 +67,8 @@
   --color-accent-hover: #f2801e;
   --color-accent-ink: #14181c;
   --color-success: #3fbf7f;
+  --color-control: #71808f;
+  --color-danger: #ff8a80;
   --color-image-outline: rgba(255, 255, 255, 0.1);
 }
 
@@ -230,6 +238,50 @@
     border: 1px solid var(--color-border);
     color: var(--color-ink);
     transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  /* ============ ПОЛЯ ФОРМ ============ */
+  /* Одне поле на весь сайт: видима межа (3:1), біла заливка, кільце фокуса 2px,
+     помилка червоною межею. Зовнішні відступи задають утиліти в розмітці. */
+  .field {
+    /* На всю ширину своєї комірки: довгий пункт у <select> інакше розпирає поле
+       й воно налазить на сусіднє. Вужче поле задає утиліта (w-auto, max-w-*). */
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--color-control);
+    border-radius: var(--radius-btn);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    padding: 0.75rem 1rem;
+    /* 16px: менший розмір змушує iOS Safari наближати сторінку при фокусі */
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    transition: border-color 0.15s ease;
+  }
+  .field::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+  .field:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-color: var(--color-accent);
+    border-radius: var(--radius-btn);
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--color-danger);
+  }
+  .field:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  /* Текст помилки стоїть під своїм полем */
+  .field-error {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--color-danger);
   }
 
   /* ============ КНОПКИ ============ */
@@ -457,10 +509,11 @@ form select {
   box-shadow: inset 0 0 0 1px var(--color-ink);
 }
 
-/* На мобільному лишається одна дія: нижня панель з кнопкою. Плаваючий чат
-   ховаємо там, де нижня панель є, щоб вони не накладались. */
+/* На мобільному лишається одна дія: нижня панель з кнопкою. Плаваючий чат там
+   ховаємо на всіх сторінках: без нижньої панелі (калькулятор, відео) він лягав
+   поверх вмісту. Контакти на телефоні доступні з шапки й меню. */
 @media (max-width: 1023px) {
-  body:has([data-mobile-cta]) [data-contact-fab] {
+  [data-contact-fab] {
     display: none;
   }
 }

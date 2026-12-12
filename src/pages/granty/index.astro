@@ -37,31 +37,31 @@ const counts = grantCounts(today);
   <section class="py-8 md:py-14 scroll-mt-20" id="catalog">
     <div class="container-site">
       {/* Фільтри з'являються лише з JS: без нього каталог — просто список усіх карток. */}
-      <form class="grid gap-4 md:grid-cols-4 rounded-card-lg bg-surface border border-border p-5 md:p-6" data-grant-filters hidden aria-label="Фільтри каталогу" method="get" action="/granty">
+      <form class="grid gap-4 md:grid-cols-4 rounded-card-lg bg-surface border border-border p-5 md:p-6" data-grant-filters hidden aria-label="Фільтри каталогу" method="get" action="/granty/">
         <label class="grid gap-1.5 text-sm">
           <span class="text-muted">Хто ви</span>
-          <select name="who" class="rounded-btn bg-raised border border-border px-3 py-3 text-ink">
+          <select name="who" class="field">
             <option value="">Будь-хто</option>
             {Object.entries(ENTITY_FILTER).map(([key, v]) => <option value={key}>{v.label}</option>)}
           </select>
         </label>
         <label class="grid gap-1.5 text-sm">
           <span class="text-muted">Ваш статус</span>
-          <select name="cat" class="rounded-btn bg-raised border border-border px-3 py-3 text-ink">
+          <select name="cat" class="field">
             <option value="">Будь-який</option>
             {Object.entries(CATEGORY_GROUPS).map(([key, v]) => <option value={key}>{v.label}</option>)}
           </select>
         </label>
         <label class="grid gap-1.5 text-sm">
           <span class="text-muted">Що шукаєте</span>
-          <select name="kind" class="rounded-btn bg-raised border border-border px-3 py-3 text-ink">
+          <select name="kind" class="field">
             <option value="">Усе</option>
             {Object.entries(KIND).map(([key, v]) => <option value={key}>{v.filter}</option>)}
           </select>
         </label>
         <label class="grid gap-1.5 text-sm">
           <span class="text-muted">Пошук за словом</span>
-          <input type="search" name="q" autocomplete="off" maxlength="60" placeholder="наприклад, ветеран або теплиця" class="rounded-btn bg-raised border border-border px-3 py-3 text-ink" />
+          <input type="search" name="q" autocomplete="off" maxlength="60" placeholder="наприклад, ветеран або теплиця" class="field" />
         </label>
         <label class="md:col-span-4 inline-flex items-center gap-3 text-sm py-1">
           <input type="checkbox" name="closed" value="1" class="h-5 w-5 accent-[var(--color-accent)]" />

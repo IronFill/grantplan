@@ -15,10 +15,10 @@ import { tiers } from '../data/pricing';
 const preparationGuides = blogPosts.slice(0, 3);
 const serviceQuestions = [
   { question: 'Скільки коштує підготовка бізнес-плану для гранту?', answer: `Пакет «Бізнес-план» — ${tiers.plan.label}, «Під ключ» — ${tiers.turnkey.label}. Перший аудит — безкоштовний, ${tiers.audit.term}. Остаточну ціну та обсяг роботи погоджуємо до початку підготовки.`, href: '#pricing', label: 'Порівняти пакети' },
-  { question: 'За який час буде готовий бізнес-план?', answer: `Орієнтир для пакета «Бізнес-план» — ${tiers.plan.term}, для «Під ключ» — ${tiers.turnkey.term}. Для бізнес-плану відлік починається після отримання заповненої анкети та авансу. Якщо бракує вихідних даних або змінюється завдання, строк уточнюємо.`, href: '/umovy-spivpratsi-biznes-plan', label: 'Строки та умови співпраці' },
+  { question: 'За який час буде готовий бізнес-план?', answer: `Орієнтир для пакета «Бізнес-план» — ${tiers.plan.term}, для «Під ключ» — ${tiers.turnkey.term}. Для бізнес-плану відлік починається після отримання заповненої анкети та авансу. Якщо бракує вихідних даних або змінюється завдання, строк уточнюємо.`, href: '/umovy-spivpratsi-biznes-plan/', label: 'Строки та умови співпраці' },
   { question: 'Чи можна замовити бізнес-план з іншого міста?', answer: 'Так, працюємо онлайн з клієнтами по всій Україні. На першій розмові уточнюємо вашу ідею, бюджет та потрібний склад роботи. Для початку не потрібно приїжджати до Харкова.', href: '#lead', label: 'Записатися на аудит' },
   { question: 'Що підготувати до першої консультації?', answer: 'Коротко опишіть ідею, клієнтів, основні покупки та ресурси, які вже маєте. Орієнтовних цифр достатньо для першої розмови. Якщо є попередня заявка або відмова — повідомте про це; не надсилайте паспорт, податковий номер чи банківські дані через форму.', href: '/blog/dokumenty-dlya-konsultatsii/', label: 'Перелік для підготовки до розмови' },
-  { question: 'Чи входять правки та подання заявки у вартість?', answer: 'У пакет «Бізнес-план» входить до двох раундів правок у межах погодженого завдання; готові документи клієнт подає самостійно. У пакеті «Під ключ» передбачені також супровід подання та підготовка до співбесіди. Обсяг додаткових робіт погоджуємо окремо.', href: '/umovy-spivpratsi-pid-kluch', label: 'Умови пакета «Під ключ»' },
+  { question: 'Чи входять правки та подання заявки у вартість?', answer: 'У пакет «Бізнес-план» входить до двох раундів правок у межах погодженого завдання; готові документи клієнт подає самостійно. У пакеті «Під ключ» передбачені також супровід подання та підготовка до співбесіди. Обсяг додаткових робіт погоджуємо окремо.', href: '/umovy-spivpratsi-pid-kluch/', label: 'Умови пакета «Під ключ»' },
   { question: 'Чи гарантує готовий бізнес-план отримання гранту?', answer: 'Ні. Оплачується підготовка документів, а рішення щодо фінансування ухвалює уповноважений орган. На аудиті обговорюємо вихідні дані та ризики, щоб ви могли вирішити, чи продовжувати підготовку.', href: '/poslugy/#service-result', label: 'Що входить у результат роботи' },
 ];
 ---
@@ -81,13 +81,13 @@ const serviceQuestions = [
       <nav aria-label="Бізнес-плани за напрямами" class="mt-8">
         <h3 class="text-lg">Підготовка під вашу ситуацію</h3>
         <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-          <li><a href="/grant/agrobiznes" class="inline-block py-2 text-accent underline underline-offset-4">Агробізнес</a></li>
-          <li><a href="/grant/veteranam" class="inline-block py-2 text-accent underline underline-offset-4">Ветерани та родини</a></li>
-          <li><a href="/grant/molod" class="inline-block py-2 text-accent underline underline-offset-4">Перший бізнес для молоді</a></li>
-          <li><a href="/grant/povtorny" class="inline-block py-2 text-accent underline underline-offset-4">Повторна заявка</a></li>
+          <li><a href="/grant/agrobiznes/" class="inline-block py-2 text-accent underline underline-offset-4">Агробізнес</a></li>
+          <li><a href="/grant/veteranam/" class="inline-block py-2 text-accent underline underline-offset-4">Ветерани та родини</a></li>
+          <li><a href="/grant/molod/" class="inline-block py-2 text-accent underline underline-offset-4">Перший бізнес для молоді</a></li>
+          <li><a href="/grant/povtorny/" class="inline-block py-2 text-accent underline underline-offset-4">Повторна заявка</a></li>
         </ul>
       </nav>
-      <p class="mt-5 text-muted">Маєте відмову? <a href="/prychyny-vidmov" class="text-accent underline underline-offset-4">Перегляньте можливі причини</a> та обговоріть доопрацювання на аудиті. Перед поданням звіряємо <a href="/umovy-prohramy" class="text-accent underline underline-offset-4">умови програми з офіційними джерелами</a>.</p>
+      <p class="mt-5 text-muted">Маєте відмову? <a href="/prychyny-vidmov/" class="text-accent underline underline-offset-4">Перегляньте можливі причини</a> та обговоріть доопрацювання на аудиті. Перед поданням звіряємо <a href="/umovy-prohramy/" class="text-accent underline underline-offset-4">умови програми з офіційними джерелами</a>.</p>
     </div>
   </section>
 
@@ -100,7 +100,7 @@ const serviceQuestions = [
         <li>Погоджуємо обсяг роботи, ціну, строки та перелік вихідних даних.</li>
         <li>Готуємо документи, звіряємо цифри між файлами й опрацьовуємо погоджені правки.</li>
       </ol>
-      <p class="mt-5 text-muted">Для прикладу структури та розрахунків перегляньте <a href="/case-sto" class="text-accent underline underline-offset-4">план майстерні</a>. Остаточне рішення щодо гранту приймає уповноважений орган; підготовка документів не гарантує фінансування.</p>
+      <p class="mt-5 text-muted">Для прикладу структури та розрахунків перегляньте <a href="/case-sto/" class="text-accent underline underline-offset-4">план майстерні</a>. Остаточне рішення щодо гранту приймає уповноважений орган; підготовка документів не гарантує фінансування.</p>
       <a href="#lead" data-analytics="start_audit" data-analytics-location="service_result" class="btn btn-primary mt-6">Обговорити свій бізнес-план на аудиті</a>
     </div>
   </section>

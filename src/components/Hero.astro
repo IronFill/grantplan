@@ -42,7 +42,7 @@ const status = getProgramStatus();
         <a href="/#lead" class="btn btn-primary" data-analytics="click_cta_hero">
           Записатися на безкоштовний аудит
         </a>
-        <a href="/case-bpla" class="btn-text">
+        <a href="/case-bpla/" class="btn-text">
           Подивитись приклад плану <Icon name="arrow-right" size={16} />
         </a>
       </div>
@@ -58,24 +58,20 @@ const status = getProgramStatus();
           <Icon name="calendar-clock" size={17} class="text-accent shrink-0 mt-0.5" />
           <span>{status.actionLine}</span>
         </p>
-        <a href="/umovy-prohramy" class="mt-2 py-1 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover" data-analytics="click_umovy_hero">
+        <a href="/umovy-prohramy/" class="mt-2 py-1 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover" data-analytics="click_umovy_hero">
           Всі умови програми з офіційних джерел <Icon name="arrow-right" size={16} />
         </a>
       </div>
     </div>
 
-    {/* Права колонка: приклади слайдів реальних кейсів (переворот) */}
+    {/* Права колонка: картка з реальним кейсом (переворот на другий кейс).
+         Картку перемикає окрема видима кнопка під нею: її підпис збігається
+         з тим, що чує скринрідер (WCAG 2.5.3), і зрозуміло, що картка змінюється. */}
     <div class="reveal hidden lg:block" style="transition-delay:140ms">
-      <button
-        type="button"
-        data-hero-flip
-        aria-label="Показати інший приклад бізнес-плану"
-        aria-pressed="false"
-        class="hero-flip block w-full text-left cursor-pointer"
-      >
+      <div class="hero-flip" data-hero-flip>
         <div class="hero-flip-inner">
           {[caseA, caseB].map((c, i) => (
-            <div class={`hero-flip-face ${i === 1 ? 'hero-flip-back' : ''} rounded-card-lg border border-border bg-surface p-8 xl:p-10 flex flex-col`} aria-hidden={i === 1 ? 'true' : undefined}>
+            <div class={`hero-flip-face ${i === 1 ? 'hero-flip-back' : ''} rounded-card-lg border border-border bg-surface p-8 xl:p-10 flex flex-col`} data-hero-face aria-hidden={i === 1 ? 'true' : undefined}>
               <div class="flex items-center justify-between gap-4 text-xs text-muted">
                 <span>Бізнес-план · програма «Власна справа» · 2026</span>
                 <span class="font-display font-semibold text-ink">ГрантПлан.</span>
@@ -93,7 +89,13 @@ const status = getProgramStatus();
             </div>
           ))}
         </div>
-      </button>
+      </div>
+      <div class="mt-2 flex items-center justify-between gap-4 text-sm text-muted">
+        <p>Приклади з реальних кейсів</p>
+        <button type="button" data-hero-flip-btn class="inline-flex items-center gap-1.5 min-h-[44px] px-1 underline underline-offset-4 cursor-pointer hover:text-ink transition-colors">
+          Показати інший приклад <Icon name="arrow-right" size={16} />
+        </button>
+      </div>
     </div>
   </div>
 </section>
@@ -129,20 +131,32 @@ const status = getProgramStatus();
 <script>
   const flipEls = document.querySelectorAll<HTMLElement>('[data-hero-flip]');
   flipEls.forEach((el) => {
+    const button = el.parentElement?.querySelector<HTMLButtonElement>('[data-hero-flip-btn]');
+    const faces = el.querySelectorAll<HTMLElement>('[data-hero-face]');
     let auto: ReturnType<typeof setInterval> | null = null;
+    let paused = false;
     const toggle = () => {
       const flipped = el.classList.toggle('is-flipped');
-      el.setAttribute('aria-pressed', String(flipped));
+      // Скринрідер читає лише той бік картки, який зараз видно
+      faces.forEach((face, i) => {
+        if ((i === 1) === flipped) face.removeAttribute('aria-hidden');
+        else face.setAttribute('aria-hidden', 'true');
+      });
     };
-    const startAuto = () => {
+    const stopAuto = () => {
       if (auto) clearInterval(auto);
-      auto = setInterval(toggle, 6000);
+      auto = null;
     };
-    el.addEventListener('click', () => {
+    // Після ручного перемикання картка більше не перевертається сама:
+    // людина сама керує тим, що читає.
+    button?.addEventListener('click', () => {
+      stopAuto();
       toggle();
-      startAuto(); // клік скидає таймер, щоб не перевернулось одразу після ручного кліку
     });
+    // Поки курсор на картці, вона не перевертається під час читання
+    el.addEventListener('mouseenter', () => { paused = true; });
+    el.addEventListener('mouseleave', () => { paused = false; });
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduceMotion) startAuto();
+    if (!reduceMotion) auto = setInterval(() => { if (!paused) toggle(); }, 6000);
   });
 </script>

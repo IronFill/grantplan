@@ -100,20 +100,22 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
                 <label for="lf-name" class="block text-sm font-medium mb-1.5">Ім’я <span class="text-accent">*</span></label>
                 <input
                   id="lf-name" name="name" type="text" required autocomplete="name" maxlength={LEAD_LIMITS.name}
-                  class="w-full rounded-xl bg-raised border border-border px-4 py-3 text-base placeholder:text-muted focus:border-accent outline-none"
+                  class="field w-full"
                   placeholder="Ваше ім’я"
+                  aria-describedby="lf-name-error"
                 />
+                <p id="lf-name-error" class="field-error hidden" role="alert" data-name-error>Вкажіть, будь ласка, ваше ім’я.</p>
               </div>
 
               <div>
                 <label for="lf-phone" class="block text-sm font-medium mb-1.5">Телефон <span class="text-accent">*</span></label>
                 <input
                   id="lf-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel"
-                  class="w-full rounded-xl bg-raised border border-border px-4 py-3 text-base placeholder:text-muted focus:border-accent outline-none"
+                  class="field w-full"
                   placeholder="+380 __ ___ __ __" value="+380"
                   aria-describedby="lf-phone-error"
                 />
-                <p id="lf-phone-error" class="mt-1 text-xs hidden text-accent-hover" role="alert" data-phone-error>Введіть коректний номер у форматі +380XXXXXXXXX</p>
+                <p id="lf-phone-error" class="field-error hidden" role="alert" data-phone-error>Введіть коректний номер у форматі +380XXXXXXXXX</p>
               </div>
 
               <fieldset>
@@ -122,7 +124,7 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
                   {['Telegram', 'Viber', 'Дзвінок'].map((m, i) => (
                     <label class="cursor-pointer">
                       <input type="radio" name="messenger" value={m} class="peer sr-only" checked={i === 0} />
-                      <span class="inline-flex items-center rounded-xl border border-border px-4 py-2.5 text-sm peer-checked:border-ink peer-checked:text-ink peer-checked:bg-raised peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent transition-colors">{m}</span>
+                      <span class="inline-flex items-center rounded-xl border border-control px-4 py-2.5 text-sm peer-checked:border-ink peer-checked:text-ink peer-checked:bg-raised peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent transition-colors">{m}</span>
                     </label>
                   ))}
                 </div>
@@ -132,21 +134,24 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
                 <label for="lf-idea" class="block text-sm font-medium mb-1.5">Коротко про ідею <span class="text-muted font-normal">(необов’язково)</span></label>
                 <textarea
                   id="lf-idea" name="idea" rows="3" maxlength={LEAD_LIMITS.idea} aria-describedby="lf-idea-count"
-                  class="w-full rounded-xl bg-raised border border-border px-4 py-3 text-base placeholder:text-muted focus:border-accent outline-none resize-y"
+                  class="field w-full resize-y"
                   placeholder="Наприклад: майстерня з ремонту техніки, 1 робоче місце"
                 ></textarea>
                 <p id="lf-idea-count" class="mt-1 text-xs text-muted text-right" data-idea-count>0 / {LEAD_LIMITS.idea}</p>
               </div>
 
-              <label class="flex items-start gap-3 text-sm text-muted">
-                <input type="checkbox" name="consent" required class="mt-1 w-4 h-4 accent-accent shrink-0" />
-                <span>Погоджуюсь на обробку персональних даних згідно з <a href="/privacy" class="text-accent underline">політикою конфіденційності</a> <span class="text-accent">*</span></span>
-              </label>
+              <div>
+                <label class="flex items-start gap-3 text-sm text-muted">
+                  <input type="checkbox" name="consent" required class="mt-1 w-4 h-4 accent-accent shrink-0" aria-describedby="lf-consent-error" />
+                  <span>Погоджуюсь на обробку персональних даних згідно з <a href="/privacy/" class="text-accent underline">політикою конфіденційності</a> <span class="text-accent">*</span></span>
+                </label>
+                <p id="lf-consent-error" class="field-error hidden" role="alert" data-consent-error>Потрібна згода на обробку персональних даних.</p>
+              </div>
 
               <button type="submit" class="btn btn-primary w-full" data-submit>
                 Зв’яжіться зі мною
               </button>
-              <p class="text-sm text-accent-hover text-center hidden" role="alert" data-lead-error data-tg={site.telegram}></p>
+              <p class="text-sm text-danger text-center hidden" role="alert" data-lead-error data-tg={site.telegram}></p>
             </div>
           </form>
         </div>
@@ -190,6 +195,16 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
     const timeInput = root.querySelector('[data-lf-time]') as HTMLInputElement;
     const phoneInput = root.querySelector('#lf-phone') as HTMLInputElement;
     const phoneError = root.querySelector('[data-phone-error]') as HTMLElement;
+    const nameInput = root.querySelector('#lf-name') as HTMLInputElement;
+    const nameError = root.querySelector('[data-name-error]') as HTMLElement;
+    const consentInput = form.elements.namedItem('consent') as HTMLInputElement;
+    const consentError = root.querySelector('[data-consent-error]') as HTMLElement;
+    // Помилка показується під своїм полем і позначає його для скринрідера (aria-invalid).
+    const setFieldError = (input: HTMLElement | null, errorEl: HTMLElement | null, invalid: boolean) => {
+      errorEl?.classList.toggle('hidden', !invalid);
+      if (invalid) input?.setAttribute('aria-invalid', 'true');
+      else input?.removeAttribute('aria-invalid');
+    };
     const submitBtn = root.querySelector('[data-submit]') as HTMLButtonElement;
     const success = root.querySelector('#lead-success') as HTMLElement;
     const formWrap = root.querySelector('#lf-form-wrap') as HTMLElement;
@@ -381,26 +396,16 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
         return;
       }
 
-      const name = (form.elements.namedItem('name') as HTMLInputElement)?.value.trim();
-      if (!name) {
-        showError('Вкажіть, будь ласка, ваше імʼя.');
-        (form.elements.namedItem('name') as HTMLInputElement)?.focus();
-        return;
-      }
-
-      const phone = phoneInput?.value ?? '';
-      if (!validPhone(phone)) {
-        phoneError?.classList.remove('hidden');
-        phoneInput?.setAttribute('aria-invalid', 'true');
-        phoneInput?.focus();
-        return;
-      }
-      phoneError?.classList.add('hidden');
-      phoneInput?.removeAttribute('aria-invalid');
-
-      const consent = (form.elements.namedItem('consent') as HTMLInputElement)?.checked;
-      if (!consent) {
-        showError('Потрібна згода на обробку персональних даних.');
+      // Перевіряємо всі поля одразу: людина бачить усе, що треба виправити,
+      // а фокус стає на перше поле з помилкою.
+      const nameBad = !nameInput?.value.trim();
+      const phoneBad = !validPhone(phoneInput?.value ?? '');
+      const consentBad = !consentInput?.checked;
+      setFieldError(nameInput, nameError, nameBad);
+      setFieldError(phoneInput, phoneError, phoneBad);
+      setFieldError(consentInput, consentError, consentBad);
+      if (nameBad || phoneBad || consentBad) {
+        (nameBad ? nameInput : phoneBad ? phoneInput : consentInput)?.focus();
         return;
       }
 
@@ -428,7 +433,8 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
             submitBtn.textContent = submitLabel();
           }
           showError(rejectionMessage(result));
-          const target = result.field === 'idea' ? ideaInput : result.field === 'phone' ? phoneInput : (form.elements.namedItem('name') as HTMLInputElement | null);
+          const target = result.field === 'idea' ? ideaInput : result.field === 'phone' ? phoneInput : nameInput;
+          target?.setAttribute('aria-invalid', 'true');
           target?.focus();
           return; // подію submit_form не відправляємо: заявку не прийнято
         }
@@ -460,7 +466,12 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
     });
 
     form.addEventListener('input', (event) => {
-      if ((event.target as HTMLInputElement).name === 'consent' && leadError?.textContent?.startsWith('Потрібна згода')) leadError?.classList.add('hidden');
+      // Помилка зникає, щойно поле виправлено
+      const field = event.target;
+      if (field === nameInput && nameInput.value.trim()) setFieldError(nameInput, nameError, false);
+      else if (field === phoneInput && validPhone(phoneInput.value)) setFieldError(phoneInput, phoneError, false);
+      else if (field === consentInput && consentInput.checked) setFieldError(consentInput, consentError, false);
+      else if (field === ideaInput) ideaInput?.removeAttribute('aria-invalid');
       const requestId = form.querySelector<HTMLInputElement>('[data-request-id]');
       if (requestId) requestId.value = '';
     });

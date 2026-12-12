@@ -40,17 +40,26 @@ const routes = new Set(
 
 const EXTERNAL = /^(https?:|mailto:|tel:|viber:|data:|#)/;
 const broken = [];
+// Посилання на сторінку без «/» в кінці: хостинг відповідає редиректом 308,
+// тобто кожен такий перехід робить зайвий запит. Сторінки сайту живуть за
+// адресами зі слешем (/poslugy/), тож і посилатись треба так само.
+const noSlash = [];
 
 for (const page of pages) {
   const html = fs.readFileSync(page, 'utf8');
   if (html.includes('\uFFFD')) {
     broken.push(`  ${path.relative(DIST, page)}: damaged UTF-8 text`);
   }
-  const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  const hrefs = [...html.matchAll(/(?:href|action)="([^"]+)"/g)].map((m) => m[1]);
   for (const href of hrefs) {
     if (EXTERNAL.test(href)) continue;
-    const clean = href.split('#')[0].split('?')[0].replace(/\/$/, '') || '/';
-    if (routes.has(clean) || assets.has(clean) || assets.has(href)) continue;
+    const pathPart = href.split('#')[0].split('?')[0];
+    const clean = pathPart.replace(/\/$/, '') || '/';
+    if (routes.has(clean)) {
+      if (pathPart !== '/' && !pathPart.endsWith('/')) noSlash.push(`  ${path.relative(DIST, page)} → ${href}`);
+      continue;
+    }
+    if (assets.has(clean) || assets.has(href)) continue;
     broken.push(`  ${path.relative(DIST, page)} → ${href}`);
   }
 }
@@ -61,4 +70,11 @@ if (broken.length) {
   process.exit(1);
 }
 
-console.log(`✓ Внутрішні посилання цілі (перевірено ${pages.length} сторінок)`);
+if (noSlash.length) {
+  console.error(`✗ Посилання на сторінки без «/» в кінці (${noSlash.length}). Допишіть слеш: /poslugy → /poslugy/`);
+  console.error(noSlash.slice(0, 40).join('\n'));
+  if (noSlash.length > 40) console.error(`  … і ще ${noSlash.length - 40}`);
+  process.exit(1);
+}
+
+console.log(`✓ Внутрішні посилання цілі й ведуть без редиректу (перевірено ${pages.length} сторінок)`);

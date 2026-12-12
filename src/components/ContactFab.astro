@@ -1,9 +1,9 @@
 ---
 // Плаваюча кнопка зв'язку («гармошка»): по натисканню над нею по черзі
 // виїжджають месенджери, телефон і пошта. Підключена в Layout, тож є на
-// всіх сторінках. На мобільних стоїть над нижньою панеллю MobileCta
-// (висота ≈ 4.75rem, див. MobileCta.astro) і опускається, коли панель
-// схована (форма заявки у вʼюпорті).
+// всіх сторінках. Показується лише від 1024px: на телефоні й планшеті дію
+// несе нижня панель MobileCta, а контакти є в шапці й меню (правило в global.css).
+// Кнопка нейтральна: акцентний колір на екрані лишається за головною кнопкою.
 import Icon from './Icon.astro';
 import { site } from '../data/site';
 
@@ -12,7 +12,7 @@ const items = [
   { label: 'Viber', href: site.viber, external: false, color: '#7360F2', icon: 'phone', analytics: 'click_fab_viber' },
   { label: 'WhatsApp', href: site.whatsapp, external: true, color: '#25D366', icon: 'message-circle', analytics: 'click_fab_whatsapp' },
   { label: site.email, href: `mailto:${site.email}`, external: false, color: '#64748B', icon: 'mail', analytics: 'click_fab_email' },
-  { label: site.phoneDisplay, href: `tel:${site.phone}`, external: false, color: 'var(--color-accent)', icon: 'phone', analytics: 'click_fab_phone' },
+  { label: site.phoneDisplay, href: `tel:${site.phone}`, external: false, color: '#334155', icon: 'phone', analytics: 'click_fab_phone' },
 ] as const;
 const count = items.length;
 ---
@@ -57,16 +57,7 @@ const count = items.length;
 
 <style is:global>
   .contact-fab {
-    /* Над мобільною панеллю CTA; на десктопі та коли панелі немає — нижче. */
-    bottom: calc(1rem + env(safe-area-inset-bottom));
-  }
-  @media (max-width: 1023.98px) {
-    html:has([data-mobile-cta]:not([data-in-view='true'])) .contact-fab {
-      bottom: calc(4.75rem + 0.75rem + env(safe-area-inset-bottom));
-    }
-  }
-  @media (min-width: 1024px) {
-    .contact-fab { bottom: 1.5rem; }
+    bottom: 1.5rem;
   }
   .cookie-banner-open .contact-fab { display: none; }
 
@@ -116,7 +107,7 @@ const count = items.length;
     box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.55);
     transition: background-color 0.15s ease, border-color 0.15s ease;
   }
-  .contact-fab__item:hover { border-color: var(--color-accent); }
+  .contact-fab__item:hover { border-color: var(--color-ink); }
   .contact-fab__item:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 
   .contact-fab__icon {
@@ -136,14 +127,15 @@ const count = items.length;
     width: 3.75rem;
     height: 3.75rem;
     border-radius: 999px;
-    background: var(--color-accent);
-    color: var(--color-accent-ink);
-    box-shadow: 0 14px 30px -10px rgba(238, 116, 9, 0.55), 0 4px 12px rgba(0, 0, 0, 0.35);
-    transition: transform 0.2s ease, background-color 0.15s ease;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, border-color 0.15s ease;
     cursor: pointer;
   }
-  .contact-fab__toggle:hover { background: var(--color-accent-hover); transform: scale(1.05); }
-  .contact-fab__toggle:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  .contact-fab__toggle:hover { border-color: var(--color-ink); transform: scale(1.05); }
+  .contact-fab__toggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 
   .contact-fab__glyph {
     position: absolute;
