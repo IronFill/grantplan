@@ -64,6 +64,23 @@ const fmtDate = (iso: string) =>
     </div>
   </section>
 
+  {/* Відео: два короткі ролики. Раніше посилання на них стояли на головній. */}
+  <section class="py-8 md:py-14 border-t border-border/70" aria-labelledby="video-title">
+    <div class="container-site">
+      <h2 id="video-title" class="text-2xl sm:text-3xl">Відео</h2>
+      <div class="mt-6 grid md:grid-cols-2 gap-4">
+        <a href="/video/spivbesida-bez-boiu/" class="card-hover block rounded-card bg-surface border border-border p-6">
+          <span class="font-display font-semibold text-lg">Співбесіда на грант: очікування та реальність</span>
+          <span class="mt-2 block text-muted">32 секунди про підготовку бізнес-плану та розмову з комісією.</span>
+        </a>
+        <a href="/video/pograbuvannia-stolittia/" class="card-hover block rounded-card bg-surface border border-border p-6">
+          <span class="font-display font-semibold text-lg">Пограбування століття</span>
+          <span class="mt-2 block text-muted">30 секунд про план, який звучить як трилер, і грантову заявку.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <ChecklistCta />
   <LeadForm />
 

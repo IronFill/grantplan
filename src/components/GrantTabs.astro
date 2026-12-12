@@ -24,7 +24,7 @@ const tabs = [
     chip: 'Подання через Дію · рішення — 20 календарних днів після кінця періоду',
     spend: ['Обладнання для бізнесу', 'Сировина та матеріали', 'Оренда приміщення й обладнання', 'Маркетинг і реклама'],
     note: null,
-    cta: { text: 'Перевірити, чи підходить грант — 2 хв', href: '/#quiz' },
+    cta: { text: 'Перевірити, чи підходить грант — 2 хв', href: '/instrumenty/#quiz' },
   },
   {
     id: 'masshtab',
@@ -40,7 +40,7 @@ const tabs = [
     chip: 'Робочі місця створити за 3 місяці з дня зарахування коштів',
     spend: ['Виробниче обладнання й транспорт', 'Сировина та матеріали', 'Оренда приміщень і обладнання', 'Цифровізація, брендинг і маркетинг'],
     note: 'Ветерани, молодь 18–25, ВПО та платники ПДВ отримують надбавки до суми на обох напрямах — окремого ветеранського напряму з 1 вересня 2026 року вже немає, його умови увійшли до єдиного порядку.',
-    cta: { text: 'Перевірити, чи підходить грант — 2 хв', href: '/#quiz' },
+    cta: { text: 'Перевірити, чи підходить грант — 2 хв', href: '/instrumenty/#quiz' },
   },
   {
     id: 'pererobka',
@@ -102,7 +102,7 @@ const tabs = [
             role="tabpanel"
             aria-labelledby={`tab-btn-${t.id}`}
             data-tab-panel={t.id}
-            class={i === 0 ? '' : 'hidden'}
+            class="mb-4"
           >
             <div class="rounded-card-lg bg-surface border border-border p-6 md:p-8">
               <div class="flex items-start justify-between gap-4 flex-wrap">
@@ -180,6 +180,9 @@ const tabs = [
       });
       panels.forEach((p) => p.classList.toggle('hidden', p.dataset.tabPanel !== id));
     }
+
+    // Без JavaScript усі три панелі видно підряд. Зі скриптом лишаємо першу.
+    activate(buttons[0].dataset.tabBtn!);
 
     buttons.forEach((b) => {
       b.addEventListener('click', () => activate(b.dataset.tabBtn!));

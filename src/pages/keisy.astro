@@ -1,0 +1,48 @@
+---
+// Усі кейси на одній сторінці. Раніше спільної сторінки не було:
+// кейси відкривались лише з головної та з посилання у футері.
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileCta from '../components/MobileCta.astro';
+import PageHero from '../components/PageHero.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Icon from '../components/Icon.astro';
+import { cases } from '../data/cases';
+---
+<Layout
+  title="Кейси: бізнес-плани, за якими отримано грант | ГрантПлан"
+  description="Чотири відкриті кейси клієнтів: майстерня для БпЛА, салон краси, озимий ріпак і СТО. Кошторис, фінмодель, робочі місця й податки з реальних заявок."
+  path="/keisy"
+>
+  <SiteHeader slot="header" />
+  <PageHero
+    title="Кейси клієнтів"
+    lead="Заявки, за якими грант уже отримано. У кожному кейсі показуємо кошторис із цінами постачальників, фінансову модель і те, що знайшов аудит до подання."
+  />
+  <section class="py-8 md:py-14">
+    <div class="container-site grid md:grid-cols-2 gap-6">
+      {cases.map((c) => (
+        <a href={`/${c.slug}/`} class="reveal card-hover group rounded-card-lg bg-surface border border-border overflow-hidden flex flex-col" data-analytics={`click_case_${c.slug}`}>
+          <img src={c.cover} alt="" width="1280" height="800" loading="lazy" decoding="async" class="w-full aspect-[16/10] object-cover border-b border-border" />
+          <div class="p-6 flex flex-col flex-1">
+            <h2 class="text-xl font-display font-semibold group-hover:text-accent transition-colors">{c.title}</h2>
+            <p class="mt-2 text-muted">{c.pitch}</p>
+            <dl class="mt-5 pt-5 border-t border-border grid grid-cols-3 gap-4">
+              {c.stats.map((st) => (
+                <div>
+                  <dd class="font-display font-semibold text-lg text-ink tabular-nums">{st.value}</dd>
+                  <dt class="mt-1 text-sm text-muted">{st.label}</dt>
+                </div>
+              ))}
+            </dl>
+            <span class="mt-auto pt-5 inline-flex items-center gap-1.5 text-accent font-display font-semibold">Розібрати кейс <Icon name="arrow-right" size={16} /></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <LeadForm />
+  <SiteFooter slot="footer" />
+  <MobileCta />
+</Layout>
