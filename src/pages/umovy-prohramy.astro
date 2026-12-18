@@ -4,12 +4,14 @@
 // його і поруч даємо прямі посилання на першоджерела (ДСЗ, Дія, КМУ),
 // щоб людина могла перевірити кожен факт самостійно.
 import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import MobileCta from '../components/MobileCta.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Icon from '../components/Icon.astro';
 import { getProgramStatus } from '../data/program';
+import GrantTabs from '../components/GrantTabs.astro';
 import { site } from '../data/site';
 
 const status = getProgramStatus();
@@ -258,7 +260,7 @@ const schema = {
   <section class="relative pt-28 md:pt-36 pb-8 md:pb-14 border-b border-border/70">
     <div class="container-site">
       <div class="max-w-3xl">
-        <a href="/" class="flex w-fit items-center gap-2 text-muted hover:text-ink text-sm py-2 -mt-2 mb-4">← На головну</a>
+        <Breadcrumbs />
         <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
           <Icon name="landmark" size={14} class="text-accent" /> Довідка за офіційними джерелами
         </span>
@@ -285,6 +287,8 @@ const schema = {
     </div>
   </section>
 
+  <GrantTabs />
+
   {/* Головне попередження: програма оновлюється */}
   <section class="py-8 md:py-14">
     <div class="container-site">
@@ -309,7 +313,7 @@ const schema = {
                 <div class="mt-1 text-sm text-success">з можливістю збільшення до 2 500 000 ₴</div>
               </div>
             </div>
-            <p class="mt-4 text-sm text-muted">
+            <p class="mt-4 text-base text-muted">
               Розмір фінансування залежатиме від кількості створених робочих місць, регіону, галузі та категорії заявника. Точні параметри визначає редакція порядку, чинна на дату подання, — саме її ми звіряємо перед кожною заявкою.
             </p>
             <a href="/blog/onovlennya-vlasna-sprava-veresen-2026/" class="mt-4 py-1 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:gap-2 transition-all">
@@ -339,7 +343,7 @@ const schema = {
               <span class="inline-grid place-items-center h-10 px-3 rounded-xl bg-accent/10 text-accent font-display font-semibold text-lg shrink-0">{b.pct}</span>
               <span class="font-medium">{b.title}</span>
             </div>
-            <p class="mt-3 text-sm text-muted leading-relaxed">{b.text}</p>
+            <p class="mt-3 text-base text-muted leading-relaxed">{b.text}</p>
           </div>
         ))}
       </div>
@@ -393,7 +397,7 @@ const schema = {
               <span class="font-display font-semibold text-2xl text-muted">{s.n}</span>
             </div>
             <h3 class="mt-5 text-lg font-display font-semibold">{s.title}</h3>
-            <p class="mt-2.5 text-sm text-muted leading-relaxed flex-1">{s.text}</p>
+            <p class="mt-2.5 text-base text-muted leading-relaxed flex-1">{s.text}</p>
             <div class="mt-5 pt-4 border-t border-border/70 flex items-center gap-2 text-xs font-medium text-accent">
               <Icon name="clock" size={14} /> {s.meta}
             </div>
@@ -401,7 +405,7 @@ const schema = {
         ))}
       </ol>
 
-      <p class="reveal mt-6 text-sm text-muted max-w-3xl">
+      <p class="reveal mt-6 text-base text-muted max-w-3xl">
         Якщо бізнес-план повертають на доопрацювання, виправлений документ потрібно подати протягом 10 робочих днів із моменту отримання повідомлення — і лише один раз. Типові питання співбесіди — на сторінці
         <a href="/spivbesida/" class="text-accent underline underline-offset-2 decoration-accent/40 hover:decoration-accent">«Питання на співбесіді»</a>.
       </p>
@@ -429,13 +433,13 @@ const schema = {
       </div>
 
       <div class="reveal mt-6 rounded-card border border-border bg-raised p-5 md:p-6 max-w-3xl">
-        <p class="text-sm text-muted leading-relaxed">
+        <p class="text-base text-muted leading-relaxed">
           <span class="text-ink font-medium">Що це означає на практиці.</span> Найбільша вага — у перевірки ділової репутації, і саме там заявку «зрізають» ще до співбесіди: результат 98 балів або менше на цьому етапі є самостійною підставою для відмови. Тому чистота кредитної історії, відсутність боргів і прозорість заявника важать не менше, ніж сама ідея.
         </p>
-        <p class="mt-3 text-xs text-muted">
+        <p class="mt-3 text-base text-muted">
           * Постанова передбачає підвищувальний коефіцієнт 1,25 до балів банківської перевірки для окремих категорій (ветерани, суб’єкти ветеранського підприємництва) — застосовність саме до вашого випадку варто уточнити на консультації.
         </p>
-        <p class="mt-2 text-xs text-muted">
+        <p class="mt-2 text-base text-muted">
           ** Максимальної кількості балів постанова не встановлює: пункт 16 Порядку віддає критерії оцінювання та необхідну кількість балів на визначення Мінекономіки окремим актом. Тому наведені тут 99, 50 і 130 — це саме пороги з постанови, а не частки від якоїсь «максимальної» суми.
         </p>
       </div>
@@ -462,14 +466,14 @@ const schema = {
               </span>
               <div>
                 <div class="font-display font-semibold">{d.t}</div>
-                <p class="mt-2 text-sm text-muted leading-relaxed">{d.d}</p>
+                <p class="mt-2 text-base text-muted leading-relaxed">{d.d}</p>
               </div>
             </div>
           </div>
         ))}
       </div>
 
-      <p class="reveal mt-6 text-sm text-muted max-w-3xl">
+      <p class="reveal mt-6 text-base text-muted max-w-3xl">
         Детальний розбір строків, звітності та що станеться, якщо закрити бізнес раніше або потрапити під мобілізацію — на сторінці
         <a href="/pislya-hrantu/" class="text-accent underline underline-offset-2 decoration-accent/40 hover:decoration-accent">«Що буде після гранту»</a>.
       </p>
@@ -515,7 +519,7 @@ const schema = {
             </li>
           ))}
         </ul>
-        <p class="mt-5 pt-5 border-t border-border/70 text-sm text-muted leading-relaxed">
+        <p class="mt-5 pt-5 border-t border-border/70 text-base text-muted leading-relaxed">
           Перелік обмежень ширший за ці три позиції й залежить від редакції порядку та обраних КВЕДів. Непрофільні та заборонені види діяльності ми відсікаємо ще на безкоштовному аудиті — до того, як ви витратите час на підготовку документів.
         </p>
       </div>
@@ -545,7 +549,7 @@ const schema = {
               <span class="font-display font-semibold group-hover:text-accent transition-colors">{s.t}</span>
               <Icon name="external-link" size={18} class="text-muted shrink-0 mt-1" />
             </div>
-            <p class="mt-2.5 text-sm text-muted leading-relaxed flex-1">{s.d}</p>
+            <p class="mt-2.5 text-base text-muted leading-relaxed flex-1">{s.d}</p>
             <span class="mt-4 pt-3 border-t border-border/70 text-xs font-medium text-accent">{s.host}</span>
           </a>
         ))}
@@ -554,7 +558,7 @@ const schema = {
       <div class="reveal mt-8 rounded-card border border-border bg-raised p-6 max-w-3xl">
         <div class="flex items-start gap-3">
           <Icon name="shield-check" size={20} class="text-success shrink-0 mt-0.5" />
-          <p class="text-sm text-muted leading-relaxed">
+          <p class="text-base text-muted leading-relaxed">
             <span class="text-ink font-medium">Наша позиція.</span> Рішення про надання гранту ухвалює виключно Державна служба зайнятості. Жоден консультант не може його гарантувати чи прискорити — і той, хто обіцяє протилежне, вводить вас в оману. Ми відповідаємо лише за те, що справді від нас залежить: якість бізнес-плану, обґрунтованість кошторису і вашу готовність до співбесіди.
           </p>
         </div>

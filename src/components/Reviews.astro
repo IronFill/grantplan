@@ -17,8 +17,8 @@ import { reviews } from '../data/reviews';
       {reviews.map((r) => (
         <figure class="h-full rounded-card bg-surface border border-border p-6 flex flex-col">
           <Icon name="quote" size={28} class="text-accent/40" />
-          <blockquote class="mt-3 text-muted text-[0.95rem] leading-relaxed flex-1">{r.text}</blockquote>
-          <div class="mt-5 flex items-start gap-2 rounded-xl bg-success/10 border border-success/25 px-3 py-2 text-[0.8rem] font-medium text-success">
+          <blockquote class="mt-3 text-muted text-base leading-relaxed flex-1">{r.text}</blockquote>
+          <div class="mt-5 flex items-start gap-2 rounded-xl bg-success/10 border border-success/25 px-3 py-2 text-sm font-medium text-success">
             <Icon name="check-circle" size={15} class="shrink-0 mt-px" />
             <span>{r.result}</span>
           </div>

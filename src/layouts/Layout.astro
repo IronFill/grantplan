@@ -84,6 +84,8 @@ const allSchema = [baseSchema, ...(breadcrumb ? [breadcrumb] : []), ...schema];
          світла; темна лише за явним вибором користувача (перемикач у шапці). */}
     <script is:inline>
       (function () {
+        // Мітка «скрипти працюють»: без неї CSS ховає елементи з data-js-only.
+        document.documentElement.classList.add('js');
         try {
           var stored = localStorage.getItem('theme');
           var theme = stored === 'dark' ? 'dark' : 'light';

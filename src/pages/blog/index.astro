@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import MobileCta from '../../components/MobileCta.astro';
@@ -23,7 +24,7 @@ const fmtDate = (iso: string) =>
   {/* Hero */}
   <section class="relative pt-28 md:pt-36 pb-8 md:pb-14 border-b border-border/70">
     <div class="container-site container-text">
-      <a href="/" class="flex w-fit items-center gap-2 text-muted hover:text-ink text-sm py-2 -mt-2 mb-4">← На головну</a>
+      <Breadcrumbs />
       <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
         <Icon name="file-text" size={14} class="text-accent" /> Блог · новини та поради
       </span>
@@ -60,6 +61,23 @@ const fmtDate = (iso: string) =>
             </span>
           </a>
         ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Відео: два короткі ролики. Раніше посилання на них стояли на головній. */}
+  <section class="py-8 md:py-14 border-t border-border/70" aria-labelledby="video-title">
+    <div class="container-site">
+      <h2 id="video-title" class="text-2xl sm:text-3xl">Відео</h2>
+      <div class="mt-6 grid md:grid-cols-2 gap-4">
+        <a href="/video/spivbesida-bez-boiu/" class="card-hover block rounded-card bg-surface border border-border p-6">
+          <span class="font-display font-semibold text-lg">Співбесіда на грант: очікування та реальність</span>
+          <span class="mt-2 block text-muted">32 секунди про підготовку бізнес-плану та розмову з комісією.</span>
+        </a>
+        <a href="/video/pograbuvannia-stolittia/" class="card-hover block rounded-card bg-surface border border-border p-6">
+          <span class="font-display font-semibold text-lg">Пограбування століття</span>
+          <span class="mt-2 block text-muted">30 секунд про план, який звучить як трилер, і грантову заявку.</span>
+        </a>
       </div>
     </div>
   </section>

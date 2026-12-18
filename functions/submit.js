@@ -3,14 +3,18 @@
 //   TG_BOT_TOKEN — токен бота від @BotFather
 //   TG_CHAT_ID   — id чату/каналу для заявок
 //
-// Ендпоінт: /submit  (POST, JSON)
+// Ендпоінт: /submit  (POST)
+//   JSON — сторінка надсилає заявку через fetch і показує результат на місці;
+//   application/x-www-form-urlencoded — та сама форма без JavaScript: у відповідь
+//   редирект 303 на сторінку результату (див. src/lib/lead-form-post.js).
 
 import { validateLead, validateTelegramText } from '../src/lib/lead-validation.js';
 import { deliverLead, leadMessage } from '../src/lib/lead-delivery.js';
+import { isFormPost, isSameOriginPost, leadFromFormBody, leadResultPath } from '../src/lib/lead-form-post.js';
 
 // Відповідь на відхилену заявку: лише безпечні поля, без внутрішніх деталей.
 const rejection = ({ error, scope, field, max, length, message }) =>
-  Response.json({ ok: false, error, scope, field, max, length, message }, { status: 422 });
+  ({ status: 422, body: { ok: false, error, scope, field, max, length, message } });
 
 // Ліміт заявок з однієї IP. Захист від флуду в Telegram: honeypot ловить лише
 // найпростіших ботів, а форму можна слати curl'ом без обмежень.
@@ -40,19 +44,11 @@ async function checkRateLimit(env, request, bucket) {
   }
 }
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
-
-  let data;
-  try {
-    data = await request.json();
-  } catch {
-    return new Response('Bad JSON', { status: 400 });
-  }
-
+// Обробка заявки однакова для обох способів відправки; різниться лише форма відповіді.
+async function processLead(data, env, request) {
   // Honeypot — тихо ігноруємо ботів (справжні заявки з цим полем не блокуємо жорстко)
   if (data && typeof data === 'object' && data.hp_gp_2026) {
-    return Response.json({ ok: true });
+    return { status: 200, body: { ok: true } };
   }
 
   // Явна валідація до ліміту й до Telegram: надто довгі значення — це 422 з
@@ -70,15 +66,47 @@ export async function onRequestPost(context) {
   // не з'їдали квоту справжнього відвідувача з тієї ж IP (спільний офіс, NAT).
   const { allowed } = await checkRateLimit(env, request, 'submit');
   if (!allowed) {
-    return Response.json({ ok: false, error: 'rate_limited' }, { status: 429 });
+    return { status: 429, body: { ok: false, error: 'rate_limited' } };
   }
 
-  const result = await deliverLead({
+  return deliverLead({
     store: env.LEADS_KV || env.COMMENTS_KV,
     token: env.TG_BOT_TOKEN, chatId: env.TG_CHAT_ID,
     requestId: data.requestId, values: checked.values, text,
   });
-  return Response.json(result.body, { status: result.status });
+}
+
+export async function onRequestPost(context) {
+  const { request, env } = context;
+
+  // Заявку приймаємо лише з наших сторінок (пояснення — в isSameOriginPost).
+  const sameOrigin = isSameOriginPost({
+    secFetchSite: request.headers.get('Sec-Fetch-Site'),
+    origin: request.headers.get('Origin'),
+    host: new URL(request.url).host,
+  });
+  if (!sameOrigin) {
+    return Response.json({ ok: false, error: 'cross_site' }, { status: 403 });
+  }
+
+  // Форма без JavaScript: браузер чекає сторінку, а не JSON.
+  if (isFormPost(request.headers.get('Content-Type'))) {
+    const data = leadFromFormBody(await request.text(), request.headers.get('Referer'));
+    const { status, body } = await processLead(data, env, request);
+    return new Response(null, {
+      status: 303,
+      headers: { Location: leadResultPath(status, body), 'Cache-Control': 'no-store' },
+    });
+  }
+
+  let data;
+  try {
+    data = await request.json();
+  } catch {
+    return new Response('Bad JSON', { status: 400 });
+  }
+  const { status, body } = await processLead(data, env, request);
+  return Response.json(body, { status });
 }
 
 export async function onRequestGet() {

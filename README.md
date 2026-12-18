@@ -76,7 +76,11 @@ npm run check:links  # биті внутрішні посилання у зіб�
 
 ## 3. Форми → Telegram
 
-Форми (основна + квіз) шлють JSON на `/.netlify/functions/submit`, яка надсилає повідомлення у Telegram.
+Форми (основна + квіз) шлють JSON на `/submit`: на Cloudflare це `functions/submit.js`, на Netlify той самий шлях веде на `/.netlify/functions/submit`. Обробник надсилає повідомлення у Telegram.
+
+**Без JavaScript.** Якщо скрипт сторінки вимкнений або не завантажився, браузер відправляє ту саму форму сам (`action="/submit"`, звичайний POST). Обробник зводить номер до `+380XXXXXXXXX`, приймає заявку і відповідає редиректом 303: на `/diakuiemo/` у разі успіху або на `/zaiavka-ne-nadislana/` з причиною у фрагменті адреси (`#reason-phone` тощо). Обидві сторінки закриті від пошуку. Логіка спільна для обох хостингів: `src/lib/lead-form-post.js`, тести в `scripts/test-lead-form-post.mjs`.
+
+Заявки приймаються лише з наших сторінок: запит з іншого сайту (заголовки `Sec-Fetch-Site` і `Origin`) отримує 403.
 
 **Налаштування бота:**
 1. Створи бота через [@BotFather](https://t.me/BotFather) → отримай `TG_BOT_TOKEN`.

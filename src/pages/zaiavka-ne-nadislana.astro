@@ -1,0 +1,54 @@
+---
+// Сторінка помилки для заявки, надісланої звичайною формою, без JavaScript.
+// Обробник /submit веде сюди редиректом 303 і дописує причину у фрагмент адреси
+// (#reason-phone тощо, див. src/lib/lead-form-post.js). Потрібний блок показує
+// CSS-селектор :target, тож причину видно теж без скриптів.
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactButtons from '../components/ContactButtons.astro';
+import { LEAD_FAILURE_REASONS } from '../lib/lead-form-post.js';
+import { LEAD_LIMITS } from '../lib/lead-validation.js';
+
+const reasonText: Record<string, string> = {
+  name: 'У заявці не вказано ім’я.',
+  phone: 'Не вдалося розпізнати номер телефону. Потрібен український номер, наприклад +380501234567.',
+  consent: 'Немає позначки згоди на обробку персональних даних. Без неї ми не можемо прийняти заявку.',
+  'too-long': `Текст задовгий: ім’я до ${LEAD_LIMITS.name} символів, опис ідеї до ${LEAD_LIMITS.idea}.`,
+  limit: 'З вашої мережі за останню годину надійшло забагато заявок. Спробуйте пізніше або напишіть нам напряму.',
+  saved: 'Заявку збережено, але підтвердження доставки ми не отримали. Напишіть нам у Telegram або зателефонуйте, щоб ми точно її побачили.',
+};
+// Обробник не повинен вести на причину, якої тут немає: збірка впаде одразу.
+const missing = LEAD_FAILURE_REASONS.filter((reason) => !reasonText[reason]);
+if (missing.length) throw new Error(`Немає тексту для причин: ${missing.join(', ')}`);
+---
+<Layout
+  title="Заявку не вдалося надіслати | ГрантПлан"
+  description="Форма не змогла передати заявку. Тут написано, що сталося і як зв’язатися з нами напряму."
+  path="/zaiavka-ne-nadislana"
+  noindex
+>
+  <SiteHeader slot="header" />
+  <PageHero title="Заявку не вдалося надіслати" lead="Форма не змогла передати заявку автоматично.">
+    {LEAD_FAILURE_REASONS.map((reason) => (
+      <p
+        id={`reason-${reason}`}
+        class="hidden target:block scroll-mt-96 mt-5 max-w-3xl rounded-card border border-danger/50 bg-surface px-4 py-3"
+      >
+        {reasonText[reason]}
+      </p>
+    ))}
+  </PageHero>
+  <section class="py-8 md:py-14">
+    <div class="container-site container-text">
+      <p>
+        Поверніться до форми кнопкою «Назад» у браузері: введене зазвичай зберігається. Перевірте поля й надішліть ще раз.
+      </p>
+      <p class="mt-4">Або напишіть нам напряму, відповімо в робочий час.</p>
+      <ContactButtons class="mt-6 !max-w-[640px]" />
+      <p class="mt-6"><a href="/#lead" class="text-accent underline underline-offset-4">Відкрити форму заявки заново</a></p>
+    </div>
+  </section>
+  <SiteFooter slot="footer" />
+</Layout>

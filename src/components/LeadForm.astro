@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import ContactButtons from './ContactButtons.astro';
 import { site } from '../data/site';
 import { LEAD_LIMITS } from '../lib/lead-validation.js';
 
@@ -23,25 +24,13 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
       <p class="mt-4 text-sm"><a href="/case-salon-krasy/" class="text-accent underline underline-offset-4">Подивитися приклад кошторису й фінансової моделі</a></p>
       </details>
 
-      {/* Прямі кнопки-месенджери */}
-      <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl">
-        <a href={site.telegram} target="_blank" rel="noopener" class="btn btn-ghost !min-h-[52px]" data-analytics="click_telegram">
-          <Icon name="send" size={18} /> Telegram
-        </a>
-        <a href={site.viber} class="btn btn-ghost !min-h-[52px]" data-analytics="click_viber">
-          <Icon name="message-circle" size={18} /> Viber
-        </a>
-        <a href={site.whatsapp} target="_blank" rel="noopener" class="btn btn-ghost !min-h-[52px]" data-analytics="click_whatsapp">
-          <Icon name="message-circle" size={18} /> WhatsApp
-        </a>
-        <a href={`tel:${site.phone}`} class="btn btn-ghost !min-h-[52px]" data-analytics="click_phone">
-          <Icon name="phone" size={18} /> Дзвінок
-        </a>
-      </div>
+      {/* Прямі кнопки-месенджери: тієї ж ширини, що й картка форми нижче */}
+      <ContactButtons class="mt-6 max-w-[640px]" />
     </div>
 
     <div class="reveal mt-8 rounded-card-lg bg-surface border border-border p-5 md:p-8 max-w-[640px]" data-lf-card>
-      <div class="flex flex-wrap gap-3 mb-6" role="group" aria-label="Як зв’язатися з вами">
+      {/* Вибір дати й часу працює лише зі скриптом; без нього лишається проста форма. */}
+      <div class="flex flex-wrap gap-3 mb-6" role="group" aria-label="Як зв’язатися з вами" data-js-only>
         <button type="button" class="btn btn-ghost btn-selected" data-lf-mode="callback" aria-pressed="true">Зв’яжіться зі мною</button>
         <button type="button" class="btn btn-ghost" data-lf-mode="scheduled" aria-pressed="false">Обрати дату й час</button>
       </div>
@@ -83,7 +72,10 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
             <div data-lf-slots class="grid grid-cols-3 sm:grid-cols-4 gap-2 mb-6"></div>
           </div>
 
-          <form id="lead-form" method="post" novalidate>
+          {/* action потрібен на випадок, коли скрипт не завантажився: браузер сам
+               відправить форму на /submit, а обробник поверне сторінку результату.
+               Зі скриптом форму надсилає fetch, і перевірку браузера вимикаємо в коді. */}
+          <form id="lead-form" method="post" action="/submit">
             {/* Honeypot (приховане поле від спаму) */}
             <div class="hidden" aria-hidden="true">
               <label>Не заповнюйте це поле<input type="text" name="hp_gp_2026" tabindex="-1" autocomplete="off" /></label>
@@ -113,6 +105,7 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
                   id="lf-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel"
                   class="field w-full"
                   placeholder="+380 __ ___ __ __" value="+380"
+                  pattern="\+?[\d\s\-\(\)]{9,19}" title="Український номер, наприклад +380501234567"
                   aria-describedby="lf-phone-error"
                 />
                 <p id="lf-phone-error" class="field-error hidden" role="alert" data-phone-error>Введіть коректний номер у форматі +380XXXXXXXXX</p>
@@ -137,7 +130,7 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
                   class="field w-full resize-y"
                   placeholder="Наприклад: майстерня з ремонту техніки, 1 робоче місце"
                 ></textarea>
-                <p id="lf-idea-count" class="mt-1 text-xs text-muted text-right" data-idea-count>0 / {LEAD_LIMITS.idea}</p>
+                <p id="lf-idea-count" class="mt-1 text-xs text-muted text-right" data-idea-count data-js-only>0 / {LEAD_LIMITS.idea}</p>
               </div>
 
               <div>
@@ -174,6 +167,7 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
   import { campaignFromUrl } from '../lib/campaigns.js';
   import { minimumBookingDate, validBooking } from '../lib/booking-clock.js';
   import { LEAD_LIMITS, LEAD_FIELD_LABELS } from '../lib/lead-validation.js';
+  import { attachPhoneMask } from '../lib/phone-mask.js';
 
   const root = document.getElementById('lead');
   if (root) {
@@ -191,6 +185,9 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
     const slotsGrid = root.querySelector('[data-lf-slots]') as HTMLElement;
     const pickedDateEl = root.querySelector('[data-lf-picked-date]') as HTMLElement;
     const form = root.querySelector('#lead-form') as HTMLFormElement;
+    // Зі скриптом помилки показуємо самі, під полями. Без нього атрибута немає,
+    // і порожнє ім’я чи згоду зупиняє перевірка браузера.
+    form.noValidate = true;
     const dateInput = root.querySelector('[data-lf-date]') as HTMLInputElement;
     const timeInput = root.querySelector('[data-lf-time]') as HTMLInputElement;
     const phoneInput = root.querySelector('#lf-phone') as HTMLInputElement;
@@ -356,22 +353,8 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
       renderCalendar();
     });
 
-    // Маска +380 — залишаємо тільки цифри, максимум 12 (380 + 9).
-    // Знімаємо префікс 380 (якщо є) і національний нуль (050 → 50) ПЕРЕД тим,
-    // як повертати його назад — інакше введення номера з нулем після вже
-    // заповненого поля (+380 + "0501234567") даватиме биту склейку "3800501234567".
-    function formatPhone(v: string): string {
-      let digits = v.replace(/\D/g, '');
-      if (digits.startsWith('380')) digits = digits.slice(3);
-      digits = digits.replace(/^0+/, '');
-      digits = '380' + digits;
-      return '+' + digits.slice(0, 12);
-    }
-    phoneInput?.addEventListener('input', () => {
-      const pos = phoneInput.selectionStart;
-      phoneInput.value = formatPhone(phoneInput.value);
-      if (pos) phoneInput.setSelectionRange(phoneInput.value.length, phoneInput.value.length);
-    });
+    // Маска +380: лише цифри, не більше дев'яти після коду (src/lib/phone-mask.js).
+    if (phoneInput) attachPhoneMask(phoneInput);
 
     function validPhone(v: string): boolean {
       return /^\+380\d{9}$/.test(v);

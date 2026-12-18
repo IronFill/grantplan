@@ -1,0 +1,30 @@
+---
+// Чотири прямі способи зв'язку: Telegram, Viber, WhatsApp, дзвінок.
+// Один блок для форми запису й сторінки «заявку не вдалося надіслати».
+// Вузькі поля й shrink-0 на іконках: у чотири стовпчики кнопка має близько
+// 150px, і зі звичайними полями .btn іконка стискалась до нуля.
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+interface Props { class?: string }
+const { class: className = '' } = Astro.props;
+
+const buttons = [
+  { label: 'Telegram', href: site.telegram, icon: 'send', external: true, analytics: 'click_telegram' },
+  { label: 'Viber', href: site.viber, icon: 'message-circle', external: false, analytics: 'click_viber' },
+  { label: 'WhatsApp', href: site.whatsapp, icon: 'message-circle', external: true, analytics: 'click_whatsapp' },
+  { label: 'Дзвінок', href: `tel:${site.phone}`, icon: 'phone', external: false, analytics: 'click_phone' },
+];
+---
+<div class:list={['grid grid-cols-2 sm:grid-cols-4 gap-3', className]}>
+  {buttons.map((b) => (
+    <a
+      href={b.href}
+      {...(b.external ? { target: '_blank', rel: 'noopener' } : {})}
+      class="btn btn-ghost !min-h-[52px] !px-3"
+      data-analytics={b.analytics}
+    >
+      <Icon name={b.icon} size={18} class="shrink-0" /> {b.label}
+    </a>
+  ))}
+</div>

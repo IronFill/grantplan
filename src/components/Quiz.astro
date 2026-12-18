@@ -155,7 +155,7 @@ const checks = [
         <h3 class="font-display font-semibold text-sm uppercase tracking-wide text-muted">Що перевіряємо</h3>
         <ul class="mt-4 space-y-2.5">
           {checks.map((c) => (
-            <li class="flex items-start gap-3 text-[0.95rem] leading-snug">
+            <li class="flex items-start gap-3 text-base leading-snug">
               <Icon name="check" size={16} class="text-success shrink-0 mt-1" />
               <span>{c}</span>
             </li>
@@ -163,7 +163,7 @@ const checks = [
         </ul>
       </div>
 
-      <p class="mt-7 flex items-start gap-2.5 text-sm text-muted">
+      <p class="mt-7 flex items-start gap-2.5 text-base text-muted">
         <Icon name="shield" size={16} class="text-accent shrink-0 mt-0.5" />
         <span>Відповіді бачите лише ви — нам вони потраплять, тільки якщо самі залишите контакти в кінці.</span>
       </p>
@@ -178,7 +178,12 @@ const checks = [
         </span>
         <p class="mt-5 font-display font-semibold text-xl sm:text-2xl">{totalSteps} питань — і ви побачите свій ліміт</p>
         <p class="mt-3 text-muted max-w-md mx-auto">Займе близько хвилини — результат одразу на екрані.</p>
-        <button type="button" class="btn btn-primary mt-7" data-quiz-start>Почати тест</button>
+        <button type="button" class="btn btn-primary mt-7" data-quiz-start data-js-only>Почати тест</button>
+        <noscript>
+          <p class="mt-7 mx-auto max-w-md rounded-card border border-border bg-surface px-4 py-3 text-base text-muted">
+            Тест працює лише з увімкненим JavaScript. Без нього залиште <a href="#lead" class="text-accent underline underline-offset-4">заявку у формі нижче</a>, і ми порахуємо ліміт разом.
+          </p>
+        </noscript>
       </div>
 
       {/* Кроки */}
@@ -235,7 +240,7 @@ const checks = [
                   data-requires-entity={g.requiresEntity ? '' : undefined}
                 />
                 <span class="flex-1 min-w-0">
-                  <span class="block text-[0.95rem] leading-snug">{g.label}</span>
+                  <span class="block text-base leading-snug">{g.label}</span>
                   {g.hint && <span class="block mt-1 text-xs text-muted leading-relaxed">{g.hint}</span>}
                   {g.requiresEntity && (
                     <span class="mt-1 text-xs text-accent leading-relaxed hidden" data-entity-note>
@@ -248,7 +253,7 @@ const checks = [
             ))}
             <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-raised px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
               <input type="checkbox" class="mt-1 w-4 h-4 accent-accent shrink-0" data-ground-none />
-              <span class="text-[0.95rem] leading-snug font-medium">Нічого з переліченого</span>
+              <span class="text-base leading-snug font-medium">Нічого з переліченого</span>
             </label>
           </div>
           <button type="button" class="btn btn-primary w-full mt-5" data-quiz-next>Далі</button>
@@ -266,7 +271,7 @@ const checks = [
             {hardBlockers.map((b) => (
               <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-surface px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
                 <input type="checkbox" class="mt-1 w-4 h-4 accent-accent shrink-0" data-blocker value={b.id} data-label={b.label} />
-                <span class="text-[0.95rem] leading-snug">{b.label}</span>
+                <span class="text-base leading-snug">{b.label}</span>
               </label>
             ))}
           </div>
@@ -278,12 +283,12 @@ const checks = [
             {softBlockers.map((b) => (
               <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-surface/60 px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
                 <input type="checkbox" class="mt-1 w-4 h-4 accent-accent shrink-0" data-soft value={b.id} data-label={b.label} />
-                <span class="text-[0.95rem] leading-snug text-muted">{b.label}</span>
+                <span class="text-base leading-snug text-muted">{b.label}</span>
               </label>
             ))}
             <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-raised px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
               <input type="checkbox" class="mt-1 w-4 h-4 accent-accent shrink-0" data-blocker-none />
-              <span class="text-[0.95rem] leading-snug font-medium">Нічого з переліченого</span>
+              <span class="text-base leading-snug font-medium">Нічого з переліченого</span>
             </label>
           </div>
           <button type="button" class="btn btn-primary w-full mt-5" data-quiz-finish>Показати результат</button>
@@ -308,7 +313,7 @@ const checks = [
         </p>
 
         {/* Захоплення контакту */}
-        <form method="post" class="mt-7 max-w-md mx-auto text-left" data-quiz-form>
+        <form method="post" action="/submit" class="mt-7 max-w-md mx-auto text-left" data-quiz-form>
           <div class="absolute -left-[9999px]" aria-hidden="true">
             <label>Не заповнюйте<input type="text" name="hp_gp_2026" tabindex="-1" autocomplete="off" /></label>
           </div>
@@ -348,6 +353,7 @@ const checks = [
 <script>
   import { trackEvent } from '../lib/analytics';
   import { campaignFromUrl } from '../lib/campaigns.js';
+  import { attachPhoneMask } from '../lib/phone-mask.js';
   import { maxServicePrice } from '../data/pricing';
 
   const root = document.querySelector<HTMLElement>('[data-quiz]');
@@ -610,13 +616,7 @@ const checks = [
     const qphone = resultBox.querySelector<HTMLInputElement>('[data-quiz-phone]')!;
     const qphoneError = resultBox.querySelector<HTMLElement>('[data-quiz-phone-error]')!;
     const qError = resultBox.querySelector<HTMLElement>('[data-quiz-error]')!;
-    qphone.addEventListener('input', () => {
-      let d = qphone.value.replace(/\D/g, '');
-      if (d.startsWith('380')) d = d.slice(3);
-      d = d.replace(/^0+/, '');
-      d = '380' + d;
-      qphone.value = '+' + d.slice(0, 12);
-    });
+    attachPhoneMask(qphone);
     qform.addEventListener('input', (event) => {
       if ((event.target as HTMLInputElement).name === 'consent' && qError?.textContent?.startsWith('Потрібна згода')) qError.classList.add('hidden');
       qform.querySelector<HTMLInputElement>('[data-request-id]')!.value = '';

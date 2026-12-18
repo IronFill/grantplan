@@ -1,0 +1,30 @@
+---
+// Усі питання і відповіді. На головній лишились перші п'ять.
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileCta from '../components/MobileCta.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { faq } from '../data/faq';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Layout
+  title="Питання і відповіді про грант і бізнес-план | ГрантПлан"
+  description="Відповіді на часті питання: строки підготовки бізнес-плану, вартість і оплата, зобов’язання після гранту, повторне подання після відмови, робота дистанційно."
+  path="/pytannia"
+  schema={[faqSchema]}
+>
+  <SiteHeader slot="header" />
+  <PageHero title="Питання і відповіді" lead="Те, про що питають найчастіше: строки, вартість, зобов’язання після гранту й повторне подання." />
+  <Faq heading={false} />
+  <LeadForm />
+  <SiteFooter slot="footer" />
+  <MobileCta />
+</Layout>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import MobileCta from '../components/MobileCta.astro';
@@ -16,7 +17,7 @@ const updated = '16 жовтня 2026';
 
   <section class="pt-28 md:pt-36 pb-8 md:pb-14">
     <div class="container-site container-text prose-custom">
-      <a href="/" class="flex w-fit items-center gap-2 text-muted hover:text-ink text-sm py-2 -mt-2 mb-4">← На головну</a>
+      <Breadcrumbs />
       <h1 class="text-3xl sm:text-4xl">Політика конфіденційності</h1>
       <p class="mt-2 text-sm text-muted">Оновлено: {updated}</p>
 

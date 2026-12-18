@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import MobileCta from '../../components/MobileCta.astro';
@@ -31,14 +32,14 @@ const { a } = Astro.props;
 
     <div class="container-site relative grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-10 items-center">
       <div class="reveal">
-        <a href="/" class="flex w-fit items-center gap-2 text-muted hover:text-ink text-sm py-2 -mt-2 mb-4">← На головну</a>
+        <Breadcrumbs />
         <div>
           <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm text-muted">
             <span class="w-2 h-2 rounded-full bg-success"></span>
             {a.badge}
           </span>
         </div>
-        <h1 class="mt-6 text-[2.1rem] leading-[1.08] sm:text-5xl lg:text-[3.2rem] font-semibold">
+        <h1 class="mt-6">
           {a.h1a}<span class="text-accent-gradient">{a.h1accent}</span>{a.h1b}
         </h1>
         <p class="mt-6 text-lg text-muted max-w-xl">{a.lead}</p>
@@ -53,7 +54,7 @@ const { a } = Astro.props;
           <li class="inline-flex items-center gap-2"><Icon name="check" size={16} class="text-success" /> Форма Дії за 2–3 дні</li>
         </ul>
 
-        <p class="mt-6 flex items-start gap-2.5 text-sm text-muted max-w-xl">
+        <p class="mt-6 flex items-start gap-2.5 text-base text-muted max-w-xl">
           <Icon name="calendar-clock" size={17} class="text-accent shrink-0 mt-0.5" />
           <span>{status.actionLine}</span>
         </p>
@@ -99,7 +100,7 @@ const { a } = Astro.props;
               <Icon name="check-circle" size={22} />
             </span>
             <h3 class="mt-5 text-lg font-display font-semibold">{p.title}</h3>
-            <p class="mt-2.5 text-muted text-[0.95rem]">{p.text}</p>
+            <p class="mt-2.5 text-muted text-base">{p.text}</p>
           </article>
         ))}
       </div>

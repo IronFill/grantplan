@@ -46,6 +46,21 @@ export const TELEGRAM_TEXT_LIMIT = 4096;
 
 export const PHONE_PATTERN = /^\+380\d{9}$/;
 
+/**
+ * Зводить номер, набраний без маски, до +380XXXXXXXXX: «050 123 45 67»,
+ * «380501234567», «+38 (050) 123-45-67». Маска на сторінці робить це під час
+ * набору; тут те саме для форми, відправленої без JavaScript.
+ * Нічого не відрізає й не вгадує: якщо після зняття коду країни й нуля лишилося
+ * не дев'ять цифр, повертає введене як є, і перевірка PHONE_PATTERN його відхилить.
+ */
+export function normalizePhone(raw) {
+  const typed = String(raw ?? '').trim();
+  let digits = typed.replace(/\D/g, '');
+  if (digits.startsWith('380')) digits = digits.slice(3);
+  digits = digits.replace(/^0+/, '');
+  return digits.length === 9 ? `+380${digits}` : typed;
+}
+
 /** Довжина в одиницях UTF-16 — як у maxlength і в String.length. */
 export const charLength = (s) => String(s).length;
 

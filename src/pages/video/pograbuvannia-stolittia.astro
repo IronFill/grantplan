@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import LeadForm from '../../components/LeadForm.astro';
@@ -12,12 +13,12 @@ import LeadForm from '../../components/LeadForm.astro';
 >
   <SiteHeader slot="header" />
   <section class="pt-28 md:pt-36 pb-12">
-    <div class="container-site max-w-4xl">
-      <a href="/" class="text-sm text-muted hover:text-ink">← На головну</a>
-      <p class="mt-6 text-sm text-accent">GrantPlan · 30 секунд · Українською</p>
+    <div class="container-site container-text">
+      <Breadcrumbs crumbs={[{ label: 'Блог і відео', href: '/blog/' }]} />
+      <p class="mt-2 text-sm text-muted">GrantPlan · 30 секунд · Українською</p>
       <h1 class="mt-3 text-3xl sm:text-5xl">Пограбування століття</h1>
       <p class="mt-5 text-lg text-muted">Сашко має дуже серйозний план. Колега — одне просте запитання. Комедійна історія про те, як перетворити задум на бізнес-план.</p>
-      <div class="mt-8 mx-auto max-w-sm overflow-hidden rounded-2xl border border-border bg-black">
+      <div class="mt-8 !max-w-sm overflow-hidden rounded-2xl border border-border bg-black">
         <video controls playsinline preload="none" width="720" height="1280" poster="/videos/grantplan-heist-poster-v2.jpg" aria-label="Пограбування століття — рекламний ролик ГрантПлан українською">
           <source src="/videos/grantplan-heist-30s-v2.mp4" type="video/mp4" />
           <track kind="captions" src="/videos/grantplan-heist-v2.uk.vtt" srclang="uk" label="Українська" />
