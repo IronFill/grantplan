@@ -153,6 +153,27 @@
        з .font-display) нічого не змінює. */
     text-wrap: balance;
   }
+  /* Заголовок сторінки: 28 px на телефоні, 40 px від планшета. Розмірних утиліт
+     на h1 у розмітці немає, тож шкала одна на весь сайт. */
+  h1 {
+    font-size: var(--text-3xl);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  /* Заголовок блоку: 22 px на телефоні, 28 px від планшета. Заголовок картки
+     задає свій розмір утилітою (text-xl, text-lg). */
+  h2 {
+    font-size: var(--text-2xl);
+    line-height: 1.25;
+  }
+  @media (min-width: 768px) {
+    h1 {
+      font-size: var(--text-5xl);
+    }
+    h2 {
+      font-size: var(--text-3xl);
+    }
+  }
 
   /* Кастомний скролбар (Windows) */
   ::-webkit-scrollbar {
@@ -180,6 +201,24 @@
   a {
     color: inherit;
     text-decoration: none;
+  }
+  /* Окреме текстове посилання в основній частині має зону натискання від 32 px.
+     Посилання всередині абзацу лишається рядковим. */
+  main nav a,
+  main a.inline-flex {
+    min-height: 32px;
+  }
+
+  /* Поля без класу .field теж мають кути 10 px, а в формі поле не ширше за 560 px */
+  input:not([type='checkbox']):not([type='radio']):not([type='file']),
+  textarea,
+  select {
+    border-radius: var(--radius-btn);
+  }
+  form input:not([type='checkbox']):not([type='radio']),
+  form textarea,
+  form select {
+    max-width: 560px;
   }
 
   /* Довжина рядка тексту не більша за 68 символів. Утиліти (max-w-*) мають
@@ -255,18 +294,6 @@
       -webkit-mask-image: none;
       mask-image: none;
     }
-  }
-
-  /* Картка hero-макета: проста поверхня з рамкою, без скла й світіння */
-  .glass-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-  }
-
-  /* Колись тут був градієнтний акцентний текст. Акцент тепер лише для кнопок
-     і посилань, тож клас лишився для сумісності й нічого не фарбує. */
-  .text-accent-gradient {
-    color: inherit;
   }
 
   /* ============ ІКОНКА-КНОПКА (хедер: телефон, тема, бургер, закрити) ============ */
@@ -354,6 +381,11 @@
     background-color: transparent;
     color: var(--color-ink);
     border-color: var(--color-border-strong);
+  }
+  /* Обраний стан перемикача (контурна кнопка) */
+  .btn-ghost.btn-selected {
+    border-color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-ink);
   }
   /* Текстове посилання-дія (друга кнопка в hero) */
   .btn-text {
@@ -464,90 +496,4 @@
 /* Приховані блоки (напр. відгуки) */
 [data-hidden='true'] {
   display: none !important;
-}
-
-/* Standalone text links have a comfortable touch area; inline prose stays inline. */
-main nav a, main a.inline-flex { min-height: 32px; }
-
-/* ============ ТИПОГРАФІКА: заголовки сторінок і розділів ============ */
-/* Правила поза @layer навмисно: вони мають перекривати розмірні утиліти
-   (text-3xl, sm:text-5xl) у розмітці, щоб шкала була однаковою на всьому сайті. */
-h1 {
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-@media (min-width: 768px) {
-  h1 { font-size: 40px; }
-}
-/* Заголовки розділів. Заголовки всередині карток (text-xl і менше) не чіпаємо. */
-h2:is([class*='text-2xl'], [class*='text-3xl'], [class*='text-4xl'], [class*='text-5xl']) {
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1.25;
-}
-@media (min-width: 768px) {
-  h2:is([class*='text-2xl'], [class*='text-3xl'], [class*='text-4xl'], [class*='text-5xl']) {
-    font-size: 28px;
-  }
-}
-
-/* ============ КУТИ ТА ПОЛЯ: 12px картки, 10px кнопки й поля ============ */
-.rounded-2xl,
-.rounded-3xl {
-  border-radius: 12px;
-}
-input:not([type='checkbox']):not([type='radio']):not([type='file']),
-textarea,
-select {
-  border-radius: 10px;
-}
-/* Поля форм не ширші за 560px */
-form input:not([type='checkbox']):not([type='radio']),
-form textarea,
-form select {
-  max-width: 560px;
-}
-
-/* ============ АКЦЕНТ: ЛИШЕ ГОЛОВНІ КНОПКИ Й ПОСИЛАННЯ ============ */
-/* Оранжевий несе одну роль: «тут можна натиснути». Цифри, ціни, надзаголовки, іконки,
-   бейджі й рамки карток нейтральні. Правила стоять в одному місці, щоб не правити
-   кількасот класів у розмітці: утиліта text-accent у посиланні й кнопці лишається
-   акцентною, а в усіх інших елементах стає нейтральною. */
-.text-accent:not(a):not(.btn-text):not(a.text-accent *):not(.btn-text *):not(.skip-link) {
-  color: var(--color-ink);
-}
-.text-accent.uppercase:not(a):not(.btn-text) {
-  color: var(--color-muted);
-}
-[class^='text-accent/']:not(a),
-[class*=' text-accent/']:not(a) {
-  color: var(--color-border-strong);
-}
-[class^='border-accent']:not(.btn),
-[class*=' border-accent']:not(.btn) {
-  border-color: var(--color-border-strong);
-}
-[class^='bg-accent/']:not(.btn),
-[class*=' bg-accent/']:not(.btn) {
-  background-color: var(--color-raised);
-}
-.bg-accent:not(a):not(.btn) {
-  background-color: var(--color-ink);
-  color: var(--color-bg);
-}
-/* Обраний стан перемикача (контурна кнопка) */
-.btn-ghost.btn-selected {
-  border-color: var(--color-ink);
-  box-shadow: inset 0 0 0 1px var(--color-ink);
-}
-
-/* На мобільному лишається одна дія: нижня панель з кнопкою. Плаваючий чат там
-   ховаємо на всіх сторінках: без нижньої панелі (калькулятор, відео) він лягав
-   поверх вмісту. Контакти на телефоні доступні з шапки й меню. */
-@media (max-width: 1023px) {
-  [data-contact-fab] {
-    display: none;
-  }
 }

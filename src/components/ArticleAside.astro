@@ -61,8 +61,8 @@ const {
     function setActive(id: string) {
       links.forEach((l) => {
         const on = l.getAttribute('href') === `#${id}`;
-        l.classList.toggle('border-accent', on);
-        l.classList.toggle('text-accent', on);
+        l.classList.toggle('border-border-strong', on);
+        l.classList.toggle('border-transparent', !on);
       });
     }
 

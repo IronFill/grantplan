@@ -12,8 +12,8 @@ const total = reviews.length;
   <div class="container-site">
     <div class="reveal flex flex-wrap items-end justify-between gap-4">
       <div>
-        <span class="text-accent font-display font-semibold text-sm uppercase tracking-wide">Досвід клієнтів</span>
-        <h2 class="mt-2 text-3xl sm:text-4xl">Що кажуть клієнти</h2>
+        <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Досвід клієнтів</span>
+        <h2 class="mt-2">Що кажуть клієнти</h2>
       </div>
       <a href="/vidhuky/" class="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5 py-3" data-analytics="click_reviews_all">
         Усі {total} відгуки <Icon name="arrow-right" size={16} />
@@ -23,7 +23,7 @@ const total = reviews.length;
     <div class="reveal mt-8 grid sm:grid-cols-2 gap-5">
       {teaser.map((r) => (
         <figure class="h-full rounded-card bg-surface border border-border p-6 flex flex-col">
-          <Icon name="quote" size={24} class="text-accent/40" />
+          <Icon name="quote" size={24} class="text-border-strong" />
           <blockquote class="mt-3 text-muted text-base leading-relaxed flex-1">{r.short}</blockquote>
           <div class="mt-5 flex items-start gap-2 rounded-xl bg-success/10 border border-success/25 px-3 py-2 text-sm font-medium text-success">
             <Icon name="check-circle" size={15} class="shrink-0 mt-px" />
@@ -34,7 +34,7 @@ const total = reviews.length;
               <div class="font-semibold text-base">{r.name}</div>
               <div class="text-sm text-muted">{r.business}</div>
             </div>
-            <div class="flex gap-0.5 text-accent shrink-0">
+            <div class="flex gap-0.5 text-ink shrink-0">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Icon name="star" size={14} filled={i < r.rating} class={i < r.rating ? '' : 'text-border'} />
               ))}

@@ -26,6 +26,9 @@ jobs:
       - name: Typecheck (astro check)
         run: npm run check
 
+      - name: Домовленості дизайн-системи у вихідниках
+        run: npm run check:style
+
       - name: Тести бекенд-функцій (заявки, модерація коментарів)
         run: npm test
 

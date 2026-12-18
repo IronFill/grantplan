@@ -2,7 +2,7 @@ import { effectiveStatus, formatPeriod, kyivDate, STATUS } from './granty.js';
 
 const TONE = {
   success: 'bg-success/10 text-success',
-  accent: 'bg-accent/10 text-accent',
+  accent: 'bg-raised text-ink',
   muted: 'border border-border text-muted',
 };
 

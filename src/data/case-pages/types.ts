@@ -141,8 +141,7 @@ export interface CasePage {
   /** Картка кейсу на головній і на /keisy/. */
   card: { title: string; pitch: string; stats: CaseStat[] };
   hero: {
-    /** Заголовок із трьох частин: середня виділена кольором. */
-    title: { before: string; accent: string; after?: string };
+    title: string;
     lead: string;
   };
   facts: { label: string; value: string; icon: string }[];

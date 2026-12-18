@@ -43,9 +43,9 @@ const items = await Promise.all(
 <div class={`grid ${gridClass} gap-3 ${wrapperClass}`}>
   {items.map((p, i) => (
     <figure class="reveal" style={`transition-delay: ${i * 90}ms`}>
-      <a href={p.full.src} class="block rounded-2xl" aria-label={`Відкрити фото: ${p.alt}`}>
+      <a href={p.full.src} class="block rounded-card" aria-label={`Відкрити фото: ${p.alt}`}>
         <Image src={p.src} alt={p.alt} widths={widths} sizes={sizes}
-          class={`w-full ${aspectClass} object-cover rounded-2xl border border-image-outline`} />
+          class={`w-full ${aspectClass} object-cover rounded-card border border-image-outline`} />
       </a>
       <figcaption class="mt-2 text-xs text-muted text-center">{p.caption}</figcaption>
     </figure>
