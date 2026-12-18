@@ -1,0 +1,124 @@
+/* Слайди кейсу: показники, стовпчики графіка. Спільні для сторінки кейсу
+   (CaseSlides) і першого екрана головної (Hero), тому лежать окремим файлом,
+   а не у <style> одного компонента. Підключається лише там, де є слайди. */
+
+/* Показники слайда. У вузькій картці (телефон, дві колонки на планшеті) це
+   рядки «значення + підпис»: три плитки одна під одною забирали цілий екран.
+   Коли картка ширша за 30rem, рядки стають трьома плитками. Ширину міряємо в
+   самої картки (container query), а не у вікна: та сама картка буває і на
+   всю ширину, і в половину. */
+.case-slide {
+  container-type: inline-size;
+}
+.case-stats {
+  display: grid;
+  margin-bottom: 0;
+}
+.case-stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--color-border);
+}
+.case-stat dt {
+  order: 2;
+  text-align: right;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+.case-stat dd {
+  order: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+@container (min-width: 30rem) {
+  .case-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .case-stat {
+    flex-direction: column-reverse; /* у розмітці підпис перший, на плитці значення зверху */
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-raised);
+  }
+  .case-stat dt,
+  .case-stat dd {
+    order: 0;
+    text-align: left;
+  }
+  .case-stats--lead .case-stat dd {
+    font-size: 1.375rem;
+  }
+}
+
+/* Стовпчики ростуть від спільної базової лінії (нуль), висота пропорційна
+   значенню. Товщина 24px: решта місця в колонці лишається повітрям. */
+.case-chart {
+  --plot: 9rem;
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* У вузькій колонці першого екрана графік нижчий */
+.case-slide--dense .case-chart {
+  --plot: 6.5rem;
+}
+.case-chart li {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column-reverse; /* у розмітці спершу підпис, на екрані він під стовпчиком */
+  align-items: stretch;
+  text-align: center;
+}
+.case-chart__plot {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: calc(var(--plot) + 2rem); /* місце під значення над найвищим стовпчиком */
+  border-bottom: 1px solid var(--color-border-strong);
+}
+.case-chart__val {
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  white-space: nowrap;
+  padding-bottom: 0.25rem;
+}
+.case-chart__bar {
+  width: 24px;
+  height: calc(var(--plot) * var(--v));
+  background-color: var(--color-accent);
+  border-radius: 4px 4px 0 0;
+  transition: background-color 0.15s ease;
+}
+.case-chart li:hover .case-chart__bar {
+  background-color: var(--color-accent-hover);
+}
+.case-chart__cat {
+  padding-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+@media (forced-colors: active) {
+  .case-chart__bar {
+    background-color: CanvasText;
+  }
+}
