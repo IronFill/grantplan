@@ -25,9 +25,9 @@ const counts = grantCounts(today);
     <div class="container-site container-text">
       <Breadcrumbs />
       <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
-        <Icon name="check-circle" size={14} class="text-accent" /> Оновлено {formatDate(grantsGeneratedAt)}
+        <Icon name="check-circle" size={14} class="text-ink" /> Оновлено {formatDate(grantsGeneratedAt)}
       </span>
-      <h1 class="mt-4 text-3xl sm:text-5xl">Гранти й державна підтримка бізнесу</h1>
+      <h1 class="mt-4">Гранти й державна підтримка бізнесу</h1>
       <p class="mt-5 text-muted text-lg">
         Усі програми, які ми відстежуємо: державні, фондів і міжнародних донорів. Для кожної вказуємо суму, строки й для кого вона,
         а дату останньої перевірки показуємо на сторінці програми. Зараз у каталозі {counts.total} програм, з них <span data-grant-open-count>{counts.open}</span> приймають заявки.

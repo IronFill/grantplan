@@ -8,17 +8,17 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
 <section id="lead" class="py-8 md:py-14 scroll-mt-20">
   <div class="container-site">
     <div class="reveal max-w-2xl">
-      <h2 class="text-3xl sm:text-4xl">Запишіться на безкоштовний аудит ідеї</h2>
+      <h2>Запишіться на безкоштовний аудит ідеї</h2>
       <p class="mt-4 text-muted text-lg">
         Безкоштовна розмова до 20 хвилин: обговоримо ідею й визначимо наступні кроки. Залиште контакти або напишіть напряму.
       </p>
 
       <details class="mt-4 text-sm">
-      <summary class="cursor-pointer py-2 font-semibold text-accent">Що буде після заявки?</summary>
+      <summary class="cursor-pointer py-2 font-semibold text-ink">Що буде після заявки?</summary>
       <ol class="mt-3 space-y-3 leading-relaxed" aria-label="Що буде після заявки">
-        <li><strong class="text-accent">1. Ваша задача.</strong> Обговоримо бізнес, потрібне обладнання та власний внесок.</li>
-        <li><strong class="text-accent">2. Початкова перевірка.</strong> Визначимо питання до умов програми, кошторису та прогнозу продажів.</li>
-        <li><strong class="text-accent">3. Наступний крок.</strong> Пояснимо, які дані треба зібрати. Якщо потрібна платна підготовка — спочатку погодимо обсяг і вартість.</li>
+        <li><strong class="text-ink">1. Ваша задача.</strong> Обговоримо бізнес, потрібне обладнання та власний внесок.</li>
+        <li><strong class="text-ink">2. Початкова перевірка.</strong> Визначимо питання до умов програми, кошторису та прогнозу продажів.</li>
+        <li><strong class="text-ink">3. Наступний крок.</strong> Пояснимо, які дані треба зібрати. Якщо потрібна платна підготовка — спочатку погодимо обсяг і вартість.</li>
       </ol>
       <p class="mt-4 text-sm text-muted">Заявка не зобов’язує замовляти послуги. Аудит не є гарантією схвалення гранту.</p>
       <p class="mt-4 text-sm"><a href="/case-salon-krasy/" class="text-accent underline underline-offset-4">Подивитися приклад кошторису й фінансової моделі</a></p>
@@ -66,7 +66,7 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
 
           <div data-lf-time-wrap hidden>
             <div class="text-sm font-medium mb-3">
-              Бажаний час на <span data-lf-picked-date class="text-accent">—</span>
+              Бажаний час на <span data-lf-picked-date class="text-ink">—</span>
             </div>
             <p class="text-sm text-muted mb-3">За київським часом. Це запит на консультацію, не підтверджене бронювання.</p>
             <div data-lf-slots class="grid grid-cols-3 sm:grid-cols-4 gap-2 mb-6"></div>
@@ -89,7 +89,7 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
 
             <div class="space-y-4">
               <div>
-                <label for="lf-name" class="block text-sm font-medium mb-1.5">Ім’я <span class="text-accent">*</span></label>
+                <label for="lf-name" class="block text-sm font-medium mb-1.5">Ім’я *</label>
                 <input
                   id="lf-name" name="name" type="text" required autocomplete="name" maxlength={LEAD_LIMITS.name}
                   class="field w-full"
@@ -100,7 +100,7 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
               </div>
 
               <div>
-                <label for="lf-phone" class="block text-sm font-medium mb-1.5">Телефон <span class="text-accent">*</span></label>
+                <label for="lf-phone" class="block text-sm font-medium mb-1.5">Телефон *</label>
                 <input
                   id="lf-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel"
                   class="field w-full"
@@ -136,7 +136,7 @@ import { LEAD_LIMITS } from '../lib/lead-validation.js';
               <div>
                 <label class="flex items-start gap-3 text-sm text-muted">
                   <input type="checkbox" name="consent" required class="mt-1 w-4 h-4 accent-accent shrink-0" aria-describedby="lf-consent-error" />
-                  <span>Погоджуюсь на обробку персональних даних згідно з <a href="/privacy/" class="text-accent underline">політикою конфіденційності</a> <span class="text-accent">*</span></span>
+                  <span>Погоджуюсь на обробку персональних даних згідно з <a href="/privacy/" class="text-accent underline">політикою конфіденційності</a> <span class="text-ink">*</span></span>
                 </label>
                 <p id="lf-consent-error" class="field-error hidden" role="alert" data-consent-error>Потрібна згода на обробку персональних даних.</p>
               </div>

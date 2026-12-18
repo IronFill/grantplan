@@ -86,7 +86,7 @@ const guide = guides[slug];
 {guide && (
   <section class="py-8 md:py-14 border-t border-border/70" aria-labelledby="audience-preparation-title">
     <div class="container-site container-text">
-      <h2 id="audience-preparation-title" class="text-2xl sm:text-3xl">{guide.title}</h2>
+      <h2 id="audience-preparation-title">{guide.title}</h2>
       <p class="mt-4 text-muted">Це підготовка до першої розмови, а не офіційний перелік документів для подання. Достатньо того, що вже знаєте; відсутні дані уточнимо разом.</p>
       <ol class="mt-6 list-decimal pl-6 space-y-4 text-muted">
         {guide.items.map((item) => <li class="pl-2">{item}</li>)}

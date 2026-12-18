@@ -65,7 +65,7 @@ const status = getProgramStatus();
 
       <div class="reveal mt-6 pt-5 border-t border-border/60 max-w-xl" style="transition-delay:290ms">
         <p class="flex items-start gap-2.5 text-base text-muted">
-          <Icon name="calendar-clock" size={17} class="text-accent shrink-0 mt-0.5" />
+          <Icon name="calendar-clock" size={17} class="text-ink shrink-0 mt-0.5" />
           <span>{status.actionLine}</span>
         </p>
         <a href="/umovy-prohramy/" class="mt-2 py-1 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover" data-analytics="click_umovy_hero">
@@ -94,7 +94,7 @@ const status = getProgramStatus();
       {/* Підпис притиснутий до лівого краю: правий нижній кут екрана займає
            плаваюча кнопка чату, вона не має закривати кнопку перевороту. */}
       <div class="mt-2 flex flex-wrap items-center gap-x-6 text-sm text-muted">
-        <a href={`/${plan.slug}/`} class="inline-flex items-center gap-1.5 min-h-[44px] underline underline-offset-4 hover:text-ink transition-colors" data-analytics="click_case_hero">
+        <a href={`/${plan.slug}/`} class="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-ink transition-colors" data-analytics="click_case_hero">
           Кейс майстерні для БпЛА: грант отримано <Icon name="arrow-right" size={16} />
         </a>
         <button type="button" data-hero-flip-btn data-js-only class="inline-flex items-center gap-1.5 min-h-[44px] underline underline-offset-4 cursor-pointer hover:text-ink transition-colors">

@@ -46,19 +46,19 @@ const schema = {
   <section class="relative pt-28 md:pt-36 pb-8 md:pb-12 border-b border-border/70">
     <div class="container-site container-text">
       <Breadcrumbs crumbs={[{ label: 'Блог і відео', href: '/blog/' }]} />
-      <span class={'inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ' + (p.category === 'news' ? 'bg-accent/10 text-accent' : 'bg-success/10 text-success')}>
+      <span class={'inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ' + (p.category === 'news' ? 'bg-raised text-ink' : 'bg-success/10 text-success')}>
         {p.categoryLabel}
       </span>
-      <h1 class="mt-4 text-3xl sm:text-5xl">{p.title}</h1>
+      <h1 class="mt-4">{p.title}</h1>
       <p class="mt-4 text-sm text-muted">
         {fmtDate(p.date)} · {p.readMin} хв читання
         {p.updatedDate && p.updatedDate !== p.date && <> · оновлено {fmtDate(p.updatedDate)}</>}
       </p>
 
       {p.outdated && (
-        <div class="mt-6 rounded-card border border-accent/70 bg-raised p-5">
+        <div class="mt-6 rounded-card border border-border-strong bg-raised p-5">
           <div class="flex items-start gap-3">
-            <Icon name="alert-triangle" size={20} class="text-accent shrink-0 mt-0.5" />
+            <Icon name="alert-triangle" size={20} class="text-ink shrink-0 mt-0.5" />
             <div>
               <p class="text-base leading-relaxed">
                 <span class="font-medium">Новина застаріла. </span>
@@ -80,7 +80,7 @@ const schema = {
       <div>
       <div class="reveal space-y-5 text-base leading-relaxed max-w-3xl">
         {p.body.map((block, i) => {
-          if (block.type === 'h2') return <h2 id={`rozdil-${i}`} class="!mt-10 scroll-mt-24 text-2xl font-display font-semibold">{block.text}</h2>;
+          if (block.type === 'h2') return <h2 id={`rozdil-${i}`} class="!mt-10 scroll-mt-24">{block.text}</h2>;
           if (block.type === 'p') return <p class="text-muted">{block.text}</p>;
           if (block.type === 'ul') return (
             <ul class="space-y-2.5">
@@ -100,7 +100,7 @@ const schema = {
             </div>
           );
           if (block.type === 'download') return (
-            <div class="rounded-card border border-accent/50 bg-raised p-5 sm:p-6">
+            <div class="rounded-card border border-border-strong bg-raised p-5 sm:p-6">
               <h2 class="text-xl font-display font-semibold">{block.title ?? 'Анкета для першої розмови'}</h2>
               <p class="mt-3 text-muted">{block.text}</p>
               <a href={block.href} download class="btn btn-primary mt-5 w-full sm:w-auto text-center" data-analytics={block.analytics ?? 'download_audit_worksheet'} data-analytics-location="article" data-analytics-guide={p.slug}>
@@ -110,7 +110,7 @@ const schema = {
             </div>
           );
           if (block.type === 'callout') return (
-            <div class="rounded-card border border-accent/70 bg-raised p-5 text-muted">
+            <div class="rounded-card border border-border-strong bg-raised p-5 text-muted">
               <span class="text-ink font-medium">Чесно: </span>{block.text}
             </div>
           );
@@ -148,7 +148,7 @@ const schema = {
             <span class="block text-xs text-muted">Дивіться також</span>
             <span class="font-medium">{p.relatedLabel}</span>
           </span>
-          <Icon name="arrow-right" size={18} class="text-accent shrink-0" />
+          <Icon name="arrow-right" size={18} class="text-ink shrink-0" />
         </a>
       )}
       </div>

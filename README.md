@@ -28,6 +28,7 @@ npm run verify     # типи + тести + збірка + биті посил�
 ```bash
 npm run check        # astro check — типи й шаблони
 npm test             # логіка бекенд-функцій (заявки, модерація коментарів)
+npm run check:style  # домовленості дизайн-системи у вихідниках (docs/design-system.md)
 npm run check:links  # биті внутрішні посилання у зібраному dist/
 npm run check:lead-form  # форма заявки в браузері: зі скриптом, без JavaScript, без завантаженого скрипта
 npm run check:a11y       # усі сторінки в браузері: axe-core, прокрутка вбік, вміст під шапкою, шкала тексту
@@ -49,7 +50,7 @@ npm run check:a11y       # усі сторінки в браузері: axe-core
 │  ├─ pages/           # /, /privacy, 404, [caseSlug].astro (сторінки кейсів)
 │  ├─ assets/          # фото кейсів: розміри під екран робить збірка
 │  ├─ data/            # site.ts (плейсхолдери), faq.ts, case-pages/ (кейси)
-│  └─ styles/          # global.css (дизайн-токени @theme)
+│  └─ styles/          # global.css (дизайн-токени @theme), правила в docs/design-system.md
 ├─ public/             # favicon, og-default.png, robots.txt, llms.txt
 ├─ functions/          # Cloudflare Pages: submit.js, comments.js (прод)
 ├─ netlify/functions/  # Netlify: submit.mjs, comments.mts (запасний хостинг)

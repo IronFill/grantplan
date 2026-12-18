@@ -2,7 +2,7 @@
 // Плаваюча кнопка зв'язку («гармошка»): по натисканню над нею по черзі
 // виїжджають месенджери, телефон і пошта. Підключена в Layout, тож є на
 // всіх сторінках. Показується лише від 1024px: на телефоні й планшеті дію
-// несе нижня панель MobileCta, а контакти є в шапці й меню (правило в global.css).
+// несе нижня панель MobileCta, а контакти є в шапці й меню (правило нижче, у стилях).
 // Кнопка нейтральна: акцентний колір на екрані лишається за головною кнопкою.
 import Icon from './Icon.astro';
 import { site } from '../data/site';
@@ -16,7 +16,7 @@ const items = [
 ] as const;
 const count = items.length;
 ---
-<div data-contact-fab data-js-only class="contact-fab fixed right-4 lg:right-6 z-40" data-open="false">
+<div data-contact-fab data-js-only class="contact-fab fixed right-6 z-40" data-open="false">
   <ul id="contact-fab-menu" class="contact-fab__menu" aria-label="Способи зв'язку" inert>
     {items.map((it, i) => (
       <li style={`--i:${count - 1 - i}`}>
@@ -60,6 +60,11 @@ const count = items.length;
     bottom: 1.5rem;
   }
   .cookie-banner-open .contact-fab { display: none; }
+  /* На телефоні й планшеті лишається одна дія: нижня панель з кнопкою. Без неї
+     (калькулятор, відео) плаваюча кнопка лягала б поверх вмісту. */
+  @media (max-width: 1023px) {
+    .contact-fab { display: none; }
+  }
 
   .contact-fab__menu {
     position: absolute;

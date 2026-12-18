@@ -18,17 +18,17 @@ const rows = [
 <section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">
   <div class="container-site">
     <div class="reveal max-w-2xl">
-      <h2 class="text-3xl sm:text-4xl">Скільки можна отримати у 2026 році</h2>
+      <h2>Скільки можна отримати у 2026 році</h2>
     </div>
 
     <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {rows.map((r) => (
         <div class="reveal rounded-card bg-surface border border-border p-5 flex flex-col">
           <div class="flex items-center gap-2.5">
-            <Icon name="wallet" size={20} class="text-accent" />
+            <Icon name="wallet" size={20} class="text-ink" />
             <span class="font-medium">{r.label}</span>
           </div>
-          <div class="mt-3 font-display font-semibold text-xl text-accent">{r.sum}</div>
+          <div class="mt-3 font-display font-semibold text-xl text-ink">{r.sum}</div>
           {r.kh && <div class="mt-1 text-sm text-success">{r.kh}</div>}
         </div>
       ))}

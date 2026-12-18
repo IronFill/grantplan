@@ -15,8 +15,8 @@ import { site } from '../data/site';
 <section id="comments" class="py-8 md:py-14 border-t border-border/70 scroll-mt-20">
   <div class="container-site">
     <div class="reveal max-w-2xl">
-      <span class="text-accent font-display font-semibold text-sm uppercase tracking-wide">Обговорення</span>
-      <h2 class="mt-2 text-3xl sm:text-4xl">Коментарі</h2>
+      <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Обговорення</span>
+      <h2 class="mt-2">Коментарі</h2>
       <p class="mt-3 text-muted text-lg">
         Питання чи власний досвід — пишіть нижче. Email потрібен лише щоб з вами можна було зв’язатись і публічно не показується; ім’я, прізвище та напрямок діяльності видно всім. Коментарі проходять перевірку перед публікацією — зазвичай у той самий робочий день.
       </p>
@@ -37,7 +37,7 @@ import { site } from '../data/site';
 
       <div class="grid sm:grid-cols-2 gap-4">
         <div>
-          <label for="cm-name" class="block text-sm font-medium mb-1.5">Ім’я та прізвище <span class="text-accent">*</span></label>
+          <label for="cm-name" class="block text-sm font-medium mb-1.5">Ім’я та прізвище *</label>
           <input
             id="cm-name" name="name" type="text" required autocomplete="name" maxlength="80"
             class="field w-full"
@@ -45,7 +45,7 @@ import { site } from '../data/site';
           />
         </div>
         <div>
-          <label for="cm-email" class="block text-sm font-medium mb-1.5">Email <span class="text-accent">*</span></label>
+          <label for="cm-email" class="block text-sm font-medium mb-1.5">Email *</label>
           <input
             id="cm-email" name="email" type="email" required autocomplete="email" maxlength="120"
             class="field w-full"
@@ -65,7 +65,7 @@ import { site } from '../data/site';
       </div>
 
       <div>
-        <label for="cm-text" class="block text-sm font-medium mb-1.5">Коментар <span class="text-accent">*</span></label>
+        <label for="cm-text" class="block text-sm font-medium mb-1.5">Коментар *</label>
         <textarea
           id="cm-text" name="text" rows="4" required minlength="5" maxlength="1000"
           class="field w-full resize-y"

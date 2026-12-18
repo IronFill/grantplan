@@ -40,7 +40,7 @@ const { a } = Astro.props;
           </span>
         </div>
         <h1 class="mt-6">
-          {a.h1a}<span class="text-accent-gradient">{a.h1accent}</span>{a.h1b}
+          {a.h1}
         </h1>
         <p class="mt-6 text-lg text-muted max-w-xl">{a.lead}</p>
 
@@ -55,16 +55,16 @@ const { a } = Astro.props;
         </ul>
 
         <p class="mt-6 flex items-start gap-2.5 text-base text-muted max-w-xl">
-          <Icon name="calendar-clock" size={17} class="text-accent shrink-0 mt-0.5" />
+          <Icon name="calendar-clock" size={17} class="text-ink shrink-0 mt-0.5" />
           <span>{status.actionLine}</span>
         </p>
       </div>
 
       {/* Картка ліміту */}
       <div class="reveal hidden lg:block">
-        <div class="glass-card rounded-card-lg p-8 text-center">
+        <div class="rounded-card-lg bg-surface border border-border p-8 text-center">
           <div class="text-sm text-muted">{a.limitLabel}</div>
-          <div class="mt-2 font-display font-semibold text-5xl text-accent">{a.limitValue}</div>
+          <div class="mt-2 font-display font-semibold text-5xl text-ink">{a.limitValue}</div>
           <div class="mt-3 text-sm text-muted">{a.limitNote}</div>
           {/* Формулювання навмисно не повторює actionLine у лівій колонці:
                у фазі new-open обидва тексти видно поруч на одному екрані. */}
@@ -92,11 +92,11 @@ const { a } = Astro.props;
     <div class="container-site">
       {/* Заголовок секції: без нього сторінка стрибала з h1 одразу на h3
            у картках, а сама секція лишалась без назви. */}
-      <h2 class="reveal max-w-2xl text-2xl sm:text-3xl">{a.sectionTitle}</h2>
+      <h2 class="reveal max-w-2xl">{a.sectionTitle}</h2>
       <div class="mt-8 grid md:grid-cols-3 gap-5">
         {a.points.map((p) => (
           <article class="reveal rounded-card bg-surface border border-border p-6">
-            <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-accent/10 text-accent">
+            <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-raised text-ink">
               <Icon name="check-circle" size={22} />
             </span>
             <h3 class="mt-5 text-lg font-display font-semibold">{p.title}</h3>

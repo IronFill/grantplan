@@ -262,17 +262,17 @@ const schema = {
       <div class="max-w-3xl">
         <Breadcrumbs />
         <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
-          <Icon name="landmark" size={14} class="text-accent" /> Довідка за офіційними джерелами
+          <Icon name="landmark" size={14} class="text-ink" /> Довідка за офіційними джерелами
         </span>
-        <h1 class="mt-4 text-3xl sm:text-5xl">
-          Умови гранту <span class="text-accent">«Власна справа»</span> у 2026 році
+        <h1 class="mt-4">
+          Умови гранту «Власна справа» у 2026 році
         </h1>
         <p class="mt-5 text-muted text-lg leading-relaxed">
           Ми зібрали в одному місці те, що зараз написано на сторінках Державної служби зайнятості, Дії та в постанові Кабінету Міністрів — простою мовою і без «продажного» тону. Біля кожного розділу є посилання на першоджерело, щоб ви могли перевірити будь-яку цифру самостійно.
         </p>
         <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
           <span class="inline-flex items-center gap-2">
-            <Icon name="calendar-clock" size={16} class="text-accent" /> Звірено: {updated}
+            <Icon name="calendar-clock" size={16} class="text-ink" /> Звірено: {updated}
           </span>
           <a
             href="https://www.dcz.gov.ua/people/micro"
@@ -292,9 +292,9 @@ const schema = {
   {/* Головне попередження: програма оновлюється */}
   <section class="py-8 md:py-14">
     <div class="container-site">
-      <div class="reveal rounded-card-lg border border-accent/70 bg-raised p-6 md:p-7">
+      <div class="reveal rounded-card-lg border border-border-strong bg-raised p-6 md:p-7">
         <div class="flex items-start gap-4">
-          <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-accent/10 text-accent shrink-0">
+          <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-raised text-ink shrink-0">
             <Icon name="alert-triangle" size={22} />
           </span>
           <div class="max-w-2xl">
@@ -304,12 +304,12 @@ const schema = {
             <div class="mt-5 grid sm:grid-cols-2 gap-4">
               <div class="rounded-card-sm border border-border bg-surface p-4">
                 <div class="text-sm text-muted">Старт бізнесу</div>
-                <div class="mt-1 font-display font-semibold text-lg text-accent">100 000 – 300 000 ₴</div>
+                <div class="mt-1 font-display font-semibold text-lg text-ink">100 000 – 300 000 ₴</div>
                 <div class="mt-1 text-sm text-success">з можливістю збільшення до 500 000 ₴</div>
               </div>
               <div class="rounded-card-sm border border-border bg-surface p-4">
                 <div class="text-sm text-muted">Масштабування</div>
-                <div class="mt-1 font-display font-semibold text-lg text-accent">500 000 – 1 500 000 ₴</div>
+                <div class="mt-1 font-display font-semibold text-lg text-ink">500 000 – 1 500 000 ₴</div>
                 <div class="mt-1 text-sm text-success">з можливістю збільшення до 2 500 000 ₴</div>
               </div>
             </div>
@@ -329,8 +329,8 @@ const schema = {
   <section class="py-8 md:py-14 border-t border-border/70">
     <div class="container-site">
       <div class="reveal max-w-3xl">
-        <span class="text-accent font-display font-semibold text-sm uppercase tracking-wide">Надбавки підсумовуються</span>
-        <h2 class="mt-2 text-2xl sm:text-3xl">Система бонусів до бази</h2>
+        <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Надбавки підсумовуються</span>
+        <h2 class="mt-2">Система бонусів до бази</h2>
         <p class="mt-3 text-muted">
           Максимум — 500 000 ₴ для старту власної справи і 2 500 000 ₴ для масштабування. Якщо підходить кілька умов одразу, відсотки підсумовуються.
         </p>
@@ -340,7 +340,7 @@ const schema = {
         {bonuses.map((b) => (
           <div class="reveal rounded-card bg-surface border border-border p-5">
             <div class="flex items-center gap-3">
-              <span class="inline-grid place-items-center h-10 px-3 rounded-xl bg-accent/10 text-accent font-display font-semibold text-lg shrink-0">{b.pct}</span>
+              <span class="inline-grid place-items-center h-10 px-3 rounded-xl bg-raised text-ink font-display font-semibold text-lg shrink-0">{b.pct}</span>
               <span class="font-medium">{b.title}</span>
             </div>
             <p class="mt-3 text-base text-muted leading-relaxed">{b.text}</p>
@@ -354,8 +354,8 @@ const schema = {
   <section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">
     <div class="container-site">
       <div class="reveal max-w-3xl">
-        <span class="text-accent font-display font-semibold text-sm uppercase tracking-wide">Ліміти фінансування</span>
-        <h2 class="mt-2 text-2xl sm:text-3xl">{status.sumsHeading}</h2>
+        <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Ліміти фінансування</span>
+        <h2 class="mt-2">{status.sumsHeading}</h2>
         <p class="mt-3 text-muted">{status.sumsIntro}</p>
       </div>
 
@@ -363,10 +363,10 @@ const schema = {
         {sums.map((s) => (
           <div class="reveal rounded-card bg-surface border border-border p-5 flex flex-col">
             <div class="flex items-center gap-2.5">
-              <Icon name="wallet" size={20} class="text-accent shrink-0" />
+              <Icon name="wallet" size={20} class="text-ink shrink-0" />
               <span class="font-medium">{s.label}</span>
             </div>
-            <div class="mt-3 font-display font-semibold text-xl text-accent">{s.base}</div>
+            <div class="mt-3 font-display font-semibold text-xl text-ink">{s.base}</div>
             {s.front && <div class="mt-1 text-sm text-success">{s.front}</div>}
             <p class="mt-3 text-sm text-muted leading-relaxed">{s.note}</p>
           </div>
@@ -380,8 +380,8 @@ const schema = {
   <section class="py-8 md:py-14 border-t border-border/70">
     <div class="container-site">
       <div class="reveal max-w-3xl">
-        <span class="text-accent font-display font-semibold text-sm uppercase tracking-wide">Процедура подання</span>
-        <h2 class="mt-2 text-2xl sm:text-3xl">Як проходить розгляд заявки</h2>
+        <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Процедура подання</span>
+        <h2 class="mt-2">Як проходить розгляд заявки</h2>
         <p class="mt-3 text-muted">
           Офіційна процедура складається з п’яти етапів. Державний центр зайнятості ухвалює рішення протягом 20 календарних днів після кінцевого строку подання заяв за відповідний період.
         </p>
@@ -391,14 +391,14 @@ const schema = {
         {steps.map((s, i) => (
           <li class="reveal card-hover flex flex-col rounded-card bg-surface border border-border p-6" style={`transition-delay:${i * 60}ms`}>
             <div class="flex items-center justify-between">
-              <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-accent/10 text-accent">
+              <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-raised text-ink">
                 <Icon name={s.icon} size={22} />
               </span>
               <span class="font-display font-semibold text-2xl text-muted">{s.n}</span>
             </div>
             <h3 class="mt-5 text-lg font-display font-semibold">{s.title}</h3>
             <p class="mt-2.5 text-base text-muted leading-relaxed flex-1">{s.text}</p>
-            <div class="mt-5 pt-4 border-t border-border/70 flex items-center gap-2 text-xs font-medium text-accent">
+            <div class="mt-5 pt-4 border-t border-border/70 flex items-center gap-2 text-xs font-medium text-ink">
               <Icon name="clock" size={14} /> {s.meta}
             </div>
           </li>
@@ -416,8 +416,8 @@ const schema = {
   <section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">
     <div class="container-site">
       <div class="reveal max-w-3xl">
-        <span class="text-accent font-display font-semibold text-sm uppercase tracking-wide">Бальна система</span>
-        <h2 class="mt-2 text-2xl sm:text-3xl">Як рахують бали</h2>
+        <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Бальна система</span>
+        <h2 class="mt-2">Як рахують бали</h2>
         <p class="mt-3 text-muted">
           Рішення ухвалюється не «на око»: заявка отримує підсумковий бал, і саме він визначає результат.
         </p>
@@ -426,7 +426,7 @@ const schema = {
       <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
         {scoring.map((s) => (
           <div class="reveal rounded-card bg-surface border border-border p-5 text-center lg:text-left">
-            <div class="font-display font-semibold text-2xl text-accent tabular-nums">{s.value}</div>
+            <div class="font-display font-semibold text-2xl text-ink tabular-nums">{s.value}</div>
             <div class="mt-2 text-sm text-muted leading-snug">{s.label}</div>
           </div>
         ))}
@@ -450,8 +450,8 @@ const schema = {
   <section class="py-8 md:py-14 border-t border-border/70">
     <div class="container-site">
       <div class="reveal max-w-3xl">
-        <span class="text-accent font-display font-semibold text-sm uppercase tracking-wide">Договірні зобов’язання</span>
-        <h2 class="mt-2 text-2xl sm:text-3xl">Що ви зобов’язані після отримання коштів</h2>
+        <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Договірні зобов’язання</span>
+        <h2 class="mt-2">Що ви зобов’язані після отримання коштів</h2>
         <p class="mt-3 text-muted">
           Грант — безповоротний лише за умови виконання договору. Це головне, що варто зрозуміти до подання заявки.
         </p>
@@ -461,7 +461,7 @@ const schema = {
         {duties.map((d) => (
           <div class="reveal rounded-card bg-surface border border-border p-6">
             <div class="flex items-start gap-3">
-              <span class="inline-grid place-items-center w-10 h-10 rounded-xl bg-accent/10 text-accent shrink-0">
+              <span class="inline-grid place-items-center w-10 h-10 rounded-xl bg-raised text-ink shrink-0">
                 <Icon name={d.icon} size={20} />
               </span>
               <div>
@@ -485,7 +485,7 @@ const schema = {
     <div class="container-site grid lg:grid-cols-2 gap-6 lg:gap-8">
       <div class="reveal rounded-card-lg bg-surface border border-border p-6 md:p-7">
         <div class="flex items-center gap-3">
-          <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-accent/10 text-accent shrink-0">
+          <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-raised text-ink shrink-0">
             <Icon name="shield-alert" size={22} />
           </span>
           <h2 class="text-xl font-display font-semibold">Підстави для відмови</h2>
@@ -493,7 +493,7 @@ const schema = {
         <ul class="mt-5 space-y-3">
           {refusals.map((r) => (
             <li class="flex items-start gap-3 text-sm text-muted leading-relaxed">
-              <Icon name="x" size={16} class="text-accent shrink-0 mt-1" />
+              <Icon name="x" size={16} class="text-ink shrink-0 mt-1" />
               <span>{r}</span>
             </li>
           ))}
@@ -506,7 +506,7 @@ const schema = {
 
       <div class="reveal rounded-card-lg bg-surface border border-border p-6 md:p-7">
         <div class="flex items-center gap-3">
-          <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-accent/10 text-accent shrink-0">
+          <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-raised text-ink shrink-0">
             <Icon name="ban" size={22} />
           </span>
           <h2 class="text-xl font-display font-semibold">Що не можна фінансувати</h2>
@@ -514,7 +514,7 @@ const schema = {
         <ul class="mt-5 space-y-3">
           {bans.map((b) => (
             <li class="flex items-start gap-3 text-sm text-muted leading-relaxed">
-              <Icon name="x" size={16} class="text-accent shrink-0 mt-1" />
+              <Icon name="x" size={16} class="text-ink shrink-0 mt-1" />
               <span>{b}</span>
             </li>
           ))}
@@ -530,8 +530,8 @@ const schema = {
   <section class="py-8 md:py-14 border-t border-border/70">
     <div class="container-site">
       <div class="reveal max-w-3xl">
-        <span class="text-accent font-display font-semibold text-sm uppercase tracking-wide">Перевірте самі</span>
-        <h2 class="mt-2 text-2xl sm:text-3xl">Офіційні джерела</h2>
+        <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Перевірте самі</span>
+        <h2 class="mt-2">Офіційні джерела</h2>
         <p class="mt-3 text-muted">
           Ми — приватна консалтингова практика, а не державна установа. Усе, що написано вище, — переказ відкритої інформації. Якщо між цією сторінкою та офіційним джерелом виникне розбіжність, чинним є офіційне джерело.
         </p>
@@ -550,7 +550,7 @@ const schema = {
               <Icon name="external-link" size={18} class="text-muted shrink-0 mt-1" />
             </div>
             <p class="mt-2.5 text-base text-muted leading-relaxed flex-1">{s.d}</p>
-            <span class="mt-4 pt-3 border-t border-border/70 text-xs font-medium text-accent">{s.host}</span>
+            <span class="mt-4 pt-3 border-t border-border/70 text-xs font-medium text-ink">{s.host}</span>
           </a>
         ))}
       </div>
