@@ -22,13 +22,11 @@ const { hero, facts, photos } = page;
 const photoGrid = photos.items.length === 4 ? 'grid-cols-2 sm:grid-cols-4' : 'sm:grid-cols-3';
 const photoAspect = photos.portrait ? 'aspect-[3/4]' : 'aspect-[4/3]';
 
-// Фон секцій чергується: перша після слайдів сіра, наступна біла і так далі.
-// Секція може задати фон сама (alt), тоді відлік іде від неї.
-let previousAlt = false;
+// Фон секцій чергується сам: перша після слайдів сіра, наступна біла і так далі.
+let alt = false;
 const blocks = page.blocks.map((block) => {
   if (block.type === 'slides') return { block, alt: false };
-  const alt = block.alt ?? !previousAlt;
-  previousAlt = alt;
+  alt = !alt;
   return { block, alt };
 });
 ---

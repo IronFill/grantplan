@@ -22,7 +22,14 @@ export interface CaseMoneyRow {
 /** Слайди презентації (компонент CaseSlides). */
 export interface CaseSlidesData {
   cover: { title: string; subtitle: string; stats: CaseStat[] };
-  estimate: { eyebrow: string; totalLabel: string; rows: CaseMoneyRow[]; note: string };
+  estimate: {
+    eyebrow: string;
+    totalLabel: string;
+    rows: CaseMoneyRow[];
+    note: string;
+    /** Пояснення під слайдом: те, чого на самому слайді немає. */
+    comment?: string;
+  };
   finance: {
     eyebrow: string;
     title: string;
@@ -32,30 +39,26 @@ export interface CaseSlidesData {
     bars: { label: string; value: number; text: string }[];
     stats: CaseStat[];
     note: string;
+    /** Пояснення під слайдом: те, чого на самому слайді немає. */
+    comment?: string;
   };
-}
-
-interface BlockBase {
-  /** Фон секції. Не задано: секції чергуються (сіра, біла, сіра…),
-      рахуючи від попередньої. */
-  alt?: boolean;
 }
 
 export type CaseBlock =
   /** Три слайди: обкладинка, кошторис, фінансовий план. */
   | ({ type: 'slides' } & CaseSlidesData)
   /** Дві картки: проблема і мета. */
-  | (BlockBase & { type: 'problemGoal'; problem: string; goal: string })
+  | { type: 'problemGoal'; problem: string; goal: string }
   /** Картки «назва, опис, ціна»: продукти чи напрями роботи. */
-  | (BlockBase & {
+  | {
       type: 'offers';
       title: string;
       lead: string;
       items: { name: string; desc: string; price: string }[];
       footnote: string;
-    })
+    }
   /** Таблиця кошторису з підсумком. Підсумок рахує шаблон. */
-  | (BlockBase & {
+  | {
       type: 'estimate';
       title: string;
       lead: string;
@@ -67,9 +70,9 @@ export type CaseBlock =
       note?: string;
       /** Примітка зі знаком уваги. */
       warning?: string;
-    })
+    }
   /** Три картки із сумами: джерела фінансування. */
-  | (BlockBase & {
+  | {
       type: 'amounts';
       title: string;
       lead: string;
@@ -77,19 +80,17 @@ export type CaseBlock =
       /** Рядок із галочкою під картками. */
       summary?: string;
       note?: string;
-    })
+    }
   /** Три плитки фінансових показників. */
-  | (BlockBase & {
+  | {
       type: 'figures';
       title: string;
       lead?: string;
-      /** Застереження під заголовком замість звичайного підзаголовка. */
-      disclaimer?: string;
       items: CaseStat[];
       note?: string;
-    })
+    }
   /** Порівняльна таблиця на три колонки, останній рядок підсумковий. */
-  | (BlockBase & {
+  | {
       type: 'compare';
       title: string;
       lead: string;
@@ -97,9 +98,9 @@ export type CaseBlock =
       columns: [string, string, string];
       rows: [string, string, string][];
       note: string;
-    })
+    }
   /** Прайс: послуга, ціна тут, ціна в мережі. */
-  | (BlockBase & {
+  | {
       type: 'prices';
       title: string;
       lead: string;
@@ -107,28 +108,28 @@ export type CaseBlock =
       columns: [string, string, string];
       rows: { service: string; price: number; network: number }[];
       note: string;
-    })
+    }
   /** Пронумеровані етапи запуску. */
-  | (BlockBase & { type: 'steps'; title: string; items: { title: string; text: string }[] })
+  | { type: 'steps'; title: string; items: { title: string; text: string }[] }
   /** Список із галочками. */
-  | (BlockBase & { type: 'checks'; title: string; items: string[] })
+  | { type: 'checks'; title: string; items: string[] }
   /** Картки ризиків. */
-  | (BlockBase & { type: 'risks'; title: string; lead: string; items: { title: string; text: string }[] })
+  | { type: 'risks'; title: string; lead: string; items: { title: string; text: string }[] }
   /** Картки з іконкою: що знайшов аудит. */
-  | (BlockBase & {
+  | {
       type: 'findings';
       title: string;
       lead: string;
       items: { icon: string; title: string; text: string }[];
-    })
+    }
   /** Позиції із сумою праворуч: чого бракувало. */
-  | (BlockBase & {
+  | {
       type: 'missing';
       title: string;
       lead: string;
       items: (CaseMoneyRow & { note: string })[];
       note: string;
-    });
+    };
 
 export interface CasePage {
   /** Адреса сторінки без скісних рисок: 'case-bpla' → /case-bpla/. */
