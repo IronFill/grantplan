@@ -46,8 +46,8 @@ npm run check:a11y       # усі сторінки в браузері: axe-core
 ├─ src/
 │  ├─ components/      # секції та UI (Hero, Pricing, Quiz, LeadForm, ...)
 │  ├─ layouts/         # Layout.astro (SEO, schema.org, аналітика)
-│  ├─ pages/           # /, /case-bpla, /privacy, 404
-│  ├─ data/            # site.ts (плейсхолдери), faq.ts
+│  ├─ pages/           # /, /privacy, 404, [caseSlug].astro (сторінки кейсів)
+│  ├─ data/            # site.ts (плейсхолдери), faq.ts, case-pages/ (кейси)
 │  └─ styles/          # global.css (дизайн-токени @theme)
 ├─ public/             # favicon, og-default.png, robots.txt, llms.txt, /case
 ├─ functions/          # Cloudflare Pages: submit.js, comments.js (прод)

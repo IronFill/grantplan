@@ -1,0 +1,13 @@
+---
+// Сторінки кейсів: /case-bpla/, /case-salon-krasy/, /case-ripak/, /case-sto/.
+// Одна сторінка на кожен запис із src/data/case-pages, розмітка спільна.
+import CasePage from '../components/case/CasePage.astro';
+import { casePages } from '../data/case-pages';
+
+export function getStaticPaths() {
+  return casePages.map((page) => ({ params: { caseSlug: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props;
+---
+<CasePage page={page} />

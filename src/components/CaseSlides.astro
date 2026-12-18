@@ -8,22 +8,12 @@
 // Графік — три тонкі стовпчики від нуля, одна серія й один колір. Значення
 // підписані текстом над кожним стовпчиком, тому окрема таблиця чи підказка не
 // потрібні: список <ol> і є табличним поданням (підпис + значення).
-interface Stat { value: string; label: string }
-interface Props {
-  cover: { title: string; subtitle: string; stats: Stat[] };
-  estimate: { eyebrow: string; total: string; totalLabel: string; rows: { item: string; sum: string }[]; note: string };
-  finance: {
-    eyebrow: string;
-    title: string;
-    /** Що відкладено по стовпчиках, з одиницею: «Дохід за рік, ₴». */
-    measure: string;
-    /** value — число для висоти стовпчика, text — підпис, як у презентації. */
-    bars: { label: string; value: number; text: string }[];
-    stats: Stat[];
-    note: string;
-  };
-}
+import type { CaseSlidesData } from '../data/case-pages/types';
+import { sum, uah } from '../data/case-pages/format';
+
+type Props = CaseSlidesData;
 const { cover, estimate, finance } = Astro.props;
+const estimateTotal = uah(sum(estimate.rows));
 const barMax = Math.max(...finance.bars.map((b) => b.value));
 const slide = 'case-slide reveal rounded-card-lg border border-border bg-surface p-5 md:p-8 flex flex-col';
 const eyebrow = 'text-sm text-muted uppercase tracking-wide';
@@ -58,17 +48,17 @@ const brand = 'hidden sm:inline font-display font-semibold text-ink shrink-0';
           <span class={eyebrow}>{estimate.eyebrow}</span>
           <span class={brand} aria-hidden="true">ГрантПлан.</span>
         </div>
-        <h3 class="mt-4 text-2xl">Кошторис: {estimate.total}</h3>
+        <h3 class="mt-4 text-2xl">Кошторис: {estimateTotal}</h3>
         <dl class="mt-5">
           {estimate.rows.map((row) => (
             <div class="flex items-baseline justify-between gap-4 py-2.5 border-b border-border">
               <dt>{row.item}</dt>
-              <dd class="font-medium tabular-nums whitespace-nowrap">{row.sum}</dd>
+              <dd class="font-medium tabular-nums whitespace-nowrap">{uah(row.sum)}</dd>
             </div>
           ))}
           <div class="flex items-baseline justify-between gap-4 pt-4">
             <dt class="font-display font-semibold">{estimate.totalLabel}</dt>
-            <dd class="font-display font-semibold tabular-nums whitespace-nowrap">{estimate.total}</dd>
+            <dd class="font-display font-semibold tabular-nums whitespace-nowrap">{estimateTotal}</dd>
           </div>
         </dl>
         <p class="mt-auto pt-6 text-sm text-muted">{estimate.note}</p>
