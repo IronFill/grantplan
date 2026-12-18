@@ -1,10 +1,18 @@
 ---
 import Icon from './Icon.astro';
+import SlideEstimate from './case/SlideEstimate.astro';
+import SlideFinance from './case/SlideFinance.astro';
 import { tiers } from '../data/pricing';
-import { cases } from '../data/cases';
+import { slidesOf } from '../data/case-pages';
+import { bpla } from '../data/case-pages/bpla';
 import { getProgramStatus } from '../data/program';
 
-const [caseA, caseB] = cases;
+// Праворуч на першому екрані стоять дві сторінки справжнього плану: кошторис
+// і фінансовий план із кейсу майстерні для БпЛА. Дані й компоненти ті самі,
+// що на сторінці кейсу, тож цифри тут і там не можуть розійтися.
+const plan = bpla;
+const slides = slidesOf(plan);
+if (!slides) throw new Error(`Hero: у кейсі ${plan.slug} немає слайдів для першого екрана`);
 // Статус програми рахується з дати збірки, а не вписаний текстом —
 // див. коментар у src/data/program.ts.
 const status = getProgramStatus();
@@ -38,12 +46,14 @@ const status = getProgramStatus();
         Готовий пакет за {tiers.plan.term} після отримання заповненої анкети та авансу: форма Дії, кошторис із підтвердженими цінами та фінмодель, які між собою сходяться.
       </p>
 
-      <div class="reveal mt-7 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6" style="transition-delay:190ms">
+      {/* Якщо кнопка й посилання не вміщаються в один рядок (ширина 1024),
+           посилання переходить нижче, а не стискає кнопку до двох рядків. */}
+      <div class="reveal mt-7 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-6 gap-y-3" style="transition-delay:190ms">
         <a href="/#lead" class="btn btn-primary" data-analytics="click_cta_hero">
           Записатися на безкоштовний аудит
         </a>
-        <a href="/case-bpla/" class="btn-text">
-          Подивитись приклад плану <Icon name="arrow-right" size={16} />
+        <a href="/#pricing" class="btn-text" data-analytics="click_pricing_hero">
+          Подивитись ціни <Icon name="arrow-right" size={16} />
         </a>
       </div>
 
@@ -64,36 +74,31 @@ const status = getProgramStatus();
       </div>
     </div>
 
-    {/* Права колонка: картка з реальним кейсом (переворот на другий кейс).
-         Картку перемикає окрема видима кнопка під нею: її підпис збігається
-         з тим, що чує скринрідер (WCAG 2.5.3), і зрозуміло, що картка змінюється. */}
-    <div class="reveal hidden lg:block" style="transition-delay:140ms">
+    {/* Дві сторінки справжнього плану: кошторис і фінансовий план. На широкому
+         екрані це права колонка, на телефоні й планшеті картка стає під текстом.
+         Картку перевертає окрема видима кнопка під нею: її підпис збігається
+         з тим, що чує скринрідер (WCAG 2.5.3), і зрозуміло, що картка змінюється.
+         Заголовки слайдів тут звичайні рядки, а не h3: одразу після h1 третій
+         рівень був би пропуском у структурі сторінки. */}
+    <div class="reveal" style="transition-delay:140ms" data-hero-plan>
       <div class="hero-flip" data-hero-flip>
         <div class="hero-flip-inner">
-          {[caseA, caseB].map((c, i) => (
-            <div class={`hero-flip-face ${i === 1 ? 'hero-flip-back' : ''} rounded-card-lg border border-border bg-surface p-8 xl:p-10 flex flex-col`} data-hero-face aria-hidden={i === 1 ? 'true' : undefined}>
-              <div class="flex items-center justify-between gap-4 text-xs text-muted">
-                <span>Бізнес-план · програма «Власна справа» · 2026</span>
-                <span class="font-display font-semibold text-ink">ГрантПлан.</span>
-              </div>
-              <div class="mt-8 font-display font-semibold text-3xl leading-tight text-ink">{c.title}</div>
-              <p class="mt-3 text-muted">{c.pitch}</p>
-              <dl class="mt-auto pt-6 border-t border-border grid grid-cols-3 gap-4">
-                {c.stats.map((st) => (
-                  <div>
-                    <dd class="font-display font-semibold text-2xl text-ink tabular-nums whitespace-nowrap">{st.value}</dd>
-                    <dt class="mt-1 text-sm text-muted">{st.label}</dt>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          ))}
+          <div class="hero-flip-face" data-hero-face>
+            <SlideEstimate estimate={slides.estimate} heading="p" dense class="h-full" />
+          </div>
+          <div class="hero-flip-face hero-flip-back" data-hero-face aria-hidden="true">
+            <SlideFinance finance={slides.finance} heading="p" dense class="h-full" />
+          </div>
         </div>
       </div>
-      <div class="mt-2 flex items-center justify-between gap-4 text-sm text-muted">
-        <p>Приклади з реальних кейсів</p>
-        <button type="button" data-hero-flip-btn data-js-only class="inline-flex items-center gap-1.5 min-h-[44px] px-1 underline underline-offset-4 cursor-pointer hover:text-ink transition-colors">
-          Показати інший приклад <Icon name="arrow-right" size={16} />
+      {/* Підпис притиснутий до лівого краю: правий нижній кут екрана займає
+           плаваюча кнопка чату, вона не має закривати кнопку перевороту. */}
+      <div class="mt-2 flex flex-wrap items-center gap-x-6 text-sm text-muted">
+        <a href={`/${plan.slug}/`} class="inline-flex items-center gap-1.5 min-h-[44px] underline underline-offset-4 hover:text-ink transition-colors" data-analytics="click_case_hero">
+          Кейс майстерні для БпЛА: грант отримано <Icon name="arrow-right" size={16} />
+        </a>
+        <button type="button" data-hero-flip-btn data-js-only class="inline-flex items-center gap-1.5 min-h-[44px] underline underline-offset-4 cursor-pointer hover:text-ink transition-colors">
+          Показати інший слайд
         </button>
       </div>
     </div>
@@ -105,26 +110,39 @@ const status = getProgramStatus();
     perspective: 1600px;
   }
   .hero-flip-inner {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1280 / 800;
+    display: grid;
     transform-style: preserve-3d;
     transition: transform 0.9s cubic-bezier(0.4, 0.2, 0.2, 1);
   }
   .hero-flip.is-flipped .hero-flip-inner {
     transform: rotateY(180deg);
   }
+  /* Обидва слайди лежать в одній клітинці сітки: картка бере висоту вищого з
+     них, тож під час перевороту нічого не стрибає, якою б не була ширина. */
   .hero-flip-face {
-    position: absolute;
-    inset: 0;
+    grid-area: 1 / 1;
+    min-width: 0;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
+    /* Бік, якого не видно, ще й справді схований (visibility): його не
+       знаходить пошук по сторінці, не виділяє миша, і переворот не залежить
+       від того, як браузер малює зворотний бік. Перемикаємо, коли картка
+       стоїть ребром: за цією кривою це 0,29 с із 0,9 с. */
+    transition: visibility 0s linear 0.29s;
   }
   .hero-flip-back {
     transform: rotateY(180deg);
+    visibility: hidden;
+  }
+  .hero-flip.is-flipped .hero-flip-face {
+    visibility: hidden;
+  }
+  .hero-flip.is-flipped .hero-flip-back {
+    visibility: visible;
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero-flip-inner { transition: none; }
+    .hero-flip-inner,
+    .hero-flip-face { transition: none; }
   }
 </style>
 
@@ -153,10 +171,22 @@ const status = getProgramStatus();
       stopAuto();
       toggle();
     });
-    // Поки курсор на картці, вона не перевертається під час читання
-    el.addEventListener('mouseenter', () => { paused = true; });
-    el.addEventListener('mouseleave', () => { paused = false; });
+    // Поки курсор на картці чи під нею або фокус на посиланні чи кнопці,
+    // картка не перевертається: людина читає.
+    const zone = el.parentElement ?? el;
+    let hovered = false;
+    let focused = false;
+    const sync = () => { paused = hovered || focused; };
+    zone.addEventListener('mouseenter', () => { hovered = true; sync(); });
+    zone.addEventListener('mouseleave', () => { hovered = false; sync(); });
+    zone.addEventListener('focusin', () => { focused = true; sync(); });
+    zone.addEventListener('focusout', () => { focused = false; sync(); });
+    // Сама картка перевертається лише на широкому екрані, де вона стоїть на
+    // першому екрані поруч із заголовком. На телефоні вона нижче, і слайд
+    // змінює тільки кнопка. На слайді таблиця й графік, тому пауза довша, ніж
+    // була в текстової картки.
+    const wide = window.matchMedia('(min-width: 1024px)');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduceMotion) auto = setInterval(() => { if (!paused) toggle(); }, 6000);
+    if (!reduceMotion) auto = setInterval(() => { if (!paused && wide.matches) toggle(); }, 8000);
   });
 </script>
