@@ -40,3 +40,24 @@ jobs:
 
       - name: SEO metadata, sitemap and fragment targets
         run: npm run check:seo
+
+      # Дві перевірки нижче відкривають зібраний сайт у справжньому браузері.
+      # Саме вони ловлять те, що раніше проходило зеленим: вміст під шапкою,
+      # дрібний текст поза шкалою, зіпсований номер у формі заявки.
+      - name: Chromium для перевірок у браузері
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Форма заявки в браузері (зі скриптом, без JavaScript, без завантаженого скрипта)
+        run: npm run check:lead-form
+
+      - name: Доступність і верстка всіх сторінок (axe-core, 1440 і 390 px, дві теми)
+        run: npm run check:a11y
+
+      - name: Знімки ключових сторінок
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screens
+          path: test-results/screens
+          if-no-files-found: ignore
+          retention-days: 14

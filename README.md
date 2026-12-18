@@ -29,7 +29,11 @@ npm run verify     # типи + тести + збірка + биті посил�
 npm run check        # astro check — типи й шаблони
 npm test             # логіка бекенд-функцій (заявки, модерація коментарів)
 npm run check:links  # биті внутрішні посилання у зібраному dist/
+npm run check:lead-form  # форма заявки в браузері: зі скриптом, без JavaScript, без завантаженого скрипта
+npm run check:a11y       # усі сторінки в браузері: axe-core, прокрутка вбік, вміст під шапкою, шкала тексту
 ```
+
+Дві останні відкривають зібраний сайт у Chromium і входять у `npm run verify`. Якщо браузера немає, поставте його один раз: `npx playwright-core install chromium`. Знімки ключових сторінок складаються в `test-results/screens/`.
 
 Ті самі перевірки виконує GitHub Actions (`.github/workflows/ci.yml`) на кожен пуш і PR у `main`. Це важливо, бо **Cloudflare Pages деплоїть кожен пуш у `main` автоматично** — без CI зламана збірка їхала б на живий сайт.
 
