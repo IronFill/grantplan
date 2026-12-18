@@ -1,0 +1,301 @@
+---
+// Одна секція сторінки кейсу. Вигляд кожного типу секції заданий тут і лише
+// тут; дані приходять із src/data/case-pages (типи: types.ts).
+import Icon from '../Icon.astro';
+import CaseSlides from '../CaseSlides.astro';
+import type { CaseBlock } from '../../data/case-pages/types';
+import { sum, uah } from '../../data/case-pages/format';
+
+interface Props {
+  block: CaseBlock;
+  /** Сірий фон із лінією зверху. */
+  alt: boolean;
+}
+const { block, alt } = Astro.props;
+
+const section = alt ? 'py-8 md:py-14 border-t border-border/70 bg-surface/30' : 'py-8 md:py-14';
+const heading = 'reveal text-2xl sm:text-3xl';
+const lead = 'reveal mt-2 text-muted';
+const note = 'reveal mt-4 text-base text-muted';
+const card = 'reveal rounded-card bg-surface border border-border';
+const tableWrap = 'reveal mt-6 overflow-x-auto rounded-card border border-border';
+const table = 'w-full text-left border-collapse min-w-[420px]';
+const th = 'py-3.5 px-5 font-medium';
+const td = 'py-3.5 px-5';
+---
+{block.type === 'slides' && <CaseSlides cover={block.cover} estimate={block.estimate} finance={block.finance} />}
+
+{block.type === 'problemGoal' && (
+  <section class={section}>
+    <div class="container-site grid md:grid-cols-2 gap-6">
+      <div class={`${card} p-7`}>
+        <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-accent/10 text-accent"><Icon name="alert-triangle" size={22} /></span>
+        <h2 class="mt-4 text-2xl">Проблема</h2>
+        <p class="mt-3 text-muted">{block.problem}</p>
+      </div>
+      <div class={`${card} p-7`}>
+        <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-success/10 text-success"><Icon name="target" size={22} /></span>
+        <h2 class="mt-4 text-2xl">Мета</h2>
+        <p class="mt-3 text-muted">{block.goal}</p>
+      </div>
+    </div>
+  </section>
+)}
+
+{block.type === 'offers' && (
+  <section class={section}>
+    <div class="container-site">
+      <h2 class={heading}>{block.title}</h2>
+      <p class={lead}>{block.lead}</p>
+      <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {block.items.map((item) => (
+          <div class={`${card} p-5 flex flex-col`}>
+            <div class="font-display font-semibold flex-1">{item.name}</div>
+            <div class="mt-1.5 text-sm text-muted">{item.desc}</div>
+            <div class="mt-4 font-display font-semibold text-accent">{item.price}</div>
+          </div>
+        ))}
+      </div>
+      <p class={`${note} flex items-center gap-2`}>
+        <Icon name="wallet" size={16} class="text-accent" /> {block.footnote}
+      </p>
+    </div>
+  </section>
+)}
+
+{block.type === 'estimate' && (
+  <section class={section}>
+    <div class="container-site">
+      <h2 class={heading}>{block.title}</h2>
+      <p class={lead}>{block.lead}</p>
+      <div class={tableWrap} tabindex="0" role="group" aria-label={block.tableLabel}>
+        <table class={table}>
+          <thead>
+            <tr class="bg-surface text-sm text-muted">
+              <th class={th}>{block.columns[0]}</th>
+              <th class={`${th} text-right`}>{block.columns[1]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {block.rows.map((row) => (
+              <tr class="border-t border-border">
+                <td class={td}>{row.item}</td>
+                <td class={`${td} text-right font-medium tabular-nums`}>{uah(row.sum)}</td>
+              </tr>
+            ))}
+            <tr class="border-t border-border bg-surface/60">
+              <td class="py-4 px-5 font-display font-semibold">{block.totalLabel}</td>
+              <td class="py-4 px-5 text-right font-display font-semibold text-accent tabular-nums">{uah(sum(block.rows))}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      {block.note && <p class={note}>{block.note}</p>}
+      {block.warning && (
+        <p class={`${note} flex items-start gap-2`}>
+          <Icon name="alert-triangle" size={16} class="text-accent shrink-0 mt-0.5" /> {block.warning}
+        </p>
+      )}
+    </div>
+  </section>
+)}
+
+{block.type === 'amounts' && (
+  <section class={section}>
+    <div class="container-site">
+      <h2 class={heading}>{block.title}</h2>
+      <p class={lead}>{block.lead}</p>
+      <div class="mt-6 grid sm:grid-cols-3 gap-4">
+        {block.items.map((item) => (
+          <div class={`${card} p-6`}>
+            <div class="font-display font-semibold text-2xl text-accent">{item.value}</div>
+            <div class="mt-2 font-medium">{item.label}</div>
+            <p class="mt-1.5 text-sm text-muted">{item.note}</p>
+          </div>
+        ))}
+      </div>
+      {block.summary && (
+        <p class="reveal mt-4 text-sm text-muted flex items-center gap-2">
+          <Icon name="check-circle" size={16} class="text-success" /> {block.summary}
+        </p>
+      )}
+      {block.note && <p class={note}>{block.note}</p>}
+    </div>
+  </section>
+)}
+
+{block.type === 'figures' && (
+  <section class={section}>
+    <div class="container-site">
+      <h2 class={heading}>{block.title}</h2>
+      {block.lead && <p class={lead}>{block.lead}</p>}
+      <div class="mt-6 grid sm:grid-cols-3 gap-4">
+        {block.items.map((item) => (
+          <div class="reveal rounded-card bg-raised border border-border p-6 text-center sm:text-left">
+            <Icon name="trending-up" size={22} class="text-success mx-auto sm:mx-0" />
+            <div class="mt-3 font-display font-semibold text-2xl sm:text-3xl text-accent">{item.value}</div>
+            <div class="mt-1 text-sm text-muted">{item.label}</div>
+          </div>
+        ))}
+      </div>
+      {block.note && <p class={note}>{block.note}</p>}
+    </div>
+  </section>
+)}
+
+{block.type === 'compare' && (
+  <section class={section}>
+    <div class="container-site container-text">
+      <h2 class={heading}>{block.title}</h2>
+      <p class={lead}>{block.lead}</p>
+      <div class={tableWrap} tabindex="0" role="group" aria-label={block.tableLabel}>
+        <table class={table}>
+          <thead>
+            <tr class="bg-surface text-sm text-muted">
+              <th class={th}>{block.columns[0]}</th>
+              <th class={`${th} text-right`}>{block.columns[1]}</th>
+              <th class={`${th} text-right`}>{block.columns[2]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {block.rows.map(([label, first, second], i) => {
+              const total = i === block.rows.length - 1;
+              return (
+                <tr class={'border-t border-border' + (total ? ' bg-surface/60' : '')}>
+                  <td class={td + (total ? ' font-display font-semibold' : '')}>{label}</td>
+                  <td class={`${td} text-right tabular-nums` + (total ? ' font-display font-semibold text-accent' : ' font-medium')}>{first}</td>
+                  <td class={`${td} text-right font-medium tabular-nums`}>{second}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class={note}>{block.note}</p>
+    </div>
+  </section>
+)}
+
+{block.type === 'prices' && (
+  <section class={section}>
+    <div class="container-site">
+      <h2 class={heading}>{block.title}</h2>
+      <p class={lead}>{block.lead}</p>
+      <div class={tableWrap} tabindex="0" role="group" aria-label={block.tableLabel}>
+        <table class={table}>
+          <thead>
+            <tr class="bg-surface text-sm text-muted">
+              <th class={th}>{block.columns[0]}</th>
+              <th class={`${th} text-right`}>{block.columns[1]}</th>
+              <th class={`${th} text-right`}>{block.columns[2]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {block.rows.map((row) => (
+              <tr class="border-t border-border">
+                <td class={td}>{row.service}</td>
+                <td class={`${td} text-right font-medium tabular-nums`}>{uah(row.price)}</td>
+                <td class={`${td} text-right text-muted tabular-nums`}>{uah(row.network)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="reveal mt-4 text-sm text-muted">{block.note}</p>
+    </div>
+  </section>
+)}
+
+{block.type === 'steps' && (
+  <section class={section}>
+    <div class="container-site">
+      <h2 class={heading}>{block.title}</h2>
+      <div class="mt-6 grid md:grid-cols-4 gap-4">
+        {block.items.map((step, i) => (
+          <div class={`${card} p-6`}>
+            <span class="inline-grid place-items-center w-9 h-9 rounded-lg bg-accent text-accent-ink font-display font-semibold">{i + 1}</span>
+            <h3 class="mt-4 font-display font-semibold">{step.title}</h3>
+            <p class="mt-2 text-base text-muted">{step.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{block.type === 'checks' && (
+  <section class={section}>
+    <div class="container-site container-text">
+      <h2 class={heading}>{block.title}</h2>
+      <ul class="mt-6 space-y-3">
+        {block.items.map((item) => (
+          <li class="reveal flex items-start gap-3 rounded-card bg-surface border border-border p-5">
+            <Icon name="check-circle" size={22} class="text-success shrink-0 mt-0.5" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+{block.type === 'risks' && (
+  <section class={section}>
+    <div class="container-site">
+      <h2 class={heading}>{block.title}</h2>
+      <p class={lead}>{block.lead}</p>
+      <div class="mt-6 grid sm:grid-cols-2 gap-4">
+        {block.items.map((risk) => (
+          <div class={`${card} p-6`}>
+            <div class="flex items-start gap-3">
+              <Icon name="shield-check" size={22} class="text-accent shrink-0 mt-0.5" />
+              <div>
+                <h3 class="font-display font-semibold">{risk.title}</h3>
+                <p class="mt-1.5 text-base text-muted">{risk.text}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{block.type === 'findings' && (
+  <section class={section}>
+    <div class="container-site">
+      <h2 class={heading}>{block.title}</h2>
+      <p class={`${lead} max-w-2xl`}>{block.lead}</p>
+      <div class="mt-6 grid md:grid-cols-3 gap-4">
+        {block.items.map((item) => (
+          <div class={`${card} p-6`}>
+            <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-accent/10 text-accent"><Icon name={item.icon} size={22} /></span>
+            <h3 class="mt-4 font-display font-semibold">{item.title}</h3>
+            <p class="mt-2 text-base text-muted">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{block.type === 'missing' && (
+  <section class={section}>
+    <div class="container-site">
+      <h2 class={heading}>{block.title}</h2>
+      <p class={`${lead} max-w-2xl`}>{block.lead}</p>
+      <div class="mt-6 grid sm:grid-cols-2 gap-4">
+        {block.items.map((item) => (
+          <div class={`${card} p-5 flex items-start justify-between gap-4`}>
+            <div>
+              <div class="font-medium">{item.item}</div>
+              <p class="mt-1 text-sm text-muted">{item.note}</p>
+            </div>
+            <div class="font-display font-semibold text-accent whitespace-nowrap tabular-nums">{uah(item.sum)}</div>
+          </div>
+        ))}
+      </div>
+      <p class={note}>{block.note}</p>
+    </div>
+  </section>
+)}

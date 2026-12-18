@@ -1,37 +1,52 @@
 ---
-// Сітка реальних фото кейсу: кожна картка з'являється (fade + невеликий
-// підйом) по черзі при скролі, а не одночасно — звідси "каскад". Це той
-// самий глобальний .reveal з Layout.astro (IntersectionObserver, один раз
-// на елемент), лише зі своїм transition-delay на картку, тож стагер працює
-// без додаткового JS.
+// Сітка фото кейсу: кожна картка з'являється (fade + невеликий підйом) по
+// черзі при скролі, а не одночасно — звідси "каскад". Це той самий глобальний
+// .reveal з Layout.astro (IntersectionObserver, один раз на елемент), лише зі
+// своїм transition-delay на картку, тож стагер працює без додаткового JS.
 //
 // Без анімованого звороту картки: попередня версія з 3D-переворотом
 // виглядала занадто "гуглівською" — тепер ефект суто в появі, фото
 // лишається головним героєм.
-interface Photo {
-  src: string;
-  alt: string;
-  caption: string;
-}
+//
+// Розміри. Фото в сітці займає 110–250 пікселів завширшки, а файл був один, на
+// 1200. Тепер збірка робить із кожного фото кілька розмірів, і браузер бере
+// найближчий до свого екрана (srcset + sizes). Фото у повному розмірі
+// відкривається за натисканням.
+import { Image, getImage } from 'astro:assets';
+import type { CasePhoto } from '../data/case-pages/types';
+
 interface Props {
-  photos: Photo[];
-  gridClass?: string;
-  aspectClass?: string;
-  wrapperClass?: string;
+  photos: CasePhoto[];
+  /** Вертикальні фото (3:4). За замовчуванням горизонтальні (4:3). */
+  portrait?: boolean;
+  class?: string;
 }
-const {
-  photos,
-  gridClass = 'grid-cols-2 sm:grid-cols-4',
-  aspectClass = 'aspect-[4/3]',
-  wrapperClass = '',
-} = Astro.props;
+const { photos, portrait = false, class: wrapperClass = '' } = Astro.props;
+
+// Чотири фото стають 2×2 на телефоні й в один ряд на ширшому екрані; три фото
+// завжди в один ряд. Ширина сітки не більша за 768 пікселів (max-w-3xl),
+// проміжок 12, поля сторінки 20: звідси числа в sizes.
+const four = photos.length === 4;
+const gridClass = four ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3';
+const sizes = four
+  ? '(min-width: 808px) 183px, (min-width: 640px) calc(25vw - 19px), calc(50vw - 26px)'
+  : '(min-width: 808px) 248px, calc(33.3vw - 21px)';
+const widths = [200, 280, 400, 520, 760];
+const aspectClass = portrait ? 'aspect-[3/4]' : 'aspect-[4/3]';
+
+// Повний розмір для посилання. Властивості photo.src тут не читаємо: тоді
+// збірка вважає, що потрібен сам вихідний файл, і кладе його в dist зайвим.
+const items = await Promise.all(
+  photos.map(async (photo) => ({ ...photo, full: await getImage({ src: photo.src }) })),
+);
 ---
 <div class={`grid ${gridClass} gap-3 ${wrapperClass}`}>
-  {photos.map((p, i) => (
+  {items.map((p, i) => (
     <figure class="reveal" style={`transition-delay: ${i * 90}ms`}>
-      <img src={p.src} alt={p.alt}
-        width="1200" height="900" loading="lazy" decoding="async"
-        class={`w-full ${aspectClass} object-cover rounded-2xl border border-image-outline`} />
+      <a href={p.full.src} class="block rounded-2xl" aria-label={`Відкрити фото: ${p.alt}`}>
+        <Image src={p.src} alt={p.alt} widths={widths} sizes={sizes}
+          class={`w-full ${aspectClass} object-cover rounded-2xl border border-image-outline`} />
+      </a>
       <figcaption class="mt-2 text-xs text-muted text-center">{p.caption}</figcaption>
     </figure>
   ))}

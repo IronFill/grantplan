@@ -27,9 +27,6 @@
 /images/*
   Cache-Control: public, max-age=2592000
 
-/case/*
-  Cache-Control: public, max-age=2592000
-
 # HTML не кешуємо надовго: інакше правки доходитимуть до тих, хто вже
 # заходив, лише за кілька днів.
 /*.html
