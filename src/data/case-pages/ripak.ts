@@ -1,4 +1,7 @@
 import type { CasePage } from './types';
+import photo1 from '../../assets/case/ripak-illus-1.webp';
+import photo2 from '../../assets/case/ripak-illus-2.webp';
+import photo3 from '../../assets/case/ripak-illus-3.webp';
 
 export const ripak: CasePage = {
   slug: 'case-ripak',
@@ -28,9 +31,9 @@ export const ripak: CasePage = {
   ],
   photos: {
     items: [
-      { src: '/case/ripak-illus-1.webp', alt: 'Ілюстративне фото: поле озимого ріпаку до цвітіння', caption: 'Ілюстративне фото' },
-      { src: '/case/ripak-illus-2.webp', alt: 'Ілюстративне фото: обприскування поля ріпаку у цвітінні', caption: 'Ілюстративне фото' },
-      { src: '/case/ripak-illus-3.webp', alt: 'Ілюстративне фото: поле ріпаку у цвітінні', caption: 'Ілюстративне фото' },
+      { src: photo1, alt: 'Ілюстративне фото: поле озимого ріпаку до цвітіння', caption: 'Ілюстративне фото' },
+      { src: photo2, alt: 'Ілюстративне фото: обприскування поля ріпаку у цвітінні', caption: 'Ілюстративне фото' },
+      { src: photo3, alt: 'Ілюстративне фото: поле ріпаку у цвітінні', caption: 'Ілюстративне фото' },
     ],
     note: 'Ілюстративні фото — не поле заявника.',
   },

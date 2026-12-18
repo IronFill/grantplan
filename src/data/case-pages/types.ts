@@ -1,6 +1,7 @@
 // Дані сторінки кейсу. Сторінку з них збирає один шаблон:
 // src/components/case/CasePage.astro (секції: CaseBlock.astro).
 // Новий кейс: файл із даними в цій теці та рядок у index.ts.
+import type { ImageMetadata } from 'astro';
 
 export interface CaseStat {
   value: string;
@@ -8,7 +9,9 @@ export interface CaseStat {
 }
 
 export interface CasePhoto {
-  src: string;
+  /** Файл із src/assets/case, підключений через import: розміри під екран
+      робить збірка. */
+  src: ImageMetadata;
   alt: string;
   caption: string;
 }

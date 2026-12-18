@@ -1,4 +1,8 @@
 import type { CasePage } from './types';
+import photo1 from '../../assets/case/bpla-1-photo.webp';
+import photo2 from '../../assets/case/bpla-2-photo.webp';
+import photo3 from '../../assets/case/bpla-3-photo.webp';
+import photo4 from '../../assets/case/bpla-4-photo.webp';
 
 export const bpla: CasePage = {
   slug: 'case-bpla',
@@ -28,10 +32,10 @@ export const bpla: CasePage = {
   ],
   photos: {
     items: [
-      { src: '/case/bpla-1-photo.webp', alt: 'Робочий стіл майстерні: рама з моторами та паяльна станція', caption: 'Збірка рами та монтаж моторів' },
-      { src: '/case/bpla-2-photo.webp', alt: 'Пайка сигнальних проводів безколекторного двигуна БпЛА', caption: 'Пайка проводів двигуна' },
-      { src: '/case/bpla-3-photo.webp', alt: 'Фінальна збірка багатороторного безпілотника перед випробуванням', caption: 'Фінальна збірка перед тестом' },
-      { src: '/case/bpla-4-photo.webp', alt: 'Перевірка акумулятора на зарядній станції поруч зі стелажем комплектуючих', caption: 'Перевірка акумулятора' },
+      { src: photo1, alt: 'Робочий стіл майстерні: рама з моторами та паяльна станція', caption: 'Збірка рами та монтаж моторів' },
+      { src: photo2, alt: 'Пайка сигнальних проводів безколекторного двигуна БпЛА', caption: 'Пайка проводів двигуна' },
+      { src: photo3, alt: 'Фінальна збірка багатороторного безпілотника перед випробуванням', caption: 'Фінальна збірка перед тестом' },
+      { src: photo4, alt: 'Перевірка акумулятора на зарядній станції поруч зі стелажем комплектуючих', caption: 'Перевірка акумулятора' },
     ],
     note: 'Реальні фото майстерні заявника, а не ілюстрація з фотостоку.',
   },

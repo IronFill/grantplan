@@ -1,4 +1,8 @@
 import type { CasePage } from './types';
+import photo1 from '../../assets/case/salon-illus-1.webp';
+import photo2 from '../../assets/case/salon-illus-2.webp';
+import photo3 from '../../assets/case/salon-illus-3.webp';
+import photo4 from '../../assets/case/salon-illus-4.webp';
 
 export const salonKrasy: CasePage = {
   slug: 'case-salon-krasy',
@@ -28,10 +32,10 @@ export const salonKrasy: CasePage = {
   ],
   photos: {
     items: [
-      { src: '/case/salon-illus-1.webp', alt: 'Ілюстративне фото: інтер’єр перукарського залу', caption: 'Ілюстративне фото' },
-      { src: '/case/salon-illus-2.webp', alt: 'Ілюстративне фото: манікюрна процедура', caption: 'Ілюстративне фото' },
-      { src: '/case/salon-illus-3.webp', alt: 'Ілюстративне фото: косметологічна процедура', caption: 'Ілюстративне фото' },
-      { src: '/case/salon-illus-4.webp', alt: 'Ілюстративне фото: стрижка у перукарському залі', caption: 'Ілюстративне фото' },
+      { src: photo1, alt: 'Ілюстративне фото: інтер’єр перукарського залу', caption: 'Ілюстративне фото' },
+      { src: photo2, alt: 'Ілюстративне фото: манікюрна процедура', caption: 'Ілюстративне фото' },
+      { src: photo3, alt: 'Ілюстративне фото: косметологічна процедура', caption: 'Ілюстративне фото' },
+      { src: photo4, alt: 'Ілюстративне фото: стрижка у перукарському залі', caption: 'Ілюстративне фото' },
     ],
     note: 'Ілюстративні фото — не приміщення заявника.',
   },

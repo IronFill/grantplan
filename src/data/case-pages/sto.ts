@@ -1,4 +1,7 @@
 import type { CasePage } from './types';
+import photo1 from '../../assets/case/sto-1-photo.webp';
+import photo2 from '../../assets/case/sto-2-photo.webp';
+import photo3 from '../../assets/case/sto-3-photo.webp';
 import { sum, uah } from './format';
 
 const missing = [
@@ -38,9 +41,9 @@ export const sto: CasePage = {
   ],
   photos: {
     items: [
-      { src: '/case/sto-1-photo.webp', alt: 'В’їзд на територію гаража станції техобслуговування, м. Харків', caption: 'В’їзд на територію' },
-      { src: '/case/sto-3-photo.webp', alt: 'Приміщення гаража 120 м² до ремонту, стан на момент аудиту', caption: 'Приміщення до ремонту' },
-      { src: '/case/sto-2-photo.webp', alt: 'Один із робочих постів гаража під час кузовних робіт', caption: 'Один із постів у роботі' },
+      { src: photo1, alt: 'В’їзд на територію гаража станції техобслуговування, м. Харків', caption: 'В’їзд на територію' },
+      { src: photo3, alt: 'Приміщення гаража 120 м² до ремонту, стан на момент аудиту', caption: 'Приміщення до ремонту' },
+      { src: photo2, alt: 'Один із робочих постів гаража під час кузовних робіт', caption: 'Один із постів у роботі' },
     ],
     portrait: true,
     note: 'Реальні фото приміщення заявника, а не ілюстрація з фотостоку.',
