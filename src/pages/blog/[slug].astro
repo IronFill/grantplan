@@ -11,6 +11,7 @@ import ArticleAside from '../../components/ArticleAside.astro';
 import PracticalGuides from '../../components/PracticalGuides.astro';
 import { blogPosts } from '../../data/blog';
 import { site } from '../../data/site';
+import { ogCardPath } from '../../lib/og-path.js';
 import Badge from '../../components/ui/Badge.astro';
 import TextLink from '../../components/ui/TextLink.astro';
 import ArrowLink from '../../components/ui/ArrowLink.astro';
@@ -32,7 +33,7 @@ const schema = {
   description: p.metaDescription,
   datePublished: p.date,
   dateModified: p.updatedDate ?? p.date,
-  image: new URL('/og-default.png', site.url).href,
+  image: new URL(ogCardPath(`/blog/${p.slug}`), site.url).href,
   author: { '@type': 'Organization', name: 'ГрантПлан' },
   publisher: {
     '@type': 'Organization',

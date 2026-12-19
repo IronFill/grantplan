@@ -13,6 +13,7 @@ import Icon from '../components/Icon.astro';
 import { getProgramStatus } from '../data/program';
 import GrantTabs from '../components/GrantTabs.astro';
 import { site } from '../data/site';
+import { ogCardPath } from '../lib/og-path.js';
 import SectionHeader from '../components/ui/SectionHeader.astro';
 import Section from '../components/ui/Section.astro';
 import Badge from '../components/ui/Badge.astro';
@@ -244,7 +245,7 @@ const schema = {
   headline: 'Умови програми «Власна справа» у 2026 році — офіційні джерела',
   datePublished: '2026-07-26',
   dateModified: '2026-11-29',
-  image: new URL('/og-default.png', site.url).href,
+  image: new URL(ogCardPath('/umovy-prohramy'), site.url).href,
   author: { '@type': 'Organization', name: 'ГрантПлан' },
   publisher: {
     '@type': 'Organization',

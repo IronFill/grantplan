@@ -128,7 +128,56 @@ try {
   assert.equal(run(valid).status, 1, 'sitemap index pointing to a missing file must fail');
   assert.match(run(valid).stderr, /referenced file is missing/);
   fs.rmSync(path.join(dir, 'sitemap-index.xml'));
-  console.log(`SEO guard: text helpers, valid fixture, ${cases.length} page regressions, ${dateCases.length} sitemap date regressions and robots/sitemap regressions passed.`);
+
+  // Images for social networks: every page open to search has its own card of a fixed format.
+  // The checker reads only the PNG header and the file size, so a header is enough here.
+  const pngStub = (width, height, bytes = 64) => {
+    const file = Buffer.alloc(bytes);
+    file.write('\x89PNG\r\n\x1a\n', 0, 'latin1');
+    file.writeUInt32BE(13, 8);
+    file.write('IHDR', 12, 'latin1');
+    file.writeUInt32BE(width, 16);
+    file.writeUInt32BE(height, 20);
+    return file;
+  };
+  const cardUrl = 'https://grantplan.com.ua/og/index.png';
+  const carded = valid.replace('<meta property="og:image" content="https://example.com/image.png">', `<meta property="og:image" content="${cardUrl}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="${cardUrl}">`);
+  assert.notEqual(carded, valid, 'the fixture must carry the card');
+  const cardFile = path.join(dir, 'og', 'index.png');
+  fs.mkdirSync(path.dirname(cardFile));
+  const withCard = (file, html = carded) => {
+    if (file) fs.writeFileSync(cardFile, file);
+    else fs.rmSync(cardFile, { force: true });
+    return run(html);
+  };
+  assert.equal(withCard(pngStub(1200, 630)).status, 0, 'a page with its own 1200×630 card must pass');
+  assert.equal(withCard(pngStub(1200, 630, 300 * 1024)).status, 0, 'a card of exactly 300 KB must pass');
+  const imageCases = [
+    ['card file missing', withCard(null), /missing Open Graph image asset/],
+    ['card of another size', withCard(pngStub(800, 418)), /social card \/og\/index\.png is 800×418; expected 1200×630/],
+    ['card that is not a PNG', withCard(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>')), /social card \/og\/index\.png is not a PNG file/],
+    ['card heavier than the limit', withCard(pngStub(1200, 630, 300 * 1024 + 1)), /is 301 KB; the limit is 300 KB/],
+    ['card without a declared size', withCard(pngStub(1200, 630), carded.replace(/<meta property="og:image:(?:width|height)"[^>]*>/g, '')), /needs og:image:width and og:image:height/],
+    ['declared size differs from the file', withCard(pngStub(1200, 630), carded.replace('content="1200"', 'content="1000"')), /say 1000×630 but \/og\/index\.png is 1200×630/],
+    ['twitter:image differs from og:image', withCard(pngStub(1200, 630), carded.replace(`<meta name="twitter:image" content="${cardUrl}">`, '<meta name="twitter:image" content="https://example.com/other.png">')), /twitter:image differs from og:image/],
+    ['article image file missing', run(valid.replace('{"name":"Example"}', '{"@type":"Article","image":"https://grantplan.com.ua/og/nowhere.png"}')), /Article image points to a missing file/],
+  ];
+  // Two pages open to search must not share one picture; a hidden page may borrow it.
+  fs.writeFileSync(cardFile, pngStub(1200, 630));
+  const secondFile = path.join(dir, 'second', 'index.html');
+  fs.mkdirSync(path.dirname(secondFile));
+  const second = carded.replace('<title>Example</title>', '<title>Second</title>').replace('A real description that is long enough for search results', 'Another real description that is long enough for search results').replace('href="https://grantplan.com.ua/"', 'href="https://grantplan.com.ua/second/"');
+  const bothInSitemap = '<urlset><url><loc>https://grantplan.com.ua/</loc></url><url><loc>https://grantplan.com.ua/second/</loc></url></urlset>';
+  fs.writeFileSync(secondFile, second);
+  imageCases.push(['two pages share one image', run(carded, bothInSitemap), /second\/index\.html: og:image is also used by index\.html; every page open to search needs its own image/]);
+  fs.writeFileSync(secondFile, second.replace('</head>', '<meta name="robots" content="noindex"></head>'));
+  assert.equal(run(carded).status, 0, 'a page hidden from search may show the card of another page');
+  fs.rmSync(path.dirname(secondFile), { recursive: true });
+  for (const [name, result, message] of imageCases) {
+    assert.equal(result.status, 1, `${name} must fail`);
+    assert.match(result.stderr, message, name);
+  }
+  console.log(`SEO guard: text helpers, valid fixture, ${cases.length} page regressions, ${dateCases.length} sitemap date regressions, ${imageCases.length} social image regressions and robots/sitemap regressions passed.`);
 } finally {
   // Remove only the exact directory created by mkdtemp above.
   assert.equal(path.dirname(path.resolve(dir)), path.resolve(tempRoot));

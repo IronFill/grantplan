@@ -12,6 +12,7 @@ import RiskAccordion from '../components/RiskAccordion.astro';
 import Icon from '../components/Icon.astro';
 import { rejections } from '../data/rejections';
 import { site } from '../data/site';
+import { ogCardPath } from '../lib/og-path.js';
 import Section from '../components/ui/Section.astro';
 import Badge from '../components/ui/Badge.astro';
 
@@ -19,7 +20,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: '10 причин, за якими відмовляють у гранті «Власна справа»',
-  image: new URL('/og-default.png', site.url).href,
+  image: new URL(ogCardPath('/prychyny-vidmov'), site.url).href,
   author: { '@type': 'Organization', name: 'ГрантПлан' },
   publisher: {
     '@type': 'Organization',

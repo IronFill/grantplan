@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TITLE_MAX, DESCRIPTION_MAX, DESCRIPTION_MIN, declaredModifiedDate } from '../src/lib/seo.js';
+import { OG_CARD_WIDTH, OG_CARD_HEIGHT, isOgCardPath } from '../src/lib/og-path.js';
 
 const dist = process.argv[2] || fileURLToPath(new URL('../dist/', import.meta.url));
 const origin = 'https://grantplan.com.ua';
@@ -12,6 +13,10 @@ const descriptionsSeen = new Map();
 const routes = new Map();
 const sitemapUrls = new Set();
 const lastmods = new Map();
+const socialImages = new Map();
+// Messengers drop the preview of a heavy image. The strictest limit commonly reported
+// is about 300 KB (WhatsApp), so every image the site serves for previews stays under it.
+const SOCIAL_IMAGE_MAX_KB = 300;
 // Pages hidden from search are not shown in results, so only a sanity cap applies to them.
 const HIDDEN_TITLE_MAX = 120;
 const HIDDEN_DESCRIPTION_MAX = 320;
@@ -25,6 +30,14 @@ function* files(dir) {
     if (entry.isDirectory()) yield* files(full);
     else yield full;
   }
+}
+/** Pixel size written in a PNG header, or null when the file is not a PNG. */
+function pngSize(file) {
+  const head = Buffer.alloc(24);
+  const fd = fs.openSync(file, 'r');
+  try { fs.readSync(fd, head, 0, 24, 0); } finally { fs.closeSync(fd); }
+  if (head.toString('latin1', 0, 8) !== '\x89PNG\r\n\x1a\n' || head.toString('latin1', 12, 16) !== 'IHDR') return null;
+  return { width: head.readUInt32BE(16), height: head.readUInt32BE(20) };
 }
 if (!fs.existsSync(dist)) throw new Error('Missing build directory; run npm run build first.');
 for (const file of files(dist)) {
@@ -95,14 +108,41 @@ for (const file of files(dist)) {
           else if (missingAsset(value)) fail(`ProfessionalService ${key} points to a missing file`);
         }
       }
+      if (item?.['@type'] === 'Article' && item.image !== undefined && (typeof item.image !== 'string' || missingAsset(item.image))) fail('Article image points to a missing file');
       if (item?.['@type'] !== 'BreadcrumbList') continue;
       const list = item.itemListElement;
       if (!Array.isArray(list) || list.length < 2 || list.some(entry => !entry?.name || !entry?.item)) fail('BreadcrumbList needs at least two items with name and item');
     }
   }
+  const metaContent = (key, value) => metas.find(a => a[key] === value)?.content;
+  const declaredSize = [metaContent('property', 'og:image:width'), metaContent('property', 'og:image:height')];
   for (const meta of metas.filter(a => a.property === 'og:image')) {
-    try { new URL(meta.content); } catch { fail('invalid Open Graph image URL'); continue; }
-    if (missingAsset(meta.content)) fail('missing Open Graph image asset');
+    let url;
+    try { url = new URL(meta.content); } catch { fail('invalid Open Graph image URL'); continue; }
+    if (missingAsset(meta.content)) { fail('missing Open Graph image asset'); continue; }
+    if (url.origin !== origin) continue;
+    const imageFile = path.join(dist, decodeURIComponent(url.pathname));
+    const kilobytes = Math.ceil(fs.statSync(imageFile).size / 1024);
+    if (kilobytes > SOCIAL_IMAGE_MAX_KB) fail(`social image ${url.pathname} is ${kilobytes} KB; the limit is ${SOCIAL_IMAGE_MAX_KB} KB, messengers skip heavier previews`);
+    const size = pngSize(imageFile);
+    // A card drawn by the build (integrations/og-images.mjs) has one fixed format.
+    if (isOgCardPath(url.pathname)) {
+      if (!size) fail(`social card ${url.pathname} is not a PNG file`);
+      else if (size.width !== OG_CARD_WIDTH || size.height !== OG_CARD_HEIGHT) fail(`social card ${url.pathname} is ${size.width}×${size.height}; expected ${OG_CARD_WIDTH}×${OG_CARD_HEIGHT}`);
+      if (!declaredSize[0] || !declaredSize[1]) fail('a social card needs og:image:width and og:image:height');
+    }
+    // A declared size that differs from the file makes networks crop or stretch the preview.
+    if (size && (declaredSize[0] || declaredSize[1]) && (declaredSize[0] !== String(size.width) || declaredSize[1] !== String(size.height))) {
+      fail(`og:image:width/height say ${declaredSize[0] ?? '?'}×${declaredSize[1] ?? '?'} but ${url.pathname} is ${size.width}×${size.height}`);
+    }
+  }
+  const socialImage = metaContent('property', 'og:image');
+  const twitterImage = metaContent('name', 'twitter:image');
+  if (twitterImage !== undefined && twitterImage !== socialImage) fail('twitter:image differs from og:image');
+  // One shared picture makes every link to the site look the same in a feed or a chat.
+  if (!noindex && socialImage) {
+    if (socialImages.has(socialImage)) fail(`og:image is also used by ${socialImages.get(socialImage)}; every page open to search needs its own image`);
+    else socialImages.set(socialImage, relative);
   }
 }
 for (const [route, page] of routes) {
@@ -163,4 +203,4 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`SEO checks passed: ${routes.size} HTML pages, ${sitemapUrls.size} sitemap URLs (${lastmods.size} with a date), metadata and fragment targets.`);
+console.log(`SEO checks passed: ${routes.size} HTML pages, ${sitemapUrls.size} sitemap URLs (${lastmods.size} with a date), ${socialImages.size} social images, metadata and fragment targets.`);

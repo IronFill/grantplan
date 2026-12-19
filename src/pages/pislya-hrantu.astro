@@ -12,6 +12,7 @@ import LeadForm from '../components/LeadForm.astro';
 import ArticleAside from '../components/ArticleAside.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
+import { ogCardPath } from '../lib/og-path.js';
 import SectionHeader from '../components/ui/SectionHeader.astro';
 import Section from '../components/ui/Section.astro';
 import IconTile from '../components/ui/IconTile.astro';
@@ -73,7 +74,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'Що буде після отримання гранту «Власна справа»',
-  image: new URL('/og-default.png', site.url).href,
+  image: new URL(ogCardPath('/pislya-hrantu'), site.url).href,
   author: { '@type': 'Organization', name: 'ГрантПлан' },
   publisher: {
     '@type': 'Organization',
