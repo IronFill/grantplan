@@ -1,5 +1,8 @@
 ---
 import Icon from './Icon.astro';
+import SectionHeader from './ui/SectionHeader.astro';
+import Section from './ui/Section.astro';
+import TextLink from './ui/TextLink.astro';
 
 // Модель постанови КМУ № 616, чинна з 1 вересня 2026: два напрями плюс
 // надбавки, що підсумовуються, — замість окремих лімітів за категоріями.
@@ -15,35 +18,31 @@ const rows = [
   { label: 'Повторний грант', sum: 'один раз', kh: 'після виконання умов попереднього' },
 ];
 ---
-<section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">
-  <div class="container-site">
-    <div class="reveal max-w-2xl">
-      <h2>Скільки можна отримати у 2026 році</h2>
-    </div>
+<Section border="top" tone="soft">
+  <SectionHeader title="Скільки можна отримати у 2026 році" />
 
-    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {rows.map((r) => (
-        <div class="reveal rounded-card bg-surface border border-border p-5 flex flex-col">
-          <div class="flex items-center gap-2.5">
-            <Icon name="wallet" size={20} class="text-ink" />
-            <span class="font-medium">{r.label}</span>
-          </div>
-          <div class="mt-3 font-display font-semibold text-xl text-ink">{r.sum}</div>
-          {r.kh && <div class="mt-1 text-sm text-success">{r.kh}</div>}
+  <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {rows.map((r) => (
+      <div class="reveal rounded-card bg-surface border border-border p-5 flex flex-col">
+        <div class="flex items-center gap-2.5">
+          <Icon name="wallet" size={20} class="text-ink" />
+          <span class="font-medium">{r.label}</span>
         </div>
-      ))}
-    </div>
-
-    <p class="reveal mt-6 text-sm text-muted max-w-3xl">
-      Умови за постановою КМУ від 15 травня 2026 р. № 616, чинною з 1 вересня 2026 року. Надбавки підсумовуються, але сума не може перевищити стелю напряму. Перевіряємо чинну на дату подання редакцію порядку перед кожною заявкою.
-      <a href="/umovy-prohramy/" class="text-accent underline underline-offset-2 decoration-accent/40 hover:decoration-accent">Повні умови з посиланнями на офіційні джерела →</a>
-    </p>
-
-    <div class="reveal mt-8 rounded-card bg-surface border border-border p-6 md:p-7 max-w-3xl">
-      <h3 class="font-display font-semibold text-lg">Допомагаємо із суміжними програмами</h3>
-      <p class="mt-2 text-muted text-base">
-        Якщо ваш проєкт переріс «Власну справу» — підкажемо правильні «двері»: гранти для переробних підприємств (до 8 млн ₴ на обладнання, серед напрямів — і виробництво БпЛА), Український ветеранський фонд «Варто», напрями для садів і теплиць. На аудиті орієнтуємо, під яку програму ваша ідея підходить найкраще.
-      </p>
-    </div>
+        <div class="mt-3 font-display font-semibold text-xl text-ink">{r.sum}</div>
+        {r.kh && <div class="mt-1 text-sm text-success">{r.kh}</div>}
+      </div>
+    ))}
   </div>
-</section>
+
+  <p class="reveal mt-6 text-sm text-muted max-w-3xl">
+    Умови за постановою КМУ від 15 травня 2026 р. № 616, чинною з 1 вересня 2026 року. Надбавки підсумовуються, але сума не може перевищити стелю напряму. Перевіряємо чинну на дату подання редакцію порядку перед кожною заявкою.
+    <TextLink href="/umovy-prohramy/" variant="inline">Повні умови з посиланнями на офіційні джерела →</TextLink>
+  </p>
+
+  <div class="reveal mt-8 rounded-card bg-surface border border-border p-6 md:p-7 max-w-3xl">
+    <h3 class="font-display font-semibold text-lg">Допомагаємо із суміжними програмами</h3>
+    <p class="mt-2 text-muted text-base">
+      Якщо ваш проєкт переріс «Власну справу» — підкажемо правильні «двері»: гранти для переробних підприємств (до 8 млн ₴ на обладнання, серед напрямів — і виробництво БпЛА), Український ветеранський фонд «Варто», напрями для садів і теплиць. На аудиті орієнтуємо, під яку програму ваша ідея підходить найкраще.
+    </p>
+  </div>
+</Section>

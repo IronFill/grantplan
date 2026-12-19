@@ -1,0 +1,32 @@
+---
+// Бейдж: коротка мітка-пігулка.
+//   label (типово): нейтральна мітка над заголовком сторінки чи блоку, з іконкою.
+//     <Badge icon="landmark">Довідка за офіційними джерелами</Badge>
+//   tag: компактна позначка в рядку метаданих (тип програми, рубрика, статус).
+//     <Badge variant="tag" tone="success">Приймають заявки</Badge>
+// Колір несе лише позитивний статус (tone="success"), решта нейтральні.
+import type { HTMLAttributes } from 'astro/types';
+import Icon from '../Icon.astro';
+import { tagClass } from '../../lib/badge.js';
+
+interface Props extends Omit<HTMLAttributes<'span'>, 'class'> {
+  variant?: 'label' | 'tag';
+  /** Для tag: neutral (типово), success для позитивного статусу, muted для другорядного. */
+  tone?: 'neutral' | 'success' | 'muted';
+  /** Для tag: sm бере розмір тексту з рядка, md задає 14 px сама. */
+  size?: 'sm' | 'md';
+  /** Для label: іконка перед текстом. */
+  icon?: string;
+  /** Для label: success лише коли іконка означає позитивний факт («грант отримано»). */
+  iconTone?: 'ink' | 'success';
+}
+const { variant = 'label', tone = 'neutral', size = 'sm', icon, iconTone = 'ink', ...rest } = Astro.props;
+// Атрибут-прапорець без значення (data-status-badge) має лишитись без значення,
+// а не стати data-status-badge="true".
+const attrs = Object.fromEntries(Object.entries(rest).map(([k, v]) => [k, v === true ? '' : v]));
+const cls =
+  variant === 'tag'
+    ? tagClass(tone, size)
+    : 'inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted';
+---
+<span class={cls} {...attrs}>{icon && <Icon name={icon} size={14} class={iconTone === 'success' ? 'text-success' : 'text-ink'} />}<slot /></span>

@@ -1,0 +1,6 @@
+---
+// Підпис над полем форми. optional: сіра примітка після підпису, наприклад «(необов’язково)».
+interface Props { for: string; optional?: string }
+const { for: fieldId, optional } = Astro.props;
+---
+<label for={fieldId} class="block text-sm font-medium mb-1.5"><slot />{optional && ' '}{optional && <span class="text-muted font-normal">{optional}</span>}</label>

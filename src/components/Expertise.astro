@@ -1,5 +1,8 @@
 ---
 import Icon from './Icon.astro';
+import SectionHeader from './ui/SectionHeader.astro';
+import Section from './ui/Section.astro';
+import IconTile from './ui/IconTile.astro';
 
 // Дві «колони» експертизи. Текст навмисно предметний — демонструє
 // знання специфіки програми, а не загальні обіцянки.
@@ -55,47 +58,42 @@ const finance = {
 
 const cols = [legal, finance];
 ---
-<section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">
-  <div class="container-site">
-    <div class="reveal max-w-3xl">
-      <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Експертиза, а не шаблон</span>
-      <h2 class="mt-2">Що насправді вирішує долю заявки</h2>
-      <p class="mt-4 text-muted text-lg">
-        Вашу заявку читають з двох різних боків: юридичного — чи відповідаєте ви умовам програми, і фінансового — чи витримають перевірку ваші цифри. Ось на чому тримається кожен наш план.
-      </p>
-    </div>
-
-    <div class="mt-10 grid lg:grid-cols-2 gap-6 lg:gap-8">
-      {cols.map((c) => (
-        <div class="reveal rounded-card-lg bg-surface border border-border overflow-hidden">
-          <div class="flex items-center gap-3 border-l-2 border-border-strong bg-raised/60 px-6 py-5">
-            <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-raised text-ink shrink-0">
-              <Icon name={c.icon} size={22} />
-            </span>
-            <span class="font-display font-semibold text-lg">{c.tag}</span>
-          </div>
-          <div class="p-6 md:p-7">
-            <p class="text-muted leading-relaxed">{c.lead}</p>
-            <ul class="mt-6 divide-y divide-border/70">
-              {c.points.map((p) => (
-                <li class="py-4 first:pt-0 last:pb-0">
-                  <div class="flex items-start gap-3">
-                    <Icon name="check-circle" size={18} class="text-success shrink-0 mt-1" />
-                    <div>
-                      <div class="font-medium">{p.t}</div>
-                      <p class="mt-1 text-base text-muted leading-relaxed">{p.d}</p>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      ))}
-    </div>
-
-    <p class="reveal mt-8 text-base text-muted max-w-3xl">
-      Саме тому над планом працюють двоє: юрист відповідає за відповідність вимогам і захист, фінансистка — за цифри, що витримують перевірку банку. Двоє профільних фахівців замість одного «універсала», який знає все потроху.
+<Section border="top" tone="soft">
+  <div class="reveal max-w-3xl">
+    <SectionHeader eyebrow="Експертиза, а не шаблон" title="Що насправді вирішує долю заявки" width="none" />
+    <p class="mt-4 text-muted text-lg">
+      Вашу заявку читають з двох різних боків: юридичного — чи відповідаєте ви умовам програми, і фінансового — чи витримають перевірку ваші цифри. Ось на чому тримається кожен наш план.
     </p>
   </div>
-</section>
+
+  <div class="mt-10 grid lg:grid-cols-2 gap-6 lg:gap-8">
+    {cols.map((c) => (
+      <div class="reveal rounded-card-lg bg-surface border border-border overflow-hidden">
+        <div class="flex items-center gap-3 border-l-2 border-border-strong bg-raised/60 px-6 py-5">
+          <IconTile icon={c.icon} class="shrink-0" />
+          <span class="font-display font-semibold text-lg">{c.tag}</span>
+        </div>
+        <div class="p-6 md:p-7">
+          <p class="text-muted leading-relaxed">{c.lead}</p>
+          <ul class="mt-6 divide-y divide-border/70">
+            {c.points.map((p) => (
+              <li class="py-4 first:pt-0 last:pb-0">
+                <div class="flex items-start gap-3">
+                  <Icon name="check-circle" size={18} class="text-success shrink-0 mt-1" />
+                  <div>
+                    <div class="font-medium">{p.t}</div>
+                    <p class="mt-1 text-base text-muted leading-relaxed">{p.d}</p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <p class="reveal mt-8 text-base text-muted max-w-3xl">
+    Саме тому над планом працюють двоє: юрист відповідає за відповідність вимогам і захист, фінансистка — за цифри, що витримують перевірку банку. Двоє профільних фахівців замість одного «універсала», який знає все потроху.
+  </p>
+</Section>

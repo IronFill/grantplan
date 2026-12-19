@@ -1,0 +1,31 @@
+---
+// Шапка внутрішньої сторінки: хлібні крихти, бейдж, заголовок, лід.
+// width="wide": шапка на ширину сайту, заголовок і лід не ширші за 48rem,
+// додатковий вміст (основний слот) може займати всю ширину.
+// width="text": уся шапка стоїть у текстовій колонці, як на сторінках-довідниках.
+// Лід передається рядком або слотом lead, якщо в ньому є розмітка.
+// Усе, що йде після ліда (навігація, примітка), кладеться в основний слот.
+import Breadcrumbs from '../Breadcrumbs.astro';
+import Badge from './Badge.astro';
+interface Crumb { label: string; href: string }
+interface Props {
+  title: string;
+  lead?: string;
+  crumbs?: Crumb[];
+  badge?: string;
+  badgeIcon?: string;
+  width?: 'wide' | 'text';
+}
+const { title, lead, crumbs = [], badge, badgeIcon, width = 'wide' } = Astro.props;
+const wide = width === 'wide';
+const hasLead = Boolean(lead) || Astro.slots.has('lead');
+---
+<section class="pt-28 md:pt-36 pb-8 md:pb-14 border-b border-border/70">
+  <div class:list={['container-site', !wide && 'container-text']}>
+    <Breadcrumbs crumbs={crumbs} />
+    {badge && <Badge icon={badgeIcon}>{badge}</Badge>}
+    <h1 class:list={[badge && 'mt-4', wide && 'max-w-3xl']}>{title}</h1>
+    {hasLead && <p class:list={['mt-5 text-muted text-lg leading-relaxed', wide && 'max-w-3xl']}><slot name="lead">{lead}</slot></p>}
+    <slot />
+  </div>
+</section>

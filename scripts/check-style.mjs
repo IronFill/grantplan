@@ -15,6 +15,9 @@
 //     лише розміри заголовка картки (text-xl і менші).
 //  5. Правила в global.css стоять у шарах (@layer). Поза шарами лише те, що має
 //     перемагати утиліти навмисно: темна тема, prefers-reduced-motion і [data-hidden].
+//  6. Повторювані елементи беруться з src/components/ui/: блок сторінки, бейдж, плашка
+//     з іконкою, посилання в тексті, підпис поля, прапорець. Якщо в розмітці стоїть той
+//     самий рядок класів, що вже є в компоненті, перевірка назве компонент.
 //
 // Запуск: node scripts/check-style.mjs   (входить у npm run verify і CI)
 
@@ -97,6 +100,37 @@ function* templateTags(src) {
   }
 }
 
+// 6: рядки класів, які вже мають компонент у src/components/ui/
+const UI_DIR = path.join(SRC, 'components', 'ui') + path.sep;
+const classSet = (tagText) => {
+  const m = /\sclass="([^"]*)"/.exec(tagText);
+  return new Set(m ? m[1].split(/\s+/).filter(Boolean) : []);
+};
+const all = (set, ...names) => names.every((n) => set.has(n));
+const SECTION_OWN = ['py-8', 'md:py-14', 'border-t', 'border-b', 'border-border/70', 'bg-surface/30', 'scroll-mt-20'];
+const UI_RULES = [
+  ['Section', (tag, set) => tag.name === 'section' && all(set, 'py-8', 'md:py-14') && [...set].every((c) => SECTION_OWN.includes(c))],
+  ['Eyebrow', (_tag, set) => set.size === 6 && all(set, 'text-ink', 'font-display', 'font-semibold', 'text-sm', 'uppercase', 'tracking-wide')],
+  ['Badge', (_tag, set) => all(set, 'inline-flex', 'items-center', 'rounded-full', 'border', 'border-border', 'bg-surface', 'px-3', 'py-1', 'text-xs', 'text-muted')],
+  ['Badge variant="tag"', (_tag, set) => all(set, 'inline-flex', 'items-center', 'rounded-full', 'font-medium', 'py-1') && (set.has('px-2.5') || set.has('px-3'))],
+  ['IconTile', (_tag, set, next) => next === 'Icon' && all(set, 'inline-grid', 'place-items-center') && (all(set, 'bg-raised', 'text-ink') || all(set, 'bg-success/10', 'text-success'))],
+  ['TextLink', (tag, set) => tag.name === 'a' && (all(set, 'text-accent', 'underline', 'underline-offset-4') || all(set, 'text-accent', 'underline', 'underline-offset-2', 'decoration-accent/40') || (set.size === 2 && all(set, 'text-accent', 'underline')))],
+  ['ArrowLink', (tag, set) => tag.name === 'a' && all(set, 'inline-flex', 'items-center', 'text-accent', 'transition-all') && (set.has('hover:gap-2') || set.has('hover:gap-3'))],
+  ['FieldLabel', (tag, set) => tag.name === 'label' && all(set, 'block', 'text-sm', 'font-medium', 'mb-1.5')],
+  ['Checkbox', (tag, set) => tag.name === 'input' && all(set, 'w-4', 'h-4', 'accent-accent')],
+];
+// Місця, де компонент поки не підходить. Кожне з причиною.
+const UI_RAW_OK = {
+  // три контейнери в одному блоці, а Section дає один
+  [path.join(SRC, 'pages', 'granty', '[slug].astro')]: ['Section'],
+  // плашка 40 px у меню має кут 8 px, IconTile того ж розміру дає 12 px
+  [path.join(SRC, 'components', 'SiteHeader.astro')]: ['IconTile'],
+  // позначка ролі з рамкою, якої немає в жодному тоні Badge
+  [path.join(SRC, 'components', 'Team.astro')]: ['Badge variant="tag"'],
+  // стрілка 14 px, ArrowLink дає 15 px
+  [path.join(SRC, 'pages', 'prychyny-vidmov.astro')]: ['ArrowLink'],
+};
+
 const problems = [];
 const report = (file, line, message) => problems.push(`${file}:${line}  ${message}`);
 const has = (pattern, text) => {
@@ -115,9 +149,23 @@ for (const file of sources) {
   }
 
   if (!file.endsWith('.astro')) continue;
-  for (const tag of templateTags(src)) {
+  const tags = [...templateTags(src)];
+  const inUi = file.startsWith(UI_DIR);
+  for (const [index, tag] of tags.entries()) {
     if (tag.name === 'script' || tag.name === 'style') continue;
     const line = lineOf(src, tag.pos);
+
+    // 6: повторюваний елемент має брати вигляд із компонента
+    if (!inUi) {
+      const set = classSet(tag.text);
+      const after = tags[index + 1];
+      const next = after && !src.slice(tag.pos + tag.text.length, after.pos).trim() ? after.name : '';
+      for (const [component, matches] of UI_RULES) {
+        if (set.size && matches(tag, set, next) && !UI_RAW_OK[file]?.includes(component)) {
+          report(file, line, `<${tag.name}> повторює класи компонента: візьміть ${component} із src/components/ui/`);
+        }
+      }
+    }
 
     // 1: акцентний текст лише в посиланні
     if (tag.name !== 'a' && has(TEXT_ACCENT, tag.text) && !has(EXEMPT, tag.text)) {

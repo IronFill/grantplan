@@ -1,0 +1,12 @@
+---
+// Прапорець у формах і тесті. Атрибути (name, required, value, data-*) передаються як є.
+// dense: для дрібного підпису (text-xs), прапорець стоїть на пів кроку вище.
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends Omit<HTMLAttributes<'input'>, 'type' | 'class'> { dense?: boolean }
+const { dense = false, ...rest } = Astro.props;
+// Атрибут data-* без значення приходить як true: повертаємо йому порожнє значення.
+const attrs = Object.fromEntries(
+  Object.entries(rest).map(([k, v]) => [k, v === true && k.startsWith('data-') ? '' : v]),
+);
+---
+<input type="checkbox" class:list={[dense ? 'mt-0.5' : 'mt-1', 'w-4 h-4 accent-accent shrink-0']} {...attrs} />

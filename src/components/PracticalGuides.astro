@@ -1,5 +1,6 @@
 ---
 import { blogPosts } from '../data/blog';
+import TextLink from './ui/TextLink.astro';
 interface Props { excludeSlug?: string; title?: string; level?: 2 | 3 }
 const { excludeSlug, title = 'Ціна, підготовка та наступні кроки', level = 3 } = Astro.props;
 const selectedSlugs = ['biznes-plan-dlya-grantu-tsina', 'dokumenty-dlya-konsultatsii', 'vidmova-u-granti-povtorna-zayavka'];
@@ -14,6 +15,6 @@ const Heading = level === 2 ? 'h2' : 'h3';
         <li><a data-analytics="open_guide" data-analytics-location="practical_guides" data-analytics-guide={post.slug} href={`/blog/${post.slug}/`} class="block rounded-card border border-border bg-surface px-4 py-4 font-medium leading-snug hover:border-border-strong hover:text-accent transition-colors">{post.title}</a></li>
       ))}
     </ul>
-    <a href="/blog/" class="inline-block mt-3 py-2 text-accent underline underline-offset-4">Усі статті та поради</a>
+    <TextLink href="/blog/" class="inline-block mt-3 py-2">Усі статті та поради</TextLink>
   </nav>
 )}

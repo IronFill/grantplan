@@ -4,6 +4,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import LeadForm from '../../components/LeadForm.astro';
+import TextLink from '../../components/ui/TextLink.astro';
 ---
 <Layout
   title="Співбесіда на грант: очікування та реальність | ГрантПлан"
@@ -26,7 +27,7 @@ import LeadForm from '../../components/LeadForm.astro';
         </video>
       </div>
       <p class="mt-6 text-muted">Вигадана комедійна сцена, створена з ШІ. Схвалення в сюжеті не є гарантією отримання гранту. ГрантПлан допомагає підготувати бізнес-план, кошторис і аргументацію для співбесіди. Умови та сума залежать від програми; рішення ухвалює грантодавець.</p>
-      <p class="mt-5"><a class="text-accent underline" href="/spivbesida/">Типові питання комісії та підготовка</a> · <a class="text-accent underline" href="/poslugy/">Що входить у наші послуги</a></p>
+      <p class="mt-5"><TextLink href="/spivbesida/" variant="plain">Типові питання комісії та підготовка</TextLink> · <TextLink href="/poslugy/" variant="plain">Що входить у наші послуги</TextLink></p>
       <a class="btn btn-primary mt-6" href="#lead">Обговорити свою ідею</a>
       <p class="mt-6 font-semibold">Від ідеї до плану. Розвиваймо українське!</p>
     </div>

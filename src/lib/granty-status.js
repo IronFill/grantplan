@@ -1,10 +1,5 @@
 import { effectiveStatus, formatPeriod, kyivDate, STATUS } from './granty.js';
-
-const TONE = {
-  success: 'bg-success/10 text-success',
-  accent: 'bg-raised text-ink',
-  muted: 'border border-border text-muted',
-};
+import { tagClass } from './badge.js';
 
 /** Оновлення статичного списку і прямої картки з однієї логіки. */
 export function refreshGrantStatuses(root, today = kyivDate()) {
@@ -19,7 +14,7 @@ export function refreshGrantStatuses(root, today = kyivDate()) {
     const badge = card.querySelector('[data-status-badge]');
     if (badge) {
       badge.textContent = info.label;
-      badge.className = 'inline-flex items-center rounded-full px-2.5 py-1 font-medium ' + TONE[info.tone];
+      badge.className = tagClass(info.tone);
     }
     const period = card.querySelector('[data-grant-period]');
     if (period) period.textContent = formatPeriod(p, today) || '';
