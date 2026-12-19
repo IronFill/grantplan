@@ -13,6 +13,8 @@ import Faq from '../components/Faq.astro';
 import LeadForm from '../components/LeadForm.astro';
 import MobileCta from '../components/MobileCta.astro';
 import { faq } from '../data/faq';
+import { site } from '../data/site';
+import { tiers } from '../data/pricing';
 
 const FAQ_ON_HOME = 5;
 // FAQPage: лише ті питання, які справді показано на головній
@@ -26,7 +28,17 @@ const faqSchema = {
   })),
 };
 
-// Service з прайсом
+// Назва сайту: з цієї розмітки на головній пошуковик бере підпис над заголовком у видачі,
+// тому сторінкам з довгим заголовком не потрібен хвіст «| ГрантПлан».
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.brand,
+  url: new URL('/', site.url).href,
+  inLanguage: 'uk',
+};
+
+// Service з прайсом. Суми з єдиного джерела цін (data/pricing.ts).
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -35,12 +47,12 @@ const serviceSchema = {
   areaServed: { '@type': 'Country', name: 'Україна' },
   offers: [
     { '@type': 'Offer', name: 'Аудит ідеї', price: '0', priceCurrency: 'UAH' },
-    { '@type': 'Offer', name: 'Бізнес-план', priceCurrency: 'UAH', priceSpecification: { '@type': 'PriceSpecification', minPrice: '5000', maxPrice: '7000', priceCurrency: 'UAH' } },
-    { '@type': 'Offer', name: '«Під ключ»', priceCurrency: 'UAH', priceSpecification: { '@type': 'PriceSpecification', minPrice: '10000', maxPrice: '12000', priceCurrency: 'UAH' } },
+    { '@type': 'Offer', name: 'Бізнес-план', priceCurrency: 'UAH', priceSpecification: { '@type': 'PriceSpecification', minPrice: String(tiers.plan.min), maxPrice: String(tiers.plan.max), priceCurrency: 'UAH' } },
+    { '@type': 'Offer', name: '«Під ключ»', priceCurrency: 'UAH', priceSpecification: { '@type': 'PriceSpecification', minPrice: String(tiers.turnkey.min), maxPrice: String(tiers.turnkey.max), priceCurrency: 'UAH' } },
   ],
 };
 ---
-<Layout schema={[faqSchema, serviceSchema]}>
+<Layout schema={[siteSchema, faqSchema, serviceSchema]}>
   <SiteHeader slot="header" />
 
   {/* Вісім блоків: що пропонуємо, скільки дає програма, докази (кейси),

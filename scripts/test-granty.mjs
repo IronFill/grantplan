@@ -8,6 +8,8 @@ import {
 } from '../src/lib/granty.js';
 import { refreshGrantStatuses } from '../src/lib/granty-status.js';
 import { tagClass } from '../src/lib/badge.js';
+import { SHORT_TITLES, grantMetaTitle, grantMetaDescription } from '../src/lib/granty-seo.js';
+import { TITLE_MAX, DESCRIPTION_MAX, DESCRIPTION_MIN } from '../src/lib/seo.js';
 
 const raw = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../src/data/granty.json', import.meta.url)), 'utf8'));
 const programs = raw.programs;
@@ -151,6 +153,38 @@ const open = programs.filter((p) => ['open', 'rolling'].includes(effectiveStatus
 assert.ok(open.length >= 1, 'у каталозі немає жодної відкритої програми');
 for (const f of [{ who: 'fop' }, { who: 'llc' }, { cat: 'veteran' }, { cat: 'vpo' }, { cat: 'youth' }, { cat: 'women' }, { kind: 'loan' }]) {
   assert.ok(programs.filter((p) => matches(p, { ...f, showClosed: true }, TODAY)).length >= 1, `фільтр ${JSON.stringify(f)} нічого не повертає`);
+}
+
+// ---------- 7. Заголовок і опис для пошуку ----------
+// Межі: сторінка програми збирається з даних, тож вкластися в них має код, а не людина.
+const metaTitles = new Set();
+for (const p of programs) {
+  const title = grantMetaTitle(p);
+  const description = grantMetaDescription(p);
+  assert.ok(title.length <= TITLE_MAX, `${p.id}: заголовок для пошуку ${title.length} знаків, межа ${TITLE_MAX}`);
+  assert.ok(description.length <= DESCRIPTION_MAX && description.length >= DESCRIPTION_MIN,
+    `${p.id}: опис для пошуку ${description.length} знаків, межі ${DESCRIPTION_MIN}–${DESCRIPTION_MAX}`);
+  assert.ok(p.short.startsWith(description.replace(/…$/, '')), `${p.id}: опис для пошуку має бути початком опису програми`);
+  assert.ok(!metaTitles.has(title), `${p.id}: заголовок «${title}» повторює іншу програму`);
+  metaTitles.add(title);
+}
+// Короткі назви: кожна потрібна, належить наявній програмі й сама вкладається в межу.
+for (const [id, short] of Object.entries(SHORT_TITLES)) {
+  const p = programs.find((item) => item.id === id);
+  assert.ok(p, `SHORT_TITLES: програми ${id} в каталозі немає, запис застарів`);
+  assert.ok(p.title.length > TITLE_MAX, `SHORT_TITLES: назва програми ${id} вже вміщається в ${TITLE_MAX} знаків, запис зайвий`);
+  assert.ok(short.length <= TITLE_MAX, `SHORT_TITLES: коротка назва ${id} має ${short.length} знаків, межа ${TITLE_MAX}`);
+  assert.ok(grantMetaTitle(p).startsWith(short), `SHORT_TITLES: коротка назва ${id} не потрапила в заголовок`);
+}
+// Нова програма з довгою назвою збірку не зупиняє: назву обрізає clip().
+const longTitle = mk({ id: 'nova-prohrama', title: 'Нова програма підтримки малого й середнього бізнесу в прифронтових громадах' });
+assert.equal(grantMetaTitle(longTitle), 'Нова програма підтримки малого й середнього бізнесу…');
+assert.equal(grantMetaTitle(mk({ id: 'x', title: 'Гранти на теплиці' })), 'Гранти на теплиці | Гранти ГрантПлан');
+assert.equal(grantMetaTitle(mk({ id: 'x', title: 'я'.repeat(45) })), `${'я'.repeat(45)} | ГрантПлан`, 'довший хвіст не вміщається: лишається короткий');
+assert.equal(grantMetaTitle(mk({ id: 'x', title: 'я'.repeat(55) })), 'я'.repeat(55), 'не вміщається жоден хвіст: назва без бренду');
+const clipped = programs.filter((p) => p.title.length > TITLE_MAX && !SHORT_TITLES[p.id]);
+if (clipped.length) {
+  console.warn(`Увага: назву обрізано автоматично, допишіть коротку в src/lib/granty-seo.js: ${clipped.map((p) => p.id).join(', ')}`);
 }
 
 console.log(`OK: каталог грантів, ${programs.length} програм, платних полів у публічних даних немає`);

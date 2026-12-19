@@ -205,8 +205,9 @@ Netlify Function треба перенести у Vercel-формат: ство�
 ## 6. SEO та аналітика
 
 - **Meta/OG/Twitter** — у `Layout.astro`, OG-картинка `public/og-default.png` (джерело `scripts/og.svg`, перегенерувати: `node -e "require('sharp')('scripts/og.svg').png().toFile('public/og-default.png')"`).
-- **Schema.org** — `ProfessionalService` (усі сторінки), `FAQPage` + `Service` (головна).
-- **Sitemap** — генерується автоматично (`sitemap-index.xml`), `/privacy` виключено.
+- **Заголовок і опис** — `<title>` до 60 знаків, опис до 160: довші пошуковик обрізає. Межі й помічники в `src/lib/seo.js`, перевіряє `npm run check:seo`. Якщо заголовок із хвостом «| ГрантПлан» не вміщається, хвіст прибираємо, а формулювання лишаємо: назву сайту пошуковик бере з розмітки `WebSite` на головній. Сторінки каталогу грантів вкладаються самі (`src/lib/granty-seo.js`), короткі назви для найдовших програм лежать там само.
+- **Schema.org** — `ProfessionalService` з логотипом (усі сторінки), `WebSite` + `FAQPage` + `Service` (головна), `Article` (статті), `WebPage` і `CollectionPage` з датою (каталог грантів, перелік блогу).
+- **Sitemap** — генерується автоматично (`sitemap-index.xml`), закриті від пошуку сторінки виключено. `<lastmod>` отримують лише сторінки, які самі оголошують дату зміни в JSON-LD (`dateModified`): статті блогу, програми каталогу, умови програми. Дата береться зі сторінки під час збірки (`astro.config.mjs`), вручну її в sitemap не пишуть. Сторінкам без дати `lastmod` не ставимо: дата збірки була б неправдою.
 - **robots.txt** — `public/robots.txt`.
 - **Plausible** — підключено у `Layout.astro`, без cookies, працює завжди (згода не потрібна).
 

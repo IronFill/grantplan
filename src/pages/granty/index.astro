@@ -7,6 +7,7 @@ import MobileCta from '../../components/MobileCta.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import GrantCard from '../../components/GrantCard.astro';
 import { sortedGrants, grantCounts, grantsGeneratedAt, todayIso } from '../../data/granty';
+import { site } from '../../data/site';
 import { ENTITY_FILTER, CATEGORY_GROUPS, KIND, formatDate } from '../../lib/granty.js';
 import Section from '../../components/ui/Section.astro';
 import Badge from '../../components/ui/Badge.astro';
@@ -14,11 +15,21 @@ import Badge from '../../components/ui/Badge.astro';
 const today = todayIso();
 const programs = sortedGrants(today);
 const counts = grantCounts(today);
+
+// Перелік змінюється, коли оновили будь-яку програму: беремо найсвіжішу дату.
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Гранти й державна підтримка бізнесу',
+  url: new URL('/granty/', site.url).href,
+  dateModified: [grantsGeneratedAt, ...programs.map((p) => p.last_checked)].sort().at(-1),
+};
 ---
 <Layout
-  title="Гранти й державна підтримка бізнесу в Україні: каталог 2026 | ГрантПлан"
+  title="Гранти й державна підтримка бізнесу в Україні: каталог 2026"
   description="Каталог грантів, пільгових кредитів і компенсацій для бізнесу: фільтр за статусом, типом заявника й сумою. Кожну програму перевіряємо за першоджерелом."
   path="/granty"
+  schema={[pageSchema]}
 >
   <SiteHeader slot="header" />
 
