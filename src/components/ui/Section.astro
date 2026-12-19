@@ -1,0 +1,29 @@
+---
+// Блок сторінки: однакові вертикальні відступи, лінія-розділювач і тло.
+// Усередині одразу стоїть обгортка container-site; сітку чи вузьку колонку
+// додає containerClass.
+//   <Section id="pricing">…</Section>
+//   <Section border="top" tone="soft" containerClass="grid lg:grid-cols-2 gap-6">…</Section>
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'section'>, 'class'> {
+  /** Лінія зверху, коли блок іде після іншого блоку, або знизу. */
+  border?: 'top' | 'bottom' | 'none';
+  /** soft: трохи підняте тло, щоб сусідні блоки відрізнялись. */
+  tone?: 'plain' | 'soft';
+  /** Додаткові класи обгортки (сітка, container-text). */
+  containerClass?: string;
+}
+const { id, border = 'none', tone = 'plain', containerClass, ...rest } = Astro.props;
+// Блок з id є ціллю якірного посилання: відступ, щоб закріплена шапка не закривала заголовок.
+const cls = [
+  'py-8 md:py-14',
+  border === 'top' && 'border-t border-border/70',
+  border === 'bottom' && 'border-b border-border/70',
+  tone === 'soft' && 'bg-surface/30',
+  id && 'scroll-mt-20',
+];
+---
+<section id={id} class:list={cls} {...rest}>
+  <div class:list={['container-site', containerClass]}><slot /></div>
+</section>

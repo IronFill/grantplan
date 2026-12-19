@@ -6,10 +6,14 @@
 // безкоштовні поля. Платні поля (надбавки, витрати, порядок подання) сюди
 // потрапляти не повинні: репозиторій відкритий. Це перевіряє test-granty.mjs.
 
+/**
+ * Статус програми: підпис, тон позначки (ui/Badge) і порядок у каталозі.
+ * @type {Record<'open' | 'rolling' | 'expected' | 'unknown' | 'closed', { label: string, tone: import('./badge.js').TagTone, rank: number }>}
+ */
 export const STATUS = {
   open: { label: 'Приймають заявки', tone: 'success', rank: 0 },
   rolling: { label: 'Приймають постійно', tone: 'success', rank: 1 },
-  expected: { label: 'Очікується набір', tone: 'accent', rank: 2 },
+  expected: { label: 'Очікується набір', tone: 'neutral', rank: 2 },
   unknown: { label: 'Статус уточнюється', tone: 'muted', rank: 3 },
   closed: { label: 'Закрито', tone: 'muted', rank: 4 },
 };

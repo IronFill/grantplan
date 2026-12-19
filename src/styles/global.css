@@ -1,4 +1,6 @@
-@import 'tailwindcss';
+/* Tailwind шукає класи лише в src/. Без цього він читає весь репозиторій, і слово
+   в документації чи скрипті, схоже на утиліту, додає в CSS зайве правило. */
+@import 'tailwindcss' source('..');
 
 /* Шрифти: Manrope 600 (заголовки) + Inter 400/500/600 (текст), subset latin+cyrillic, swap.
    Inter 600 потрібен для напівжирного тексту (font-semibold, strong): без нього браузер

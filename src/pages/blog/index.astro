@@ -8,6 +8,8 @@ import LeadForm from '../../components/LeadForm.astro';
 import ChecklistCta from '../../components/ChecklistCta.astro';
 import Icon from '../../components/Icon.astro';
 import { sortedBlogPosts } from '../../data/blog';
+import Section from '../../components/ui/Section.astro';
+import Badge from '../../components/ui/Badge.astro';
 
 const posts = sortedBlogPosts();
 
@@ -25,9 +27,7 @@ const fmtDate = (iso: string) =>
   <section class="relative pt-28 md:pt-36 pb-8 md:pb-14 border-b border-border/70">
     <div class="container-site container-text">
       <Breadcrumbs />
-      <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
-        <Icon name="file-text" size={14} class="text-ink" /> Блог · новини та поради
-      </span>
+      <Badge icon="file-text">Блог · новини та поради</Badge>
       <h1 class="mt-4">Новини програми і практичні поради</h1>
       <p class="mt-5 text-muted text-lg">
         Стежимо за змінами в «Власній справі» та ділимося тим, що реально впливає на бали заявки — без води і без переказу того, що й так є на офіційних сайтах.
@@ -36,51 +36,43 @@ const fmtDate = (iso: string) =>
   </section>
 
   {/* Список постів */}
-  <section class="py-8 md:py-14">
-    <div class="container-site">
-      {/* Дві колонки: список постів заповнює ту саму ширину, що й решта
-           сайту, замість вузької стрічки по центру. */}
-      <div class="grid md:grid-cols-2 gap-4">
-        {posts.map((p) => (
-          <a href={`/blog/${p.slug}/`} class="reveal card-hover block rounded-card bg-surface border border-border p-6 md:p-7">
-            <div class="flex items-center gap-3 text-xs">
-              <span class={'inline-flex items-center rounded-full px-2.5 py-1 font-medium ' + (p.category === 'news' ? 'bg-raised text-ink' : 'bg-success/10 text-success')}>
-                {p.categoryLabel}
-              </span>
-              <span class="text-muted">{fmtDate(p.date)} · {p.readMin} хв читання</span>
-              {p.outdated && (
-                <span class="inline-flex items-center rounded-full border border-border px-2.5 py-1 font-medium text-muted">
-                  Застаріло
-                </span>
-              )}
-            </div>
-            <h2 class="mt-3 text-xl font-display font-semibold">{p.title}</h2>
-            <p class="mt-2 text-muted leading-relaxed">{p.excerpt}</p>
-            <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-ink">
-              Читати <Icon name="arrow-right" size={15} />
-            </span>
-          </a>
-        ))}
-      </div>
+  <Section>
+    {/* Дві колонки: список постів заповнює ту саму ширину, що й решта
+         сайту, замість вузької стрічки по центру. */}
+    <div class="grid md:grid-cols-2 gap-4">
+      {posts.map((p) => (
+        <a href={`/blog/${p.slug}/`} class="reveal card-hover block rounded-card bg-surface border border-border p-6 md:p-7">
+          <div class="flex items-center gap-3 text-xs">
+            <Badge variant="tag" tone={p.category === 'news' ? 'neutral' : 'success'}>{p.categoryLabel}</Badge>
+            <span class="text-muted">{fmtDate(p.date)} · {p.readMin} хв читання</span>
+            {p.outdated && (
+              <Badge variant="tag" tone="muted">Застаріло</Badge>
+            )}
+          </div>
+          <h2 class="mt-3 text-xl font-display font-semibold">{p.title}</h2>
+          <p class="mt-2 text-muted leading-relaxed">{p.excerpt}</p>
+          <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-ink">
+            Читати <Icon name="arrow-right" size={15} />
+          </span>
+        </a>
+      ))}
     </div>
-  </section>
+  </Section>
 
   {/* Відео: два короткі ролики. Раніше посилання на них стояли на головній. */}
-  <section class="py-8 md:py-14 border-t border-border/70" aria-labelledby="video-title">
-    <div class="container-site">
-      <h2 id="video-title">Відео</h2>
-      <div class="mt-6 grid md:grid-cols-2 gap-4">
-        <a href="/video/spivbesida-bez-boiu/" class="card-hover block rounded-card bg-surface border border-border p-6">
-          <span class="font-display font-semibold text-lg">Співбесіда на грант: очікування та реальність</span>
-          <span class="mt-2 block text-muted">32 секунди про підготовку бізнес-плану та розмову з комісією.</span>
-        </a>
-        <a href="/video/pograbuvannia-stolittia/" class="card-hover block rounded-card bg-surface border border-border p-6">
-          <span class="font-display font-semibold text-lg">Пограбування століття</span>
-          <span class="mt-2 block text-muted">30 секунд про план, який звучить як трилер, і грантову заявку.</span>
-        </a>
-      </div>
+  <Section border="top" aria-labelledby="video-title">
+    <h2 id="video-title">Відео</h2>
+    <div class="mt-6 grid md:grid-cols-2 gap-4">
+      <a href="/video/spivbesida-bez-boiu/" class="card-hover block rounded-card bg-surface border border-border p-6">
+        <span class="font-display font-semibold text-lg">Співбесіда на грант: очікування та реальність</span>
+        <span class="mt-2 block text-muted">32 секунди про підготовку бізнес-плану та розмову з комісією.</span>
+      </a>
+      <a href="/video/pograbuvannia-stolittia/" class="card-hover block rounded-card bg-surface border border-border p-6">
+        <span class="font-display font-semibold text-lg">Пограбування століття</span>
+        <span class="mt-2 block text-muted">30 секунд про план, який звучить як трилер, і грантову заявку.</span>
+      </a>
     </div>
-  </section>
+  </Section>
 
   <ChecklistCta />
   <LeadForm />

@@ -2,17 +2,18 @@
 // Повний перелік послуг і склад бізнес-плану. На головній лишились тарифи,
 // а розгорнутий опис того, що входить у пакет, живе тут.
 import Layout from '../layouts/Layout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import MobileCta from '../components/MobileCta.astro';
-import Icon from '../components/Icon.astro';
 import Services from '../components/Services.astro';
 import PlanContents from '../components/PlanContents.astro';
 import Pricing from '../components/Pricing.astro';
 import LeadForm from '../components/LeadForm.astro';
 import { blogPosts } from '../data/blog';
 import { tiers } from '../data/pricing';
+import Section from '../components/ui/Section.astro';
+import TextLink from '../components/ui/TextLink.astro';
+import PageHero from '../components/ui/PageHero.astro';
 const preparationGuides = blogPosts.slice(0, 3);
 const serviceQuestions = [
   { question: 'Скільки коштує підготовка бізнес-плану для гранту?', answer: `Пакет «Бізнес-план» — ${tiers.plan.label}, «Під ключ» — ${tiers.turnkey.label}. Перший аудит — безкоштовний, ${tiers.audit.term}. Остаточну ціну та обсяг роботи погоджуємо до початку підготовки.`, href: '#pricing', label: 'Порівняти пакети' },
@@ -30,89 +31,79 @@ const serviceQuestions = [
 >
   <SiteHeader slot="header" />
 
-  <section class="pt-28 md:pt-36 pb-8 md:pb-14 border-b border-border/70">
-    <div class="container-site container-text">
-      <Breadcrumbs />
-      <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
-        <Icon name="file-text" size={14} class="text-ink" /> Склад роботи
-      </span>
-      <h1 class="mt-4">Бізнес-план для гранту: послуги та ціни</h1>
-      <p class="mt-5 text-muted text-lg leading-relaxed">
-        Готуємо бізнес-плани для грантових заявок по всій Україні. Нижче — склад пакета за формою Дії, додаткові послуги, ціни та строки. Оберіть потрібний пакет і залиште заявку для уточнення деталей.
-      </p>
-      <nav aria-label="Швидкий перехід по послугах" class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-        <a href="#service-result" class="inline-block py-2 text-accent underline underline-offset-4">Результат роботи</a>
-        <a href="#pricing" class="inline-block py-2 text-accent underline underline-offset-4">Ціни та пакети</a>
-        <a href="#service-questions" class="inline-block py-2 text-accent underline underline-offset-4">Питання перед замовленням</a>
-        <a href="#lead" class="inline-block py-2 text-accent underline underline-offset-4" data-analytics="start_audit" data-analytics-location="service_navigation">Запис на аудит</a>
-      </nav>
-    </div>
-  </section>
+  <PageHero
+    width="text"
+    badge="Склад роботи"
+    badgeIcon="file-text"
+    title="Бізнес-план для гранту: послуги та ціни"
+    lead="Готуємо бізнес-плани для грантових заявок по всій Україні. Нижче — склад пакета за формою Дії, додаткові послуги, ціни та строки. Оберіть потрібний пакет і залиште заявку для уточнення деталей."
+  >
+    <nav aria-label="Швидкий перехід по послугах" class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      <TextLink href="#service-result" class="inline-block py-2">Результат роботи</TextLink>
+      <TextLink href="#pricing" class="inline-block py-2">Ціни та пакети</TextLink>
+      <TextLink href="#service-questions" class="inline-block py-2">Питання перед замовленням</TextLink>
+      <TextLink href="#lead" class="inline-block py-2" data-analytics="start_audit" data-analytics-location="service_navigation">Запис на аудит</TextLink>
+    </nav>
+  </PageHero>
 
 
-  <section class="py-8 md:py-14 border-b border-border/70" aria-labelledby="choose-service">
-    <div class="container-site">
-      <h2 id="choose-service">Як обрати послугу та підготуватися до розмови</h2>
-      <div class="mt-6 grid md:grid-cols-2 gap-6">
-        <article class="rounded-card border border-border bg-surface p-6">
-          <h3 class="text-xl">Який пакет вам потрібен</h3>
-          <ul class="mt-4 list-disc pl-5 space-y-3 text-muted">
-            <li>Якщо ще обираєте ідею або не впевнені в програмі — почніть із безкоштовного аудиту.</li>
-            <li>Якщо потрібні документи й узгоджені розрахунки — перегляньте пакет «Бізнес-план».</li>
-            <li>Якщо потрібні також супровід подання та підготовка до співбесіди — перегляньте тариф «Під ключ».</li>
-          </ul>
-          <a href="#pricing" class="inline-block mt-4 py-2 text-accent underline underline-offset-4">Порівняти ціни та склад пакетів</a>
-        </article>
-        <article class="rounded-card border border-border bg-surface p-6">
-          <h3 class="text-xl">Що повідомити на першому аудиті</h3>
-          <ul class="mt-4 list-disc pl-5 space-y-3 text-muted">
-            <li>Чим плануєте займатися, хто ваші клієнти та чи вже працює бізнес.</li>
-            <li>Орієнтовний бюджет, основні покупки та обладнання або приміщення, які вже маєте.</li>
-            <li>Що потрібно від нас і чи маєте попередню заявку або відмову.</li>
-          </ul>
-          <p class="mt-4 text-sm text-muted">Точні цифри можна уточнити пізніше. Через форму не надсилайте особисті документи.</p>
-        </article>
-      </div>
-      <article class="mt-6 rounded-card border border-border bg-surface p-6">
-        <h3 class="text-xl">З чим ви підете з безкоштовного аудиту</h3>
-        <p class="mt-3 text-muted">За розмову до 20 хвилин обговоримо, яку програму варто розглянути, яких даних ще бракує та що перевірити перед поданням. Наприклад, якщо відкриваєте кав’ярню, почнемо з кошторису обладнання, власного бюджету та прогнозу продажів.</p>
-        <a href="#lead" data-analytics="start_audit" data-analytics-location="service_audit_outcome" class="inline-block mt-4 py-2 text-accent underline underline-offset-4">Обговорити свою ідею на аудиті</a>
-        <p class="mt-3 text-muted">Почніть із власних цифр — <a href="/cashflow/" class="text-accent underline underline-offset-4" data-analytics="open_cashflow">перевірте, чи вистачить грошей на запуск</a>. Калькулятор покаже залишки за шість місяців.</p>
-      </article>
-      <nav aria-label="Бізнес-плани за напрямами" class="mt-8">
-        <h3 class="text-lg">Підготовка під вашу ситуацію</h3>
-        <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-          <li><a href="/grant/agrobiznes/" class="inline-block py-2 text-accent underline underline-offset-4">Агробізнес</a></li>
-          <li><a href="/grant/veteranam/" class="inline-block py-2 text-accent underline underline-offset-4">Ветерани та родини</a></li>
-          <li><a href="/grant/molod/" class="inline-block py-2 text-accent underline underline-offset-4">Перший бізнес для молоді</a></li>
-          <li><a href="/grant/povtorny/" class="inline-block py-2 text-accent underline underline-offset-4">Повторна заявка</a></li>
+  <Section border="bottom" aria-labelledby="choose-service">
+    <h2 id="choose-service">Як обрати послугу та підготуватися до розмови</h2>
+    <div class="mt-6 grid md:grid-cols-2 gap-6">
+      <article class="rounded-card border border-border bg-surface p-6">
+        <h3 class="text-xl">Який пакет вам потрібен</h3>
+        <ul class="mt-4 list-disc pl-5 space-y-3 text-muted">
+          <li>Якщо ще обираєте ідею або не впевнені в програмі — почніть із безкоштовного аудиту.</li>
+          <li>Якщо потрібні документи й узгоджені розрахунки — перегляньте пакет «Бізнес-план».</li>
+          <li>Якщо потрібні також супровід подання та підготовка до співбесіди — перегляньте тариф «Під ключ».</li>
         </ul>
-      </nav>
-      <p class="mt-5 text-muted">Маєте відмову? <a href="/prychyny-vidmov/" class="text-accent underline underline-offset-4">Перегляньте можливі причини</a> та обговоріть доопрацювання на аудиті. Перед поданням звіряємо <a href="/umovy-prohramy/" class="text-accent underline underline-offset-4">умови програми з офіційними джерелами</a>.</p>
+        <TextLink href="#pricing" class="inline-block mt-4 py-2">Порівняти ціни та склад пакетів</TextLink>
+      </article>
+      <article class="rounded-card border border-border bg-surface p-6">
+        <h3 class="text-xl">Що повідомити на першому аудиті</h3>
+        <ul class="mt-4 list-disc pl-5 space-y-3 text-muted">
+          <li>Чим плануєте займатися, хто ваші клієнти та чи вже працює бізнес.</li>
+          <li>Орієнтовний бюджет, основні покупки та обладнання або приміщення, які вже маєте.</li>
+          <li>Що потрібно від нас і чи маєте попередню заявку або відмову.</li>
+        </ul>
+        <p class="mt-4 text-sm text-muted">Точні цифри можна уточнити пізніше. Через форму не надсилайте особисті документи.</p>
+      </article>
     </div>
-  </section>
+    <article class="mt-6 rounded-card border border-border bg-surface p-6">
+      <h3 class="text-xl">З чим ви підете з безкоштовного аудиту</h3>
+      <p class="mt-3 text-muted">За розмову до 20 хвилин обговоримо, яку програму варто розглянути, яких даних ще бракує та що перевірити перед поданням. Наприклад, якщо відкриваєте кав’ярню, почнемо з кошторису обладнання, власного бюджету та прогнозу продажів.</p>
+      <TextLink href="#lead" data-analytics="start_audit" data-analytics-location="service_audit_outcome" class="inline-block mt-4 py-2">Обговорити свою ідею на аудиті</TextLink>
+      <p class="mt-3 text-muted">Почніть із власних цифр — <TextLink href="/cashflow/" data-analytics="open_cashflow">перевірте, чи вистачить грошей на запуск</TextLink>. Калькулятор покаже залишки за шість місяців.</p>
+    </article>
+    <nav aria-label="Бізнес-плани за напрямами" class="mt-8">
+      <h3 class="text-lg">Підготовка під вашу ситуацію</h3>
+      <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+        <li><TextLink href="/grant/agrobiznes/" class="inline-block py-2">Агробізнес</TextLink></li>
+        <li><TextLink href="/grant/veteranam/" class="inline-block py-2">Ветерани та родини</TextLink></li>
+        <li><TextLink href="/grant/molod/" class="inline-block py-2">Перший бізнес для молоді</TextLink></li>
+        <li><TextLink href="/grant/povtorny/" class="inline-block py-2">Повторна заявка</TextLink></li>
+      </ul>
+    </nav>
+    <p class="mt-5 text-muted">Маєте відмову? <TextLink href="/prychyny-vidmov/">Перегляньте можливі причини</TextLink> та обговоріть доопрацювання на аудиті. Перед поданням звіряємо <TextLink href="/umovy-prohramy/">умови програми з офіційними джерелами</TextLink>.</p>
+  </Section>
 
-  <section class="py-8 md:py-14 border-b border-border/70" aria-labelledby="service-result">
-    <div class="container-site container-text">
-      <h2 id="service-result" class="scroll-mt-24">Що ви отримаєте після підготовки бізнес-плану</h2>
-      <p class="mt-4 text-muted">У пакеті «Бізнес-план» — опис проєкту у Word та розрахунки у XLS: кошторис, фінансова модель і пояснення вихідних припущень. Перед початком погоджуємо конкретний склад файлів і завдання. Презентація, супровід подання та репетиція співбесіди входять до пакета «Під ключ».</p>
-      <ol class="mt-5 list-decimal pl-6 space-y-3 text-muted">
-        <li>На аудиті уточнюємо ідею, наявні ресурси та відкриті питання.</li>
-        <li>Погоджуємо обсяг роботи, ціну, строки та перелік вихідних даних.</li>
-        <li>Готуємо документи, звіряємо цифри між файлами й опрацьовуємо погоджені правки.</li>
-      </ol>
-      <p class="mt-5 text-muted">Для прикладу структури та розрахунків перегляньте <a href="/case-sto/" class="text-accent underline underline-offset-4">план майстерні</a>. Остаточне рішення щодо гранту приймає уповноважений орган; підготовка документів не гарантує фінансування.</p>
-      <a href="#lead" data-analytics="start_audit" data-analytics-location="service_result" class="btn btn-primary mt-6">Обговорити свій бізнес-план на аудиті</a>
+  <Section border="bottom" containerClass="container-text" aria-labelledby="service-result">
+    <h2 id="service-result" class="scroll-mt-24">Що ви отримаєте після підготовки бізнес-плану</h2>
+    <p class="mt-4 text-muted">У пакеті «Бізнес-план» — опис проєкту у Word та розрахунки у XLS: кошторис, фінансова модель і пояснення вихідних припущень. Перед початком погоджуємо конкретний склад файлів і завдання. Презентація, супровід подання та репетиція співбесіди входять до пакета «Під ключ».</p>
+    <ol class="mt-5 list-decimal pl-6 space-y-3 text-muted">
+      <li>На аудиті уточнюємо ідею, наявні ресурси та відкриті питання.</li>
+      <li>Погоджуємо обсяг роботи, ціну, строки та перелік вихідних даних.</li>
+      <li>Готуємо документи, звіряємо цифри між файлами й опрацьовуємо погоджені правки.</li>
+    </ol>
+    <p class="mt-5 text-muted">Для прикладу структури та розрахунків перегляньте <TextLink href="/case-sto/">план майстерні</TextLink>. Остаточне рішення щодо гранту приймає уповноважений орган; підготовка документів не гарантує фінансування.</p>
+    <a href="#lead" data-analytics="start_audit" data-analytics-location="service_result" class="btn btn-primary mt-6">Обговорити свій бізнес-план на аудиті</a>
+  </Section>
+  <Section aria-labelledby="service-guides">
+    <h2 id="service-guides">Перед замовленням: ціна, підготовка та доопрацювання</h2>
+    <div class="mt-6 grid md:grid-cols-3 gap-5">
+      {preparationGuides.map(post => <article class="rounded-card border border-border bg-surface p-6"><h3 class="text-lg"><TextLink href={`/blog/${post.slug}/`} data-analytics="open_guide" data-analytics-location="service_guides" data-analytics-guide={post.slug}>{post.title}</TextLink></h3><p class="mt-3 text-muted">{post.excerpt}</p></article>)}
     </div>
-  </section>
-  <section class="py-8 md:py-14" aria-labelledby="service-guides">
-    <div class="container-site">
-      <h2 id="service-guides">Перед замовленням: ціна, підготовка та доопрацювання</h2>
-      <div class="mt-6 grid md:grid-cols-3 gap-5">
-        {preparationGuides.map(post => <article class="rounded-card border border-border bg-surface p-6"><h3 class="text-lg"><a data-analytics="open_guide" data-analytics-location="service_guides" data-analytics-guide={post.slug} href={`/blog/${post.slug}/`} class="text-accent underline underline-offset-4">{post.title}</a></h3><p class="mt-3 text-muted">{post.excerpt}</p></article>)}
-      </div>
-    </div>
-  </section>
+  </Section>
 
   <PlanContents />
   <Services />
@@ -126,7 +117,7 @@ const serviceQuestions = [
           <details class="rounded-card border border-border bg-surface p-5">
             <summary class="cursor-pointer font-semibold leading-relaxed focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4">{item.question}</summary>
             <p class="mt-3 text-muted leading-relaxed">{item.answer}</p>
-            <a href={item.href} class="inline-block mt-2 py-2 text-accent underline underline-offset-4" data-analytics={item.href === '#lead' ? 'start_audit' : undefined} data-analytics-location="service_questions">{item.label}</a>
+            <TextLink href={item.href} class="inline-block mt-2 py-2" data-analytics={item.href === '#lead' ? 'start_audit' : undefined} data-analytics-location="service_questions">{item.label}</TextLink>
           </details>
         ))}
       </div>

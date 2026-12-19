@@ -7,6 +7,7 @@ import {
   effectiveStatus, formatAmount, formatPeriod, formatDate, formatNumber, matches, sortPrograms, visibleCategories, visibleEntities, kyivDate, STATUS,
 } from '../src/lib/granty.js';
 import { refreshGrantStatuses } from '../src/lib/granty-status.js';
+import { tagClass } from '../src/lib/badge.js';
 
 const raw = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../src/data/granty.json', import.meta.url)), 'utf8'));
 const programs = raw.programs;
@@ -87,9 +88,11 @@ for (const detail of [false, true]) {
   const root = { querySelectorAll: () => [card, other] };
   refreshGrantStatuses(root, kyivDate(new Date('2026-12-02T21:59:59Z')));
   assert.equal(card.elements.get('[data-status-badge]').textContent, 'Приймають заявки');
+  assert.equal(card.elements.get('[data-status-badge]').className, 'inline-flex items-center rounded-full font-medium px-2.5 py-1 bg-success/10 text-success', 'відкрита програма: зелена позначка');
   refreshGrantStatuses(root, kyivDate(new Date('2026-12-02T22:00:00Z')));
   assert.equal(card.dataset.effective, 'closed');
   assert.equal(card.elements.get('[data-status-badge]').textContent, 'Закрито');
+  assert.equal(card.elements.get('[data-status-badge]').className, 'inline-flex items-center rounded-full font-medium px-2.5 py-1 border border-border text-muted', 'закрита програма: нейтральна позначка');
   assert.equal(card.elements.get('[data-grant-period]').textContent, 'Прийом завершено 2 грудня 2026');
   assert.equal(card.elements.get('[data-grant-unverified]').hidden, true);
   if (detail) assert.equal(card.elements.get('[data-grant-closed]').hidden, false);
@@ -126,6 +129,12 @@ assert.equal(matches(mk({ kind: 'loan' }), { kind: 'grant' }, TODAY), false);
 assert.equal(matches(mk({ title: 'Ваучер на навчання' }), { q: 'ваучер навчання' }, TODAY), true);
 assert.equal(matches(mk({ title: 'Ваучер на навчання' }), { q: 'теплиця' }, TODAY), false);
 assert.deepEqual(visibleCategories(mk({ categories: ['any', 'vpo'] })), ['ВПО']);
+
+// Позначка статусу: скрипт у браузері і розмітка беруть класи з одного місця,
+// тому кожен статус повинен мати тон, який знає ui/Badge.
+for (const [key, info] of Object.entries(STATUS)) {
+  assert.ok(!tagClass(info.tone).includes('undefined'), `статус ${key}: невідомий тон позначки ${info.tone}`);
+}
 
 // ---------- 5. Порядок ----------
 const sorted = sortPrograms([

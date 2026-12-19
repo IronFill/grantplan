@@ -7,6 +7,10 @@
 // Суми звірені з /umovy-prohramy (ця ж сторінка сайту) і з відкритих
 // джерел КМУ/business.diia.gov.ua — не з чернетки цього компонента.
 import Icon from './Icon.astro';
+import SectionHeader from './ui/SectionHeader.astro';
+import Section from './ui/Section.astro';
+import IconTile from './ui/IconTile.astro';
+import TextLink from './ui/TextLink.astro';
 
 const tabs = [
   {
@@ -59,109 +63,99 @@ const tabs = [
   },
 ];
 ---
-<section id="programs" class="py-8 md:py-14 scroll-mt-20">
-  <div class="container-site">
-    <div class="reveal max-w-2xl">
-      <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Грантові напрями 2026</span>
-      <h2 class="mt-2">Скільки можна отримати</h2>
-      <p class="mt-3 text-muted text-lg">Три напрями, три різні ліміти — оберіть свій, щоб побачити умови.</p>
+<Section id="programs">
+  <SectionHeader eyebrow="Грантові напрями 2026" title="Скільки можна отримати">Три напрями, три різні ліміти — оберіть свій, щоб побачити умови.</SectionHeader>
+
+  <div class="reveal mt-10" data-tabs>
+    {/* Перемикач: список в один стовпчик на мобільному (без горизонтальної прокрутки), ряд на десктопі.
+         Без JavaScript його не показуємо: усі три панелі й так відкриті, кожна зі своїм заголовком. */}
+    <div class="flex flex-col gap-2 md:grid md:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]" role="tablist" aria-label="Грантові напрями" data-js-only>
+      {tabs.map((t, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-btn-${t.id}`}
+          aria-controls={`tab-panel-${t.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          data-tab-btn={t.id}
+          class={`flex items-center gap-2.5 rounded-xl border px-4 py-3.5 text-left transition-colors ${
+            i === 0 ? 'border-ink bg-surface' : 'border-border bg-raised hover:border-border-strong'
+          }`}
+        >
+          <IconTile icon={t.icon} size={9} class="shrink-0" />
+          <span>
+            <span class="block text-sm font-display font-semibold">{t.label}</span>
+            <span class="block text-xs text-muted font-medium whitespace-nowrap">{t.limit}</span>
+          </span>
+        </button>
+      ))}
     </div>
 
-    <div class="reveal mt-10" data-tabs>
-      {/* Перемикач: список в один стовпчик на мобільному (без горизонтальної прокрутки), ряд на десктопі.
-           Без JavaScript його не показуємо: усі три панелі й так відкриті, кожна зі своїм заголовком. */}
-      <div class="flex flex-col gap-2 md:grid md:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]" role="tablist" aria-label="Грантові напрями" data-js-only>
-        {tabs.map((t, i) => (
-          <button
-            type="button"
-            role="tab"
-            id={`tab-btn-${t.id}`}
-            aria-controls={`tab-panel-${t.id}`}
-            aria-selected={i === 0 ? 'true' : 'false'}
-            tabindex={i === 0 ? 0 : -1}
-            data-tab-btn={t.id}
-            class={`flex items-center gap-2.5 rounded-xl border px-4 py-3.5 text-left transition-colors ${
-              i === 0 ? 'border-ink bg-surface' : 'border-border bg-raised hover:border-border-strong'
-            }`}
-          >
-            <span class="inline-grid place-items-center w-9 h-9 rounded-lg shrink-0 bg-raised text-ink">
-              <Icon name={t.icon} size={18} />
-            </span>
-            <span>
-              <span class="block text-sm font-display font-semibold">{t.label}</span>
-              <span class="block text-xs text-muted font-medium whitespace-nowrap">{t.limit}</span>
-            </span>
-          </button>
-        ))}
-      </div>
-
-      {/* Панелі */}
-      <div class="mt-6">
-        {tabs.map((t, i) => (
-          <div
-            id={`tab-panel-${t.id}`}
-            role="tabpanel"
-            aria-labelledby={`tab-btn-${t.id}`}
-            data-tab-panel={t.id}
-            class="mb-4"
-          >
-            <div class="rounded-card-lg bg-surface border border-border p-6 md:p-8">
-              <div class="flex items-start justify-between gap-4 flex-wrap">
-                <div>
-                  <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-raised text-ink">
-                    <Icon name={t.icon} size={22} />
-                  </span>
-                  <h3 class="mt-4 text-xl font-display font-semibold">{t.label}</h3>
-                  <p class="mt-2 text-muted max-w-xl">{t.audience}</p>
-                </div>
-                <div class="font-display font-semibold text-2xl sm:text-3xl text-ink whitespace-nowrap">{t.limit}</div>
+    {/* Панелі */}
+    <div class="mt-6">
+      {tabs.map((t, i) => (
+        <div
+          id={`tab-panel-${t.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-btn-${t.id}`}
+          data-tab-panel={t.id}
+          class="mb-4"
+        >
+          <div class="rounded-card-lg bg-surface border border-border p-6 md:p-8">
+            <div class="flex items-start justify-between gap-4 flex-wrap">
+              <div>
+                <IconTile icon={t.icon} />
+                <h3 class="mt-4 text-xl font-display font-semibold">{t.label}</h3>
+                <p class="mt-2 text-muted max-w-xl">{t.audience}</p>
               </div>
-
-              <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {t.tiers.map((tier) => (
-                  <div class="border-l-2 border-border-strong pl-4">
-                    <div class="font-display font-semibold text-lg text-ink">{tier.sum}</div>
-                    <p class="mt-1.5 text-base text-muted leading-relaxed">{tier.cond}</p>
-                  </div>
-                ))}
-              </div>
-
-              <div class="mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-raised px-3.5 py-1.5 text-xs font-medium text-muted">
-                <Icon name="clock" size={14} /> {t.chip}
-              </div>
-
-              <div class="mt-6 pt-6 border-t border-border/70 grid md:grid-cols-2 gap-6">
-                <div>
-                  <div class="text-sm font-semibold">На що можна витрачати</div>
-                  <ul class="mt-3 space-y-2">
-                    {t.spend.map((s) => (
-                      <li class="flex items-start gap-2 text-sm text-muted">
-                        <Icon name="check" size={16} class="text-success shrink-0 mt-0.5" /> {s}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                {t.note && (
-                  <div class="border-l-2 border-border-strong pl-4">
-                    <p class="text-base text-muted leading-relaxed">{t.note}</p>
-                  </div>
-                )}
-              </div>
-
-              <a href={t.cta.href} class="btn-text mt-5" data-analytics={`click_tab_${t.id}`}>
-                {t.cta.text}
-              </a>
+              <div class="font-display font-semibold text-2xl sm:text-3xl text-ink whitespace-nowrap">{t.limit}</div>
             </div>
-          </div>
-        ))}
-      </div>
-    </div>
 
-    <p class="reveal mt-6 text-base text-muted max-w-3xl">
-      Умови подано за постановою КМУ від 15 травня 2026 р. № 616, чинною з 1 вересня 2026 року. Деталі та посилання на <a href="/umovy-prohramy/" class="text-accent underline underline-offset-2 decoration-accent/40 hover:decoration-accent">офіційні джерела</a> — на сторінці умов програми.
-    </p>
+            <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {t.tiers.map((tier) => (
+                <div class="border-l-2 border-border-strong pl-4">
+                  <div class="font-display font-semibold text-lg text-ink">{tier.sum}</div>
+                  <p class="mt-1.5 text-base text-muted leading-relaxed">{tier.cond}</p>
+                </div>
+              ))}
+            </div>
+
+            <div class="mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-raised px-3.5 py-1.5 text-xs font-medium text-muted">
+              <Icon name="clock" size={14} /> {t.chip}
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-border/70 grid md:grid-cols-2 gap-6">
+              <div>
+                <div class="text-sm font-semibold">На що можна витрачати</div>
+                <ul class="mt-3 space-y-2">
+                  {t.spend.map((s) => (
+                    <li class="flex items-start gap-2 text-sm text-muted">
+                      <Icon name="check" size={16} class="text-success shrink-0 mt-0.5" /> {s}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {t.note && (
+                <div class="border-l-2 border-border-strong pl-4">
+                  <p class="text-base text-muted leading-relaxed">{t.note}</p>
+                </div>
+              )}
+            </div>
+
+            <a href={t.cta.href} class="btn-text mt-5" data-analytics={`click_tab_${t.id}`}>
+              {t.cta.text}
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
   </div>
-</section>
+
+  <p class="reveal mt-6 text-base text-muted max-w-3xl">
+    Умови подано за постановою КМУ від 15 травня 2026 р. № 616, чинною з 1 вересня 2026 року. Деталі та посилання на <TextLink href="/umovy-prohramy/" variant="inline">офіційні джерела</TextLink> — на сторінці умов програми.
+  </p>
+</Section>
 
 <script>
   const root = document.querySelector<HTMLElement>('[data-tabs]');

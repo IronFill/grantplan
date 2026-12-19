@@ -6,6 +6,10 @@
 // «розвантажити головну») суперечила б собі, якщо тут же відтворити
 // їх повний текст.
 import Icon from './Icon.astro';
+import SectionHeader from './ui/SectionHeader.astro';
+import Section from './ui/Section.astro';
+import IconTile from './ui/IconTile.astro';
+import ArrowLink from './ui/ArrowLink.astro';
 
 const items = [
   {
@@ -38,75 +42,67 @@ const items = [
   },
 ];
 ---
-<section class="py-8 md:py-14 border-t border-border/70">
-  <div class="container-site grid lg:grid-cols-[0.8fr_1.6fr] gap-10 lg:gap-16 items-start">
-    <div class="reveal lg:sticky lg:top-24">
-      <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Перш ніж подаватись</span>
-      <h2 class="mt-2">Юридичні нюанси коротко</h2>
-      <p class="mt-3 text-muted text-lg">Розгорніть те, що вас цікавить. Деталі — на окремих сторінках, тут — суть за 30 секунд.</p>
+<Section border="top" containerClass="grid lg:grid-cols-[0.8fr_1.6fr] gap-10 lg:gap-16 items-start">
+  <div class="reveal lg:sticky lg:top-24">
+    <SectionHeader eyebrow="Перш ніж подаватись" title="Юридичні нюанси коротко" width="none">Розгорніть те, що вас цікавить. Деталі — на окремих сторінках, тут — суть за 30 секунд.</SectionHeader>
 
-      <div class="mt-8 rounded-card border border-border bg-surface p-6">
-        <h3 class="font-display font-semibold text-lg">Повні розбори</h3>
-        <ul class="mt-4 space-y-3 text-sm">
-          {[
-            { href: '/umovy-prohramy/', label: 'Умови програми та бальна система' },
-            { href: '/spivbesida/', label: 'Співбесіда в центрі зайнятості' },
-            { href: '/pislya-hrantu/', label: 'Зобов’язання після гранту' },
-            { href: '/prychyny-vidmov/', label: '10 причин відмов' },
-          ].map((l) => (
-            <li>
-              <a href={l.href} class="flex items-center justify-between gap-3 text-muted hover:text-accent transition-colors group">
-                <span>{l.label}</span>
-                <Icon name="arrow-right" size={15} class="shrink-0 opacity-60 group-hover:opacity-100 transition-opacity" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div class="mt-8 rounded-card border border-border bg-surface p-6">
+      <h3 class="font-display font-semibold text-lg">Повні розбори</h3>
+      <ul class="mt-4 space-y-3 text-sm">
+        {[
+          { href: '/umovy-prohramy/', label: 'Умови програми та бальна система' },
+          { href: '/spivbesida/', label: 'Співбесіда в центрі зайнятості' },
+          { href: '/pislya-hrantu/', label: 'Зобов’язання після гранту' },
+          { href: '/prychyny-vidmov/', label: '10 причин відмов' },
+        ].map((l) => (
+          <li>
+            <a href={l.href} class="flex items-center justify-between gap-3 text-muted hover:text-accent transition-colors group">
+              <span>{l.label}</span>
+              <Icon name="arrow-right" size={15} class="shrink-0 opacity-60 group-hover:opacity-100 transition-opacity" />
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
+  </div>
 
-    <div class="space-y-3">
-      {items.map((item, i) => (
-        <div class="reveal rounded-card bg-surface border border-border overflow-hidden">
-          <h3>
-            <button
-              type="button"
-              class="w-full flex items-center justify-between gap-4 text-left px-5 md:px-6 py-4 md:py-5"
-              aria-expanded="false"
-              aria-controls={`risk-panel-${i}`}
-              id={`risk-btn-${i}`}
-              data-risk-btn
-            >
-              <span class="flex items-center gap-3">
-                <span class="inline-grid place-items-center w-9 h-9 rounded-lg bg-raised text-ink shrink-0">
-                  <Icon name={item.icon} size={18} />
-                </span>
-                <span class="font-display font-semibold text-base md:text-lg">{item.q}</span>
-              </span>
-              <Icon name="chevron-down" size={20} class="text-ink shrink-0 transition-transform duration-300" />
-            </button>
-          </h3>
-          <div
-            id={`risk-panel-${i}`}
-            role="region"
-            aria-labelledby={`risk-btn-${i}`}
-            class="grid grid-rows-[0fr] transition-all duration-300"
-            data-risk-panel
+  <div class="space-y-3">
+    {items.map((item, i) => (
+      <div class="reveal rounded-card bg-surface border border-border overflow-hidden">
+        <h3>
+          <button
+            type="button"
+            class="w-full flex items-center justify-between gap-4 text-left px-5 md:px-6 py-4 md:py-5"
+            aria-expanded="false"
+            aria-controls={`risk-panel-${i}`}
+            id={`risk-btn-${i}`}
+            data-risk-btn
           >
-            <div class="overflow-hidden">
-              <div class="px-5 md:px-6 pb-5 pl-[3.25rem]">
-                <p class="text-muted">{item.a}</p>
-                <a href={item.href} class="mt-3 py-1 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:gap-2 transition-all">
-                  {item.linkText} <Icon name="arrow-right" size={15} />
-                </a>
-              </div>
+            <span class="flex items-center gap-3">
+              <IconTile icon={item.icon} size={9} class="shrink-0" />
+              <span class="font-display font-semibold text-base md:text-lg">{item.q}</span>
+            </span>
+            <Icon name="chevron-down" size={20} class="text-ink shrink-0 transition-transform duration-300" />
+          </button>
+        </h3>
+        <div
+          id={`risk-panel-${i}`}
+          role="region"
+          aria-labelledby={`risk-btn-${i}`}
+          class="grid grid-rows-[0fr] transition-all duration-300"
+          data-risk-panel
+        >
+          <div class="overflow-hidden">
+            <div class="px-5 md:px-6 pb-5 pl-[3.25rem]">
+              <p class="text-muted">{item.a}</p>
+              <ArrowLink href={item.href} class="mt-3">{item.linkText}</ArrowLink>
             </div>
           </div>
         </div>
-      ))}
-    </div>
+      </div>
+    ))}
   </div>
-</section>
+</Section>
 
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-risk-btn]').forEach((btn) => {

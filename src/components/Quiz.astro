@@ -3,6 +3,12 @@ import Icon from './Icon.astro';
 import { site } from '../data/site';
 import { getProgramPhase } from '../data/program';
 import { LEAD_LIMITS } from '../lib/lead-validation.js';
+import SectionHeader from './ui/SectionHeader.astro';
+import Section from './ui/Section.astro';
+import IconTile from './ui/IconTile.astro';
+import TextLink from './ui/TextLink.astro';
+import FieldLabel from './ui/FieldLabel.astro';
+import Checkbox from './ui/Checkbox.astro';
 
 // Поки нова модель не стартувала, число з квізу порахував би старий
 // порядок — тож підписуємо його чесно замість того, щоб мовчки видавати
@@ -142,213 +148,205 @@ const checks = [
 {/* Секція в тому самому .container-site, що й решта головної. Ліворуч —
      опис тесту, праворуч — сама картка: раніше блок був звужений до 768px
      і «провалювався» по ширині між сусідніми секціями. */}
-<section id="quiz" class="py-8 md:py-14 scroll-mt-20 bg-surface/30">
-  <div class="container-site grid lg:grid-cols-[0.9fr_1.25fr] gap-10 lg:gap-14 items-start">
-    <div class="reveal lg:sticky lg:top-24">
-      <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Скоринг шансів</span>
-      <h2 class="mt-2">Чи підходить вам грант?</h2>
-      <p class="mt-3 text-muted text-lg">
-        {totalSteps} коротких питань — і ви побачите орієнтовний ліміт, блокуючі умови та наступні кроки. Без реєстрації.
-      </p>
+<Section id="quiz" tone="soft" containerClass="grid lg:grid-cols-[0.9fr_1.25fr] gap-10 lg:gap-14 items-start">
+  <div class="reveal lg:sticky lg:top-24">
+    <SectionHeader eyebrow="Скоринг шансів" title="Чи підходить вам грант?" width="none">
+      {totalSteps} коротких питань — і ви побачите орієнтовний ліміт, блокуючі умови та наступні кроки. Без реєстрації.
+    </SectionHeader>
 
-      <div class="mt-8">
-        <h3 class="font-display font-semibold text-sm uppercase tracking-wide text-muted">Що перевіряємо</h3>
-        <ul class="mt-4 space-y-2.5">
-          {checks.map((c) => (
-            <li class="flex items-start gap-3 text-base leading-snug">
-              <Icon name="check" size={16} class="text-success shrink-0 mt-1" />
-              <span>{c}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <p class="mt-7 flex items-start gap-2.5 text-base text-muted">
-        <Icon name="shield" size={16} class="text-ink shrink-0 mt-0.5" />
-        <span>Відповіді бачите лише ви — нам вони потраплять, тільки якщо самі залишите контакти в кінці.</span>
-      </p>
+    <div class="mt-8">
+      <h3 class="font-display font-semibold text-sm uppercase tracking-wide text-muted">Що перевіряємо</h3>
+      <ul class="mt-4 space-y-2.5">
+        {checks.map((c) => (
+          <li class="flex items-start gap-3 text-base leading-snug">
+            <Icon name="check" size={16} class="text-success shrink-0 mt-1" />
+            <span>{c}</span>
+          </li>
+        ))}
+      </ul>
     </div>
 
-    <div class="reveal rounded-card-lg bg-raised border border-border p-6 md:p-10 relative overflow-hidden" data-quiz>
+    <p class="mt-7 flex items-start gap-2.5 text-base text-muted">
+      <Icon name="shield" size={16} class="text-ink shrink-0 mt-0.5" />
+      <span>Відповіді бачите лише ви — нам вони потраплять, тільки якщо самі залишите контакти в кінці.</span>
+    </p>
+  </div>
 
-      {/* Інтро */}
-      <div class="relative text-center" data-quiz-intro>
-        <span class="inline-grid place-items-center w-14 h-14 rounded-card bg-raised text-ink mx-auto">
-          <Icon name="sparkles" size={28} />
-        </span>
-        <p class="mt-5 font-display font-semibold text-xl sm:text-2xl">{totalSteps} питань — і ви побачите свій ліміт</p>
-        <p class="mt-3 text-muted max-w-md mx-auto">Займе близько хвилини — результат одразу на екрані.</p>
-        <button type="button" class="btn btn-primary mt-7" data-quiz-start data-js-only>Почати тест</button>
-        <noscript>
-          <p class="mt-7 mx-auto max-w-md rounded-card border border-border bg-surface px-4 py-3 text-base text-muted">
-            Тест працює лише з увімкненим JavaScript. Без нього залиште <a href="#lead" class="text-accent underline underline-offset-4">заявку у формі нижче</a>, і ми порахуємо ліміт разом.
-          </p>
-        </noscript>
-      </div>
+  <div class="reveal rounded-card-lg bg-raised border border-border p-6 md:p-10 relative overflow-hidden" data-quiz>
 
-      {/* Кроки */}
-      <div class="relative hidden" data-quiz-steps>
-        {/* Прогрес */}
-        <div class="flex items-center justify-between text-sm text-muted mb-2">
-          <span data-quiz-counter>Питання 1 з {totalSteps}</span>
-          <button type="button" class="hover:text-ink" data-quiz-back hidden>← Назад</button>
-        </div>
-        <div class="h-1.5 rounded-full bg-border overflow-hidden">
-          <div class="h-full bg-ink transition-all duration-300" style="width:20%" data-quiz-progress></div>
-        </div>
-
-        {questions.map((question, qi) => (
-          <div class={qi === 0 ? 'mt-7' : 'mt-7 hidden'} data-quiz-q={qi}>
-            <h3 class="text-xl sm:text-2xl font-display font-semibold">{question.q}</h3>
-            <div class="mt-5 grid gap-3">
-              {question.options.map((opt) => (
-                <button
-                  type="button"
-                  class="text-left rounded-xl border border-border bg-surface px-5 py-4 hover:border-border-strong transition-colors flex items-center justify-between group"
-                  data-quiz-opt data-key={question.key} data-value={opt}
-                >
-                  <span>{opt}</span>
-                  <Icon name="arrow-right" size={18} class="text-muted group-hover:text-accent transition-colors" />
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
-
-        {/* Передостанній крок: підстави для надбавок (мультивибір — вони сумуються) */}
-        <div class="mt-7 hidden" data-quiz-q={questions.length} data-quiz-grounds>
-          <h3 class="text-xl sm:text-2xl font-display font-semibold">
-            Що з переліченого стосується вас або вашого проєкту?
-          </h3>
-          <p class="mt-2 text-sm text-muted">
-            Кожен пункт додає відсотки до базової суми, і вони підсумовуються. Позначайте все, що підходить.
-          </p>
-          <div class="mt-5 grid gap-2.5">
-            {bonusGrounds.map((g) => (
-              <label
-                class="flex items-start gap-3 text-left rounded-xl border border-border bg-surface px-5 py-4 cursor-pointer hover:border-border-strong transition-colors has-[:disabled]:opacity-55 has-[:disabled]:cursor-not-allowed has-[:disabled]:hover:border-border"
-                data-ground-row
-              >
-                <input
-                  type="checkbox"
-                  class="mt-1 w-4 h-4 accent-accent shrink-0"
-                  data-ground
-                  value={g.id}
-                  data-pct={g.pct}
-                  data-label={g.label}
-                  data-short={g.short}
-                  data-requires-entity={g.requiresEntity ? '' : undefined}
-                />
-                <span class="flex-1 min-w-0">
-                  <span class="block text-base leading-snug">{g.label}</span>
-                  {g.hint && <span class="block mt-1 text-xs text-muted leading-relaxed">{g.hint}</span>}
-                  {g.requiresEntity && (
-                    <span class="mt-1 text-xs text-ink leading-relaxed hidden" data-entity-note>
-                      Недоступно, поки ви не зареєстровані: цю підставу враховують за статусом на дату подання заяви.
-                    </span>
-                  )}
-                </span>
-                <span class="font-display font-semibold text-ink text-sm shrink-0">+{g.pct}%</span>
-              </label>
-            ))}
-            <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-raised px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
-              <input type="checkbox" class="mt-1 w-4 h-4 accent-accent shrink-0" data-ground-none />
-              <span class="text-base leading-snug font-medium">Нічого з переліченого</span>
-            </label>
-          </div>
-          <button type="button" class="btn btn-primary w-full mt-5" data-quiz-next>Далі</button>
-        </div>
-
-        {/* Останній крок: блокуючі умови (мультивибір) */}
-        <div class="mt-7 hidden" data-quiz-q={questions.length + 1} data-quiz-blockers>
-          <h3 class="text-xl sm:text-2xl font-display font-semibold">
-            Позначте те, що стосується вас або вашого бізнесу
-          </h3>
-          <p class="mt-2 text-sm text-muted">
-            Ці умови банк-партнер перевіряє першими — ще до того, як хтось прочитає ваш бізнес-план.
-          </p>
-          <div class="mt-5 grid gap-2.5">
-            {hardBlockers.map((b) => (
-              <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-surface px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
-                <input type="checkbox" class="mt-1 w-4 h-4 accent-accent shrink-0" data-blocker value={b.id} data-label={b.label} />
-                <span class="text-base leading-snug">{b.label}</span>
-              </label>
-            ))}
-          </div>
-
-          {/* Окремим блоком, бо це інша природа: не автоматична відмова,
-               а бали ділової репутації, які банк рахує на першому етапі. */}
-          <p class="mt-6 text-sm font-medium">А це впливає на бали перевірки в банку:</p>
-          <div class="mt-2.5 grid gap-2.5">
-            {softBlockers.map((b) => (
-              <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-surface/60 px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
-                <input type="checkbox" class="mt-1 w-4 h-4 accent-accent shrink-0" data-soft value={b.id} data-label={b.label} />
-                <span class="text-base leading-snug text-muted">{b.label}</span>
-              </label>
-            ))}
-            <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-raised px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
-              <input type="checkbox" class="mt-1 w-4 h-4 accent-accent shrink-0" data-blocker-none />
-              <span class="text-base leading-snug font-medium">Нічого з переліченого</span>
-            </label>
-          </div>
-          <button type="button" class="btn btn-primary w-full mt-5" data-quiz-finish>Показати результат</button>
-        </div>
-      </div>
-
-      {/* Результат */}
-      <div class="relative hidden text-center" data-quiz-result>
-        <span class="inline-grid place-items-center w-14 h-14 rounded-card mx-auto" data-result-icon></span>
-        <h3 class="mt-5 text-2xl sm:text-3xl" data-result-title>Результат перевірки</h3>
-        <p class="mt-3 text-muted max-w-lg mx-auto" data-result-text></p>
-        {/* Ліміт рахується за редакцією, що діяла до 1 серпня 2026. Поки
-             не опубліковано параметри нової моделі, показуємо число як
-             орієнтир і одразу поруч кажемо, за якою редакцією воно
-             пораховане, — інакше вийшло б, що сайт називає точну суму за
-             правилами, яких уже немає. */}
-
-        <div class="mt-4 mx-auto max-w-lg rounded-card border border-border-strong bg-raised px-4 py-3 text-left text-sm leading-relaxed hidden" data-result-roi></div>
-
-        <p class="mt-4 mx-auto max-w-lg rounded-card border border-border bg-surface px-4 py-3 text-left text-xs text-muted leading-relaxed hidden" data-result-note>
-          {quizNote}
+    {/* Інтро */}
+    <div class="relative text-center" data-quiz-intro>
+      <IconTile icon="sparkles" size={14} class="mx-auto" />
+      <p class="mt-5 font-display font-semibold text-xl sm:text-2xl">{totalSteps} питань — і ви побачите свій ліміт</p>
+      <p class="mt-3 text-muted max-w-md mx-auto">Займе близько хвилини — результат одразу на екрані.</p>
+      <button type="button" class="btn btn-primary mt-7" data-quiz-start data-js-only>Почати тест</button>
+      <noscript>
+        <p class="mt-7 mx-auto max-w-md rounded-card border border-border bg-surface px-4 py-3 text-base text-muted">
+          Тест працює лише з увімкненим JavaScript. Без нього залиште <TextLink href="#lead">заявку у формі нижче</TextLink>, і ми порахуємо ліміт разом.
         </p>
+      </noscript>
+    </div>
 
-        {/* Захоплення контакту */}
-        <form method="post" action="/submit" class="mt-7 max-w-md mx-auto text-left" data-quiz-form>
-          <div class="absolute -left-[9999px]" aria-hidden="true">
-            <label>Не заповнюйте<input type="text" name="hp_gp_2026" tabindex="-1" autocomplete="off" /></label>
-          </div>
-          <input type="hidden" name="requestId" data-request-id />
-          <p class="text-sm text-muted mb-3 text-center">Надішлемо розрахунок і план дій:</p>
-          <div class="grid sm:grid-cols-2 gap-3">
-            <label class="block text-sm font-medium">Ім’я
-            <input id="quiz-name" name="name" autocomplete="name" type="text" required maxlength={LEAD_LIMITS.name} placeholder="Ім’я"
-              class="field mt-1.5 w-full" /></label>
-            <div>
-              <label for="quiz-phone" class="block text-sm font-medium mb-1.5">Телефон</label>
-              <input id="quiz-phone" name="phone" autocomplete="tel" type="tel" required inputmode="tel" value="+380" placeholder="+380 __ ___ __ __"
-                class="field w-full"
-                aria-describedby="quiz-phone-error" data-quiz-phone />
-              <p id="quiz-phone-error" class="field-error hidden" role="alert" data-quiz-phone-error>Введіть коректний номер у форматі +380XXXXXXXXX</p>
-            </div>
-          </div>
-          <label class="flex items-start gap-2.5 text-xs text-muted mt-3">
-            <input type="checkbox" name="consent" required class="mt-0.5 w-4 h-4 accent-accent shrink-0" />
-            <span>Погоджуюсь на обробку персональних даних згідно з <a href="/privacy/" class="text-accent underline">політикою</a></span>
-          </label>
-          <button type="submit" class="btn btn-primary w-full mt-4" data-quiz-submit>Отримати розрахунок</button>
-          <p class="mt-3 text-sm text-danger text-center hidden" role="alert" data-quiz-error data-tg={site.telegram}></p>
-        </form>
+    {/* Кроки */}
+    <div class="relative hidden" data-quiz-steps>
+      {/* Прогрес */}
+      <div class="flex items-center justify-between text-sm text-muted mb-2">
+        <span data-quiz-counter>Питання 1 з {totalSteps}</span>
+        <button type="button" class="hover:text-ink" data-quiz-back hidden>← Назад</button>
+      </div>
+      <div class="h-1.5 rounded-full bg-border overflow-hidden">
+        <div class="h-full bg-ink transition-all duration-300" style="width:20%" data-quiz-progress></div>
+      </div>
 
-        <div class="hidden mt-4" data-quiz-thanks>
-          <span class="inline-grid place-items-center w-14 h-14 rounded-full bg-success/15 text-success mx-auto">
-            <Icon name="check-circle" size={28} />
-          </span>
-          <p class="mt-4 text-lg font-display font-semibold">Заявку надіслано. Зв’яжемося з вами в робочий час.</p>
+      {questions.map((question, qi) => (
+        <div class={qi === 0 ? 'mt-7' : 'mt-7 hidden'} data-quiz-q={qi}>
+          <h3 class="text-xl sm:text-2xl font-display font-semibold">{question.q}</h3>
+          <div class="mt-5 grid gap-3">
+            {question.options.map((opt) => (
+              <button
+                type="button"
+                class="text-left rounded-xl border border-border bg-surface px-5 py-4 hover:border-border-strong transition-colors flex items-center justify-between group"
+                data-quiz-opt data-key={question.key} data-value={opt}
+              >
+                <span>{opt}</span>
+                <Icon name="arrow-right" size={18} class="text-muted group-hover:text-accent transition-colors" />
+              </button>
+            ))}
+          </div>
         </div>
+      ))}
+
+      {/* Передостанній крок: підстави для надбавок (мультивибір — вони сумуються) */}
+      <div class="mt-7 hidden" data-quiz-q={questions.length} data-quiz-grounds>
+        <h3 class="text-xl sm:text-2xl font-display font-semibold">
+          Що з переліченого стосується вас або вашого проєкту?
+        </h3>
+        <p class="mt-2 text-sm text-muted">
+          Кожен пункт додає відсотки до базової суми, і вони підсумовуються. Позначайте все, що підходить.
+        </p>
+        <div class="mt-5 grid gap-2.5">
+          {bonusGrounds.map((g) => (
+            <label
+              class="flex items-start gap-3 text-left rounded-xl border border-border bg-surface px-5 py-4 cursor-pointer hover:border-border-strong transition-colors has-[:disabled]:opacity-55 has-[:disabled]:cursor-not-allowed has-[:disabled]:hover:border-border"
+              data-ground-row
+            >
+              <Checkbox
+                data-ground
+                value={g.id}
+                data-pct={g.pct}
+                data-label={g.label}
+                data-short={g.short}
+                data-requires-entity={g.requiresEntity ? '' : undefined}
+              />
+              <span class="flex-1 min-w-0">
+                <span class="block text-base leading-snug">{g.label}</span>
+                {g.hint && <span class="block mt-1 text-xs text-muted leading-relaxed">{g.hint}</span>}
+                {g.requiresEntity && (
+                  <span class="mt-1 text-xs text-ink leading-relaxed hidden" data-entity-note>
+                    Недоступно, поки ви не зареєстровані: цю підставу враховують за статусом на дату подання заяви.
+                  </span>
+                )}
+              </span>
+              <span class="font-display font-semibold text-ink text-sm shrink-0">+{g.pct}%</span>
+            </label>
+          ))}
+          <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-raised px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
+            <Checkbox data-ground-none />
+            <span class="text-base leading-snug font-medium">Нічого з переліченого</span>
+          </label>
+        </div>
+        <button type="button" class="btn btn-primary w-full mt-5" data-quiz-next>Далі</button>
+      </div>
+
+      {/* Останній крок: блокуючі умови (мультивибір) */}
+      <div class="mt-7 hidden" data-quiz-q={questions.length + 1} data-quiz-blockers>
+        <h3 class="text-xl sm:text-2xl font-display font-semibold">
+          Позначте те, що стосується вас або вашого бізнесу
+        </h3>
+        <p class="mt-2 text-sm text-muted">
+          Ці умови банк-партнер перевіряє першими — ще до того, як хтось прочитає ваш бізнес-план.
+        </p>
+        <div class="mt-5 grid gap-2.5">
+          {hardBlockers.map((b) => (
+            <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-surface px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
+              <Checkbox data-blocker value={b.id} data-label={b.label} />
+              <span class="text-base leading-snug">{b.label}</span>
+            </label>
+          ))}
+        </div>
+
+        {/* Окремим блоком, бо це інша природа: не автоматична відмова,
+             а бали ділової репутації, які банк рахує на першому етапі. */}
+        <p class="mt-6 text-sm font-medium">А це впливає на бали перевірки в банку:</p>
+        <div class="mt-2.5 grid gap-2.5">
+          {softBlockers.map((b) => (
+            <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-surface/60 px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
+              <Checkbox data-soft value={b.id} data-label={b.label} />
+              <span class="text-base leading-snug text-muted">{b.label}</span>
+            </label>
+          ))}
+          <label class="flex items-start gap-3 text-left rounded-xl border border-border bg-raised px-5 py-4 cursor-pointer hover:border-border-strong transition-colors">
+            <Checkbox data-blocker-none />
+            <span class="text-base leading-snug font-medium">Нічого з переліченого</span>
+          </label>
+        </div>
+        <button type="button" class="btn btn-primary w-full mt-5" data-quiz-finish>Показати результат</button>
+      </div>
+    </div>
+
+    {/* Результат */}
+    <div class="relative hidden text-center" data-quiz-result>
+      <span class="inline-grid place-items-center w-14 h-14 rounded-card mx-auto" data-result-icon></span>
+      <h3 class="mt-5 text-2xl sm:text-3xl" data-result-title>Результат перевірки</h3>
+      <p class="mt-3 text-muted max-w-lg mx-auto" data-result-text></p>
+      {/* Ліміт рахується за редакцією, що діяла до 1 серпня 2026. Поки
+           не опубліковано параметри нової моделі, показуємо число як
+           орієнтир і одразу поруч кажемо, за якою редакцією воно
+           пораховане, — інакше вийшло б, що сайт називає точну суму за
+           правилами, яких уже немає. */}
+
+      <div class="mt-4 mx-auto max-w-lg rounded-card border border-border-strong bg-raised px-4 py-3 text-left text-sm leading-relaxed hidden" data-result-roi></div>
+
+      <p class="mt-4 mx-auto max-w-lg rounded-card border border-border bg-surface px-4 py-3 text-left text-xs text-muted leading-relaxed hidden" data-result-note>
+        {quizNote}
+      </p>
+
+      {/* Захоплення контакту */}
+      <form method="post" action="/submit" class="mt-7 max-w-md mx-auto text-left" data-quiz-form>
+        <div class="absolute -left-[9999px]" aria-hidden="true">
+          <label>Не заповнюйте<input type="text" name="hp_gp_2026" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <input type="hidden" name="requestId" data-request-id />
+        <p class="text-sm text-muted mb-3 text-center">Надішлемо розрахунок і план дій:</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="block text-sm font-medium">Ім’я
+          <input id="quiz-name" name="name" autocomplete="name" type="text" required maxlength={LEAD_LIMITS.name} placeholder="Ім’я"
+            class="field mt-1.5 w-full" /></label>
+          <div>
+            <FieldLabel for="quiz-phone">Телефон</FieldLabel>
+            <input id="quiz-phone" name="phone" autocomplete="tel" type="tel" required inputmode="tel" value="+380" placeholder="+380 __ ___ __ __"
+              class="field w-full"
+              aria-describedby="quiz-phone-error" data-quiz-phone />
+            <p id="quiz-phone-error" class="field-error hidden" role="alert" data-quiz-phone-error>Введіть коректний номер у форматі +380XXXXXXXXX</p>
+          </div>
+        </div>
+        <label class="flex items-start gap-2.5 text-xs text-muted mt-3">
+          <Checkbox dense name="consent" required />
+          <span>Погоджуюсь на обробку персональних даних згідно з <TextLink href="/privacy/" variant="plain">політикою</TextLink></span>
+        </label>
+        <button type="submit" class="btn btn-primary w-full mt-4" data-quiz-submit>Отримати розрахунок</button>
+        <p class="mt-3 text-sm text-danger text-center hidden" role="alert" data-quiz-error data-tg={site.telegram}></p>
+      </form>
+
+      <div class="hidden mt-4" data-quiz-thanks>
+        <span class="inline-grid place-items-center w-14 h-14 rounded-full bg-success/15 text-success mx-auto">
+          <Icon name="check-circle" size={28} />
+        </span>
+        <p class="mt-4 text-lg font-display font-semibold">Заявку надіслано. Зв’яжемося з вами в робочий час.</p>
       </div>
     </div>
   </div>
-</section>
+</Section>
 
 <script>
   import { trackEvent } from '../lib/analytics';

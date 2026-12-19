@@ -6,10 +6,12 @@
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import PageHero from '../components/PageHero.astro';
+import PageHero from '../components/ui/PageHero.astro';
 import ContactButtons from '../components/ContactButtons.astro';
 import { LEAD_FAILURE_REASONS } from '../lib/lead-form-post.js';
 import { LEAD_LIMITS } from '../lib/lead-validation.js';
+import Section from '../components/ui/Section.astro';
+import TextLink from '../components/ui/TextLink.astro';
 
 const reasonText: Record<string, string> = {
   name: 'У заявці не вказано ім’я.',
@@ -40,15 +42,13 @@ if (missing.length) throw new Error(`Немає тексту для причин
       </p>
     ))}
   </PageHero>
-  <section class="py-8 md:py-14">
-    <div class="container-site container-text">
-      <p>
-        Поверніться до форми кнопкою «Назад» у браузері: введене зазвичай зберігається. Перевірте поля й надішліть ще раз.
-      </p>
-      <p class="mt-4">Або напишіть нам напряму, відповімо в робочий час.</p>
-      <ContactButtons class="mt-6 !max-w-[640px]" />
-      <p class="mt-6"><a href="/#lead" class="text-accent underline underline-offset-4">Відкрити форму заявки заново</a></p>
-    </div>
-  </section>
+  <Section containerClass="container-text">
+    <p>
+      Поверніться до форми кнопкою «Назад» у браузері: введене зазвичай зберігається. Перевірте поля й надішліть ще раз.
+    </p>
+    <p class="mt-4">Або напишіть нам напряму, відповімо в робочий час.</p>
+    <ContactButtons class="mt-6 !max-w-[640px]" />
+    <p class="mt-6"><TextLink href="/#lead">Відкрити форму заявки заново</TextLink></p>
+  </Section>
   <SiteFooter slot="footer" />
 </Layout>

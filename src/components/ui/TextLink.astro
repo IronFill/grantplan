@@ -1,0 +1,19 @@
+---
+// Текстове посилання. Акцентний колір і підкреслення означають «тут можна натиснути».
+//   standalone (типово): окреме посилання в рядку, списку чи під карткою.
+//   inline: посилання всередині абзацу, з тоншим підкресленням.
+//   plain: службове посилання в дрібному тексті (згода, контакти).
+//   <TextLink href="/poslugy/">Що входить у наші послуги</TextLink>
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  variant?: 'standalone' | 'inline' | 'plain';
+}
+const { variant = 'standalone', class: extra, ...rest } = Astro.props;
+const look = {
+  standalone: 'text-accent underline underline-offset-4',
+  inline: 'text-accent underline underline-offset-2 decoration-accent/40 hover:decoration-accent',
+  plain: 'text-accent underline',
+}[variant];
+---
+<a class:list={[look, extra]} {...rest}><slot /></a>

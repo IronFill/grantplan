@@ -1,0 +1,35 @@
+---
+// Заголовок блоку сторінки: надзаголовок (необовʼязковий), h2 і лід.
+// Лід передаємо вмістом компонента:
+//   <SectionHeader eyebrow="Скільки коштує" title="Тарифи">Текст ліда.</SectionHeader>
+import Eyebrow from './Eyebrow.astro';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  /** Ширина колонки заголовка: md (типово) у блоках головної, lg на довідкових
+      сторінках, none коли заголовок стоїть усередині іншої колонки чи картки. */
+  width?: 'md' | 'lg' | 'none';
+  /** Розмір ліда: lg (18 px, типово) або base (16 px) на довідкових сторінках. */
+  leadSize?: 'lg' | 'base';
+  /** id заголовка, якщо на нього посилається aria-labelledby блоку. */
+  id?: string;
+}
+const { title, eyebrow, width = 'md', leadSize = 'lg', id } = Astro.props;
+const hasLead = Astro.slots.has('default');
+const headingClass = eyebrow ? 'mt-2' : undefined;
+const leadClass = leadSize === 'lg' ? 'mt-3 text-muted text-lg' : 'mt-3 text-muted';
+---
+{width === 'none' ? (
+  <>
+    {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+    <h2 id={id} class={headingClass}>{title}</h2>
+    {hasLead && <p class={leadClass}><slot /></p>}
+  </>
+) : (
+  <div class={width === 'lg' ? 'reveal max-w-3xl' : 'reveal max-w-2xl'}>
+    {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+    <h2 id={id} class={headingClass}>{title}</h2>
+    {hasLead && <p class={leadClass}><slot /></p>}
+  </div>
+)}

@@ -1,0 +1,17 @@
+---
+// Посилання зі стрілкою: перехід до докладнішої сторінки під карткою чи блоком.
+//   <ArrowLink href="/keisy/" class="mt-3">Дивитись кейс</ArrowLink>
+// Зовнішній відступ (mt-*) задає class; md для посилання під цілим блоком.
+import type { HTMLAttributes } from 'astro/types';
+import Icon from '../Icon.astro';
+
+interface Props extends HTMLAttributes<'a'> {
+  size?: 'sm' | 'md';
+}
+const { size = 'sm', class: extra, ...rest } = Astro.props;
+const look =
+  size === 'md'
+    ? 'py-1 inline-flex items-center gap-2 text-accent font-display font-semibold hover:gap-3 transition-all'
+    : 'py-1 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:gap-2 transition-all';
+---
+<a class:list={[look, extra]} {...rest}><slot /><Icon name="arrow-right" size={size === 'md' ? 18 : 15} /></a>

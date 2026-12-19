@@ -12,6 +12,8 @@ import RiskAccordion from '../components/RiskAccordion.astro';
 import Icon from '../components/Icon.astro';
 import { rejections } from '../data/rejections';
 import { site } from '../data/site';
+import Section from '../components/ui/Section.astro';
+import Badge from '../components/ui/Badge.astro';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -39,9 +41,7 @@ const schema = {
   <section class="relative pt-28 md:pt-36 pb-8 md:pb-14 border-b border-border/70">
     <div class="container-site container-text">
       <Breadcrumbs />
-      <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
-        <Icon name="alert-triangle" size={14} class="text-ink" /> Довідник · причини відмов
-      </span>
+      <Badge icon="alert-triangle">Довідник · причини відмов</Badge>
       <h1 class="mt-4">
         Чому відмовляють у гранті «Власна справа»
       </h1>
@@ -53,46 +53,44 @@ const schema = {
 
   {/* Тіло: список причин + липкий зміст праворуч. Сторінка тримає ту саму
        ширину контейнера, що й шапка/футер і головна. */}
-  <section class="py-8 md:py-14">
-    <div class="container-site lg:grid lg:grid-cols-[minmax(0,1fr)_260px] gap-10 lg:gap-16 items-start">
-      <div class="space-y-4">
-      {rejections.map((r) => (
-        <article id={`prychyna-${r.n}`} class="reveal scroll-mt-24 rounded-card bg-surface border border-border p-6 md:p-7">
-          <div class="flex items-start gap-4">
-            <span class="inline-grid place-items-center w-10 h-10 rounded-xl bg-raised text-ink font-display font-semibold shrink-0">{r.n}</span>
-            <div>
-              <h2 class="text-xl font-display font-semibold">{r.title}</h2>
-              <p class="mt-3 text-muted">
-                <span class="text-ink font-medium">Причина: </span>{r.cause}
-              </p>
-              <p class="mt-2 text-muted flex gap-2">
-                <Icon name="check-circle" size={20} class="text-success shrink-0 mt-0.5" />
-                <span><span class="text-ink font-medium">Як уникаємо: </span>{r.avoid}</span>
-              </p>
-              {r.guideHref && (
-                <a href={r.guideHref} class="mt-3 py-1 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:gap-2 transition-all">
-                  {r.guideLabel} <Icon name="arrow-right" size={14} />
-                </a>
-              )}
-            </div>
+  <Section containerClass="lg:grid lg:grid-cols-[minmax(0,1fr)_260px] gap-10 lg:gap-16 items-start">
+    <div class="space-y-4">
+    {rejections.map((r) => (
+      <article id={`prychyna-${r.n}`} class="reveal scroll-mt-24 rounded-card bg-surface border border-border p-6 md:p-7">
+        <div class="flex items-start gap-4">
+          <span class="inline-grid place-items-center w-10 h-10 rounded-xl bg-raised text-ink font-display font-semibold shrink-0">{r.n}</span>
+          <div>
+            <h2 class="text-xl font-display font-semibold">{r.title}</h2>
+            <p class="mt-3 text-muted">
+              <span class="text-ink font-medium">Причина: </span>{r.cause}
+            </p>
+            <p class="mt-2 text-muted flex gap-2">
+              <Icon name="check-circle" size={20} class="text-success shrink-0 mt-0.5" />
+              <span><span class="text-ink font-medium">Як уникаємо: </span>{r.avoid}</span>
+            </p>
+            {r.guideHref && (
+              <a href={r.guideHref} class="mt-3 py-1 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:gap-2 transition-all">
+                {r.guideLabel} <Icon name="arrow-right" size={14} />
+              </a>
+            )}
           </div>
-        </article>
-      ))}
+        </div>
+      </article>
+    ))}
 
-      <div class="reveal rounded-card bg-raised border border-border-strong p-6 md:p-7">
-        <p class="text-muted">
-          <span class="text-ink font-semibold">Головне:</span> фінплан, кошторис і підготовку до співбесіди варто перевірити разом: цифри мають узгоджуватися, а заявник — розуміти свої розрахунки. Це не замінює перевірку відповідності умовам програми.
-        </p>
-      </div>
-      </div>
-
-      <ArticleAside
-        items={rejections.map((r) => ({ href: `#prychyna-${r.n}`, label: `${r.n}. ${r.title}` }))}
-        ctaTitle="Уже отримали відмову?"
-        ctaText="Розберемо саме вашу причину і скажемо, чи є сенс подаватись повторно. Безкоштовно."
-      />
+    <div class="reveal rounded-card bg-raised border border-border-strong p-6 md:p-7">
+      <p class="text-muted">
+        <span class="text-ink font-semibold">Головне:</span> фінплан, кошторис і підготовку до співбесіди варто перевірити разом: цифри мають узгоджуватися, а заявник — розуміти свої розрахунки. Це не замінює перевірку відповідності умовам програми.
+      </p>
     </div>
-  </section>
+    </div>
+
+    <ArticleAside
+      items={rejections.map((r) => ({ href: `#prychyna-${r.n}`, label: `${r.n}. ${r.title}` }))}
+      ctaTitle="Уже отримали відмову?"
+      ctaText="Розберемо саме вашу причину і скажемо, чи є сенс подаватись повторно. Безкоштовно."
+    />
+  </Section>
 
   {/* Обидва блоки переїхали з головної: там вони забирали ~3.9 екрана,
        а по темі це продовження саме цієї сторінки — де ми зупиняємо

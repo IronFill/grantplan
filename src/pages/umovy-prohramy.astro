@@ -13,6 +13,12 @@ import Icon from '../components/Icon.astro';
 import { getProgramStatus } from '../data/program';
 import GrantTabs from '../components/GrantTabs.astro';
 import { site } from '../data/site';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Section from '../components/ui/Section.astro';
+import Badge from '../components/ui/Badge.astro';
+import IconTile from '../components/ui/IconTile.astro';
+import TextLink from '../components/ui/TextLink.astro';
+import ArrowLink from '../components/ui/ArrowLink.astro';
 
 const status = getProgramStatus();
 
@@ -261,9 +267,7 @@ const schema = {
     <div class="container-site">
       <div class="max-w-3xl">
         <Breadcrumbs />
-        <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
-          <Icon name="landmark" size={14} class="text-ink" /> Довідка за офіційними джерелами
-        </span>
+        <Badge icon="landmark">Довідка за офіційними джерелами</Badge>
         <h1 class="mt-4">
           Умови гранту «Власна справа» у 2026 році
         </h1>
@@ -290,281 +294,229 @@ const schema = {
   <GrantTabs />
 
   {/* Головне попередження: програма оновлюється */}
-  <section class="py-8 md:py-14">
-    <div class="container-site">
-      <div class="reveal rounded-card-lg border border-border-strong bg-raised p-6 md:p-7">
-        <div class="flex items-start gap-4">
-          <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-raised text-ink shrink-0">
-            <Icon name="alert-triangle" size={22} />
-          </span>
-          <div class="max-w-2xl">
-            <h2 class="text-xl font-display font-semibold">{status.noticeTitle}</h2>
-            <p class="mt-3 text-muted leading-relaxed">{status.noticeText}</p>
-            <p class="mt-3 text-muted leading-relaxed">{status.actionLine}</p>
-            <div class="mt-5 grid sm:grid-cols-2 gap-4">
-              <div class="rounded-card-sm border border-border bg-surface p-4">
-                <div class="text-sm text-muted">Старт бізнесу</div>
-                <div class="mt-1 font-display font-semibold text-lg text-ink">100 000 – 300 000 ₴</div>
-                <div class="mt-1 text-sm text-success">з можливістю збільшення до 500 000 ₴</div>
-              </div>
-              <div class="rounded-card-sm border border-border bg-surface p-4">
-                <div class="text-sm text-muted">Масштабування</div>
-                <div class="mt-1 font-display font-semibold text-lg text-ink">500 000 – 1 500 000 ₴</div>
-                <div class="mt-1 text-sm text-success">з можливістю збільшення до 2 500 000 ₴</div>
-              </div>
+  <Section>
+    <div class="reveal rounded-card-lg border border-border-strong bg-raised p-6 md:p-7">
+      <div class="flex items-start gap-4">
+        <IconTile icon="alert-triangle" class="shrink-0" />
+        <div class="max-w-2xl">
+          <h2 class="text-xl font-display font-semibold">{status.noticeTitle}</h2>
+          <p class="mt-3 text-muted leading-relaxed">{status.noticeText}</p>
+          <p class="mt-3 text-muted leading-relaxed">{status.actionLine}</p>
+          <div class="mt-5 grid sm:grid-cols-2 gap-4">
+            <div class="rounded-card-sm border border-border bg-surface p-4">
+              <div class="text-sm text-muted">Старт бізнесу</div>
+              <div class="mt-1 font-display font-semibold text-lg text-ink">100 000 – 300 000 ₴</div>
+              <div class="mt-1 text-sm text-success">з можливістю збільшення до 500 000 ₴</div>
             </div>
-            <p class="mt-4 text-base text-muted">
-              Розмір фінансування залежатиме від кількості створених робочих місць, регіону, галузі та категорії заявника. Точні параметри визначає редакція порядку, чинна на дату подання, — саме її ми звіряємо перед кожною заявкою.
-            </p>
-            <a href="/blog/onovlennya-vlasna-sprava-veresen-2026/" class="mt-4 py-1 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:gap-2 transition-all">
-              Детальніше про перехід на нову модель <Icon name="arrow-right" size={15} />
-            </a>
+            <div class="rounded-card-sm border border-border bg-surface p-4">
+              <div class="text-sm text-muted">Масштабування</div>
+              <div class="mt-1 font-display font-semibold text-lg text-ink">500 000 – 1 500 000 ₴</div>
+              <div class="mt-1 text-sm text-success">з можливістю збільшення до 2 500 000 ₴</div>
+            </div>
           </div>
+          <p class="mt-4 text-base text-muted">
+            Розмір фінансування залежатиме від кількості створених робочих місць, регіону, галузі та категорії заявника. Точні параметри визначає редакція порядку, чинна на дату подання, — саме її ми звіряємо перед кожною заявкою.
+          </p>
+          <ArrowLink href="/blog/onovlennya-vlasna-sprava-veresen-2026/" class="mt-4">Детальніше про перехід на нову модель</ArrowLink>
         </div>
       </div>
     </div>
-  </section>
+  </Section>
 
   {/* Бонуси до бази */}
-  <section class="py-8 md:py-14 border-t border-border/70">
-    <div class="container-site">
-      <div class="reveal max-w-3xl">
-        <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Надбавки підсумовуються</span>
-        <h2 class="mt-2">Система бонусів до бази</h2>
-        <p class="mt-3 text-muted">
-          Максимум — 500 000 ₴ для старту власної справи і 2 500 000 ₴ для масштабування. Якщо підходить кілька умов одразу, відсотки підсумовуються.
-        </p>
-      </div>
+  <Section border="top">
+    <SectionHeader eyebrow="Надбавки підсумовуються" title="Система бонусів до бази" width="lg" leadSize="base">
+      Максимум — 500 000 ₴ для старту власної справи і 2 500 000 ₴ для масштабування. Якщо підходить кілька умов одразу, відсотки підсумовуються.
+    </SectionHeader>
 
-      <div class="mt-8 grid sm:grid-cols-2 gap-4">
-        {bonuses.map((b) => (
-          <div class="reveal rounded-card bg-surface border border-border p-5">
-            <div class="flex items-center gap-3">
-              <span class="inline-grid place-items-center h-10 px-3 rounded-xl bg-raised text-ink font-display font-semibold text-lg shrink-0">{b.pct}</span>
-              <span class="font-medium">{b.title}</span>
-            </div>
-            <p class="mt-3 text-base text-muted leading-relaxed">{b.text}</p>
+    <div class="mt-8 grid sm:grid-cols-2 gap-4">
+      {bonuses.map((b) => (
+        <div class="reveal rounded-card bg-surface border border-border p-5">
+          <div class="flex items-center gap-3">
+            <span class="inline-grid place-items-center h-10 px-3 rounded-xl bg-raised text-ink font-display font-semibold text-lg shrink-0">{b.pct}</span>
+            <span class="font-medium">{b.title}</span>
           </div>
-        ))}
-      </div>
+          <p class="mt-3 text-base text-muted leading-relaxed">{b.text}</p>
+        </div>
+      ))}
     </div>
-  </section>
+  </Section>
 
   {/* Суми */}
-  <section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">
-    <div class="container-site">
-      <div class="reveal max-w-3xl">
-        <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Ліміти фінансування</span>
-        <h2 class="mt-2">{status.sumsHeading}</h2>
-        <p class="mt-3 text-muted">{status.sumsIntro}</p>
-      </div>
+  <Section border="top" tone="soft">
+    <SectionHeader eyebrow="Ліміти фінансування" title={status.sumsHeading} width="lg" leadSize="base">{status.sumsIntro}</SectionHeader>
 
-      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {sums.map((s) => (
-          <div class="reveal rounded-card bg-surface border border-border p-5 flex flex-col">
-            <div class="flex items-center gap-2.5">
-              <Icon name="wallet" size={20} class="text-ink shrink-0" />
-              <span class="font-medium">{s.label}</span>
-            </div>
-            <div class="mt-3 font-display font-semibold text-xl text-ink">{s.base}</div>
-            {s.front && <div class="mt-1 text-sm text-success">{s.front}</div>}
-            <p class="mt-3 text-sm text-muted leading-relaxed">{s.note}</p>
+    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {sums.map((s) => (
+        <div class="reveal rounded-card bg-surface border border-border p-5 flex flex-col">
+          <div class="flex items-center gap-2.5">
+            <Icon name="wallet" size={20} class="text-ink shrink-0" />
+            <span class="font-medium">{s.label}</span>
           </div>
-        ))}
-      </div>
-
+          <div class="mt-3 font-display font-semibold text-xl text-ink">{s.base}</div>
+          {s.front && <div class="mt-1 text-sm text-success">{s.front}</div>}
+          <p class="mt-3 text-sm text-muted leading-relaxed">{s.note}</p>
+        </div>
+      ))}
     </div>
-  </section>
+
+  </Section>
 
   {/* Процедура */}
-  <section class="py-8 md:py-14 border-t border-border/70">
-    <div class="container-site">
-      <div class="reveal max-w-3xl">
-        <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Процедура подання</span>
-        <h2 class="mt-2">Як проходить розгляд заявки</h2>
-        <p class="mt-3 text-muted">
-          Офіційна процедура складається з п’яти етапів. Державний центр зайнятості ухвалює рішення протягом 20 календарних днів після кінцевого строку подання заяв за відповідний період.
-        </p>
-      </div>
+  <Section border="top">
+    <SectionHeader eyebrow="Процедура подання" title="Як проходить розгляд заявки" width="lg" leadSize="base">
+      Офіційна процедура складається з п’яти етапів. Державний центр зайнятості ухвалює рішення протягом 20 календарних днів після кінцевого строку подання заяв за відповідний період.
+    </SectionHeader>
 
-      <ol class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
-        {steps.map((s, i) => (
-          <li class="reveal card-hover flex flex-col rounded-card bg-surface border border-border p-6" style={`transition-delay:${i * 60}ms`}>
-            <div class="flex items-center justify-between">
-              <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-raised text-ink">
-                <Icon name={s.icon} size={22} />
-              </span>
-              <span class="font-display font-semibold text-2xl text-muted">{s.n}</span>
-            </div>
-            <h3 class="mt-5 text-lg font-display font-semibold">{s.title}</h3>
-            <p class="mt-2.5 text-base text-muted leading-relaxed flex-1">{s.text}</p>
-            <div class="mt-5 pt-4 border-t border-border/70 flex items-center gap-2 text-xs font-medium text-ink">
-              <Icon name="clock" size={14} /> {s.meta}
-            </div>
-          </li>
-        ))}
-      </ol>
+    <ol class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+      {steps.map((s, i) => (
+        <li class="reveal card-hover flex flex-col rounded-card bg-surface border border-border p-6" style={`transition-delay:${i * 60}ms`}>
+          <div class="flex items-center justify-between">
+            <IconTile icon={s.icon} />
+            <span class="font-display font-semibold text-2xl text-muted">{s.n}</span>
+          </div>
+          <h3 class="mt-5 text-lg font-display font-semibold">{s.title}</h3>
+          <p class="mt-2.5 text-base text-muted leading-relaxed flex-1">{s.text}</p>
+          <div class="mt-5 pt-4 border-t border-border/70 flex items-center gap-2 text-xs font-medium text-ink">
+            <Icon name="clock" size={14} /> {s.meta}
+          </div>
+        </li>
+      ))}
+    </ol>
 
-      <p class="reveal mt-6 text-base text-muted max-w-3xl">
-        Якщо бізнес-план повертають на доопрацювання, виправлений документ потрібно подати протягом 10 робочих днів із моменту отримання повідомлення — і лише один раз. Типові питання співбесіди — на сторінці
-        <a href="/spivbesida/" class="text-accent underline underline-offset-2 decoration-accent/40 hover:decoration-accent">«Питання на співбесіді»</a>.
-      </p>
-    </div>
-  </section>
+    <p class="reveal mt-6 text-base text-muted max-w-3xl">
+      Якщо бізнес-план повертають на доопрацювання, виправлений документ потрібно подати протягом 10 робочих днів із моменту отримання повідомлення — і лише один раз. Типові питання співбесіди — на сторінці
+      <TextLink href="/spivbesida/" variant="inline">«Питання на співбесіді»</TextLink>.
+    </p>
+  </Section>
 
   {/* Бали */}
-  <section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">
-    <div class="container-site">
-      <div class="reveal max-w-3xl">
-        <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Бальна система</span>
-        <h2 class="mt-2">Як рахують бали</h2>
-        <p class="mt-3 text-muted">
-          Рішення ухвалюється не «на око»: заявка отримує підсумковий бал, і саме він визначає результат.
-        </p>
-      </div>
+  <Section border="top" tone="soft">
+    <SectionHeader eyebrow="Бальна система" title="Як рахують бали" width="lg" leadSize="base">
+      Рішення ухвалюється не «на око»: заявка отримує підсумковий бал, і саме він визначає результат.
+    </SectionHeader>
 
-      <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {scoring.map((s) => (
-          <div class="reveal rounded-card bg-surface border border-border p-5 text-center lg:text-left">
-            <div class="font-display font-semibold text-2xl text-ink tabular-nums">{s.value}</div>
-            <div class="mt-2 text-sm text-muted leading-snug">{s.label}</div>
-          </div>
-        ))}
-      </div>
-
-      <div class="reveal mt-6 rounded-card border border-border bg-raised p-5 md:p-6 max-w-3xl">
-        <p class="text-base text-muted leading-relaxed">
-          <span class="text-ink font-medium">Що це означає на практиці.</span> Найбільша вага — у перевірки ділової репутації, і саме там заявку «зрізають» ще до співбесіди: результат 98 балів або менше на цьому етапі є самостійною підставою для відмови. Тому чистота кредитної історії, відсутність боргів і прозорість заявника важать не менше, ніж сама ідея.
-        </p>
-        <p class="mt-3 text-base text-muted">
-          * Постанова передбачає підвищувальний коефіцієнт 1,25 до балів банківської перевірки для окремих категорій (ветерани, суб’єкти ветеранського підприємництва) — застосовність саме до вашого випадку варто уточнити на консультації.
-        </p>
-        <p class="mt-2 text-base text-muted">
-          ** Максимальної кількості балів постанова не встановлює: пункт 16 Порядку віддає критерії оцінювання та необхідну кількість балів на визначення Мінекономіки окремим актом. Тому наведені тут 99, 50 і 130 — це саме пороги з постанови, а не частки від якоїсь «максимальної» суми.
-        </p>
-      </div>
+    <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+      {scoring.map((s) => (
+        <div class="reveal rounded-card bg-surface border border-border p-5 text-center lg:text-left">
+          <div class="font-display font-semibold text-2xl text-ink tabular-nums">{s.value}</div>
+          <div class="mt-2 text-sm text-muted leading-snug">{s.label}</div>
+        </div>
+      ))}
     </div>
-  </section>
 
-  {/* Обов'язки */}
-  <section class="py-8 md:py-14 border-t border-border/70">
-    <div class="container-site">
-      <div class="reveal max-w-3xl">
-        <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Договірні зобов’язання</span>
-        <h2 class="mt-2">Що ви зобов’язані після отримання коштів</h2>
-        <p class="mt-3 text-muted">
-          Грант — безповоротний лише за умови виконання договору. Це головне, що варто зрозуміти до подання заявки.
-        </p>
-      </div>
-
-      <div class="mt-8 grid md:grid-cols-2 gap-4">
-        {duties.map((d) => (
-          <div class="reveal rounded-card bg-surface border border-border p-6">
-            <div class="flex items-start gap-3">
-              <span class="inline-grid place-items-center w-10 h-10 rounded-xl bg-raised text-ink shrink-0">
-                <Icon name={d.icon} size={20} />
-              </span>
-              <div>
-                <div class="font-display font-semibold">{d.t}</div>
-                <p class="mt-2 text-base text-muted leading-relaxed">{d.d}</p>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <p class="reveal mt-6 text-base text-muted max-w-3xl">
-        Детальний розбір строків, звітності та що станеться, якщо закрити бізнес раніше або потрапити під мобілізацію — на сторінці
-        <a href="/pislya-hrantu/" class="text-accent underline underline-offset-2 decoration-accent/40 hover:decoration-accent">«Що буде після гранту»</a>.
+    <div class="reveal mt-6 rounded-card border border-border bg-raised p-5 md:p-6 max-w-3xl">
+      <p class="text-base text-muted leading-relaxed">
+        <span class="text-ink font-medium">Що це означає на практиці.</span> Найбільша вага — у перевірки ділової репутації, і саме там заявку «зрізають» ще до співбесіди: результат 98 балів або менше на цьому етапі є самостійною підставою для відмови. Тому чистота кредитної історії, відсутність боргів і прозорість заявника важать не менше, ніж сама ідея.
+      </p>
+      <p class="mt-3 text-base text-muted">
+        * Постанова передбачає підвищувальний коефіцієнт 1,25 до балів банківської перевірки для окремих категорій (ветерани, суб’єкти ветеранського підприємництва) — застосовність саме до вашого випадку варто уточнити на консультації.
+      </p>
+      <p class="mt-2 text-base text-muted">
+        ** Максимальної кількості балів постанова не встановлює: пункт 16 Порядку віддає критерії оцінювання та необхідну кількість балів на визначення Мінекономіки окремим актом. Тому наведені тут 99, 50 і 130 — це саме пороги з постанови, а не частки від якоїсь «максимальної» суми.
       </p>
     </div>
-  </section>
+  </Section>
+
+  {/* Обов'язки */}
+  <Section border="top">
+    <SectionHeader eyebrow="Договірні зобов’язання" title="Що ви зобов’язані після отримання коштів" width="lg" leadSize="base">
+      Грант — безповоротний лише за умови виконання договору. Це головне, що варто зрозуміти до подання заявки.
+    </SectionHeader>
+
+    <div class="mt-8 grid md:grid-cols-2 gap-4">
+      {duties.map((d) => (
+        <div class="reveal rounded-card bg-surface border border-border p-6">
+          <div class="flex items-start gap-3">
+            <IconTile icon={d.icon} size={10} class="shrink-0" />
+            <div>
+              <div class="font-display font-semibold">{d.t}</div>
+              <p class="mt-2 text-base text-muted leading-relaxed">{d.d}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p class="reveal mt-6 text-base text-muted max-w-3xl">
+      Детальний розбір строків, звітності та що станеться, якщо закрити бізнес раніше або потрапити під мобілізацію — на сторінці
+      <TextLink href="/pislya-hrantu/" variant="inline">«Що буде після гранту»</TextLink>.
+    </p>
+  </Section>
 
   {/* Відмови + заборони */}
-  <section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">
-    <div class="container-site grid lg:grid-cols-2 gap-6 lg:gap-8">
-      <div class="reveal rounded-card-lg bg-surface border border-border p-6 md:p-7">
-        <div class="flex items-center gap-3">
-          <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-raised text-ink shrink-0">
-            <Icon name="shield-alert" size={22} />
-          </span>
-          <h2 class="text-xl font-display font-semibold">Підстави для відмови</h2>
-        </div>
-        <ul class="mt-5 space-y-3">
-          {refusals.map((r) => (
-            <li class="flex items-start gap-3 text-sm text-muted leading-relaxed">
-              <Icon name="x" size={16} class="text-ink shrink-0 mt-1" />
-              <span>{r}</span>
-            </li>
-          ))}
-        </ul>
-        <p class="mt-5 pt-5 border-t border-border/70 text-sm text-muted">
-          Детальний розбір кожної причини з прикладами — у нашій статті
-          <a href="/prychyny-vidmov/" class="text-accent underline underline-offset-2 decoration-accent/40 hover:decoration-accent">«Чому відмовляють у гранті»</a>.
-        </p>
+  <Section border="top" tone="soft" containerClass="grid lg:grid-cols-2 gap-6 lg:gap-8">
+    <div class="reveal rounded-card-lg bg-surface border border-border p-6 md:p-7">
+      <div class="flex items-center gap-3">
+        <IconTile icon="shield-alert" class="shrink-0" />
+        <h2 class="text-xl font-display font-semibold">Підстави для відмови</h2>
       </div>
-
-      <div class="reveal rounded-card-lg bg-surface border border-border p-6 md:p-7">
-        <div class="flex items-center gap-3">
-          <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-raised text-ink shrink-0">
-            <Icon name="ban" size={22} />
-          </span>
-          <h2 class="text-xl font-display font-semibold">Що не можна фінансувати</h2>
-        </div>
-        <ul class="mt-5 space-y-3">
-          {bans.map((b) => (
-            <li class="flex items-start gap-3 text-sm text-muted leading-relaxed">
-              <Icon name="x" size={16} class="text-ink shrink-0 mt-1" />
-              <span>{b}</span>
-            </li>
-          ))}
-        </ul>
-        <p class="mt-5 pt-5 border-t border-border/70 text-base text-muted leading-relaxed">
-          Перелік обмежень ширший за ці три позиції й залежить від редакції порядку та обраних КВЕДів. Непрофільні та заборонені види діяльності ми відсікаємо ще на безкоштовному аудиті — до того, як ви витратите час на підготовку документів.
-        </p>
-      </div>
+      <ul class="mt-5 space-y-3">
+        {refusals.map((r) => (
+          <li class="flex items-start gap-3 text-sm text-muted leading-relaxed">
+            <Icon name="x" size={16} class="text-ink shrink-0 mt-1" />
+            <span>{r}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-5 pt-5 border-t border-border/70 text-sm text-muted">
+        Детальний розбір кожної причини з прикладами — у нашій статті
+        <TextLink href="/prychyny-vidmov/" variant="inline">«Чому відмовляють у гранті»</TextLink>.
+      </p>
     </div>
-  </section>
+
+    <div class="reveal rounded-card-lg bg-surface border border-border p-6 md:p-7">
+      <div class="flex items-center gap-3">
+        <IconTile icon="ban" class="shrink-0" />
+        <h2 class="text-xl font-display font-semibold">Що не можна фінансувати</h2>
+      </div>
+      <ul class="mt-5 space-y-3">
+        {bans.map((b) => (
+          <li class="flex items-start gap-3 text-sm text-muted leading-relaxed">
+            <Icon name="x" size={16} class="text-ink shrink-0 mt-1" />
+            <span>{b}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-5 pt-5 border-t border-border/70 text-base text-muted leading-relaxed">
+        Перелік обмежень ширший за ці три позиції й залежить від редакції порядку та обраних КВЕДів. Непрофільні та заборонені види діяльності ми відсікаємо ще на безкоштовному аудиті — до того, як ви витратите час на підготовку документів.
+      </p>
+    </div>
+  </Section>
 
   {/* Офіційні джерела */}
-  <section class="py-8 md:py-14 border-t border-border/70">
-    <div class="container-site">
-      <div class="reveal max-w-3xl">
-        <span class="text-ink font-display font-semibold text-sm uppercase tracking-wide">Перевірте самі</span>
-        <h2 class="mt-2">Офіційні джерела</h2>
-        <p class="mt-3 text-muted">
-          Ми — приватна консалтингова практика, а не державна установа. Усе, що написано вище, — переказ відкритої інформації. Якщо між цією сторінкою та офіційним джерелом виникне розбіжність, чинним є офіційне джерело.
+  <Section border="top">
+    <SectionHeader eyebrow="Перевірте самі" title="Офіційні джерела" width="lg" leadSize="base">
+      Ми — приватна консалтингова практика, а не державна установа. Усе, що написано вище, — переказ відкритої інформації. Якщо між цією сторінкою та офіційним джерелом виникне розбіжність, чинним є офіційне джерело.
+    </SectionHeader>
+
+    <div class="mt-8 grid md:grid-cols-2 gap-4">
+      {sources.map((s) => (
+        <a
+          href={s.href}
+          target="_blank"
+          rel="noopener nofollow"
+          class="reveal card-hover group flex flex-col rounded-card bg-surface border border-border p-6"
+        >
+          <div class="flex items-start justify-between gap-4">
+            <span class="font-display font-semibold group-hover:text-accent transition-colors">{s.t}</span>
+            <Icon name="external-link" size={18} class="text-muted shrink-0 mt-1" />
+          </div>
+          <p class="mt-2.5 text-base text-muted leading-relaxed flex-1">{s.d}</p>
+          <span class="mt-4 pt-3 border-t border-border/70 text-xs font-medium text-ink">{s.host}</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="reveal mt-8 rounded-card border border-border bg-raised p-6 max-w-3xl">
+      <div class="flex items-start gap-3">
+        <Icon name="shield-check" size={20} class="text-success shrink-0 mt-0.5" />
+        <p class="text-base text-muted leading-relaxed">
+          <span class="text-ink font-medium">Наша позиція.</span> Рішення про надання гранту ухвалює виключно Державна служба зайнятості. Жоден консультант не може його гарантувати чи прискорити — і той, хто обіцяє протилежне, вводить вас в оману. Ми відповідаємо лише за те, що справді від нас залежить: якість бізнес-плану, обґрунтованість кошторису і вашу готовність до співбесіди.
         </p>
       </div>
-
-      <div class="mt-8 grid md:grid-cols-2 gap-4">
-        {sources.map((s) => (
-          <a
-            href={s.href}
-            target="_blank"
-            rel="noopener nofollow"
-            class="reveal card-hover group flex flex-col rounded-card bg-surface border border-border p-6"
-          >
-            <div class="flex items-start justify-between gap-4">
-              <span class="font-display font-semibold group-hover:text-accent transition-colors">{s.t}</span>
-              <Icon name="external-link" size={18} class="text-muted shrink-0 mt-1" />
-            </div>
-            <p class="mt-2.5 text-base text-muted leading-relaxed flex-1">{s.d}</p>
-            <span class="mt-4 pt-3 border-t border-border/70 text-xs font-medium text-ink">{s.host}</span>
-          </a>
-        ))}
-      </div>
-
-      <div class="reveal mt-8 rounded-card border border-border bg-raised p-6 max-w-3xl">
-        <div class="flex items-start gap-3">
-          <Icon name="shield-check" size={20} class="text-success shrink-0 mt-0.5" />
-          <p class="text-base text-muted leading-relaxed">
-            <span class="text-ink font-medium">Наша позиція.</span> Рішення про надання гранту ухвалює виключно Державна служба зайнятості. Жоден консультант не може його гарантувати чи прискорити — і той, хто обіцяє протилежне, вводить вас в оману. Ми відповідаємо лише за те, що справді від нас залежить: якість бізнес-плану, обґрунтованість кошторису і вашу готовність до співбесіди.
-          </p>
-        </div>
-      </div>
     </div>
-  </section>
+  </Section>
 
   <LeadForm />
 

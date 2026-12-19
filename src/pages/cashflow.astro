@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import LeadForm from '../components/LeadForm.astro';
+import TextLink from '../components/ui/TextLink.astro';
 const fields = [
   { name: 'cash', label: 'Доступні гроші на старті, грн', help: 'Сума, якою вже можете скористатися. Очікуваний грант сюди не додавайте.', value: 200000, max: 100000000 },
   { name: 'setup', label: 'Разові витрати до відкриття, грн', help: 'Обладнання, ремонт, доставка та інші стартові платежі.', value: 140000, max: 100000000 },
@@ -77,7 +78,7 @@ const fields = [
         <p class="mt-3 text-muted">Продажі після відкриття сталі. Усі оплати та пов’язані змінні витрати припадають на той самий місяць. Внесіть податки й платежі за позиками до відповідних виплат самостійно. Майбутні гранти, сезонність, відстрочки та касові розриви всередині місяця потребують окремого плану.</p>
         <p class="mt-3 text-muted">Навчальна модель показує рух грошей. Прибуток, право на грант і рішення комісії вона не визначає. Додатний залишок залежить від ваших припущень.</p>
       </details>
-      <p class="mt-6"><a class="text-accent underline underline-offset-4" href="/blog/yak-pereviryty-koshtorys/">Як перевірити кількість, ціни та доставку в кошторисі</a></p>
+      <p class="mt-6"><TextLink href="/blog/yak-pereviryty-koshtorys/">Як перевірити кількість, ціни та доставку в кошторисі</TextLink></p>
     </section>
     <LeadForm />
   <SiteFooter slot="footer" />

@@ -9,6 +9,8 @@ import AudiencePreparation from '../../components/AudiencePreparation.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import { audiences } from '../../data/audiences';
 import { getProgramStatus } from '../../data/program';
+import Section from '../../components/ui/Section.astro';
+import IconTile from '../../components/ui/IconTile.astro';
 
 const status = getProgramStatus();
 
@@ -88,24 +90,20 @@ const { a } = Astro.props;
   </section>
 
   {/* Чому саме для цієї аудиторії */}
-  <section class="py-8 md:py-14 border-t border-border/70 bg-surface/30">
-    <div class="container-site">
-      {/* Заголовок секції: без нього сторінка стрибала з h1 одразу на h3
-           у картках, а сама секція лишалась без назви. */}
-      <h2 class="reveal max-w-2xl">{a.sectionTitle}</h2>
-      <div class="mt-8 grid md:grid-cols-3 gap-5">
-        {a.points.map((p) => (
-          <article class="reveal rounded-card bg-surface border border-border p-6">
-            <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-raised text-ink">
-              <Icon name="check-circle" size={22} />
-            </span>
-            <h3 class="mt-5 text-lg font-display font-semibold">{p.title}</h3>
-            <p class="mt-2.5 text-muted text-base">{p.text}</p>
-          </article>
-        ))}
-      </div>
+  <Section border="top" tone="soft">
+    {/* Заголовок секції: без нього сторінка стрибала з h1 одразу на h3
+         у картках, а сама секція лишалась без назви. */}
+    <h2 class="reveal max-w-2xl">{a.sectionTitle}</h2>
+    <div class="mt-8 grid md:grid-cols-3 gap-5">
+      {a.points.map((p) => (
+        <article class="reveal rounded-card bg-surface border border-border p-6">
+          <IconTile icon="check-circle" />
+          <h3 class="mt-5 text-lg font-display font-semibold">{p.title}</h3>
+          <p class="mt-2.5 text-muted text-base">{p.text}</p>
+        </article>
+      ))}
     </div>
-  </section>
+  </Section>
 
   <AudiencePreparation slug={a.slug} />
   <LeadForm />

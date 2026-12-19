@@ -5,6 +5,7 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import MobileCta from '../../components/MobileCta.astro';
 import { site } from '../../data/site';
+import TextLink from '../../components/ui/TextLink.astro';
 
 const url = import.meta.env.PUBLIC_SUPABASE_URL ?? '';
 const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '';
@@ -63,8 +64,8 @@ const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? '';
       </div>
 
       <p class="mt-6 max-w-xl text-base text-muted leading-relaxed">
-        Доступ видає власник вручну. Якщо у вас його ще немає, напишіть у <a href={site.telegram} target="_blank" rel="noopener" class="text-accent underline underline-offset-4">Telegram</a>.
-        Пошту ми використовуємо лише для входу, докладніше в <a href="/privacy/" class="text-accent underline underline-offset-4">політиці конфіденційності</a>.
+        Доступ видає власник вручну. Якщо у вас його ще немає, напишіть у <TextLink href={site.telegram} target="_blank" rel="noopener">Telegram</TextLink>.
+        Пошту ми використовуємо лише для входу, докладніше в <TextLink href="/privacy/">політиці конфіденційності</TextLink>.
       </p>
     </div>
   </section>
