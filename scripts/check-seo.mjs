@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TITLE_MAX, DESCRIPTION_MAX, DESCRIPTION_MIN, declaredModifiedDate } from '../src/lib/seo.js';
 
 const dist = process.argv[2] || fileURLToPath(new URL('../dist/', import.meta.url));
 const origin = 'https://grantplan.com.ua';
@@ -10,6 +11,12 @@ const titles = new Map();
 const descriptionsSeen = new Map();
 const routes = new Map();
 const sitemapUrls = new Set();
+const lastmods = new Map();
+// Pages hidden from search are not shown in results, so only a sanity cap applies to them.
+const HIDDEN_TITLE_MAX = 120;
+const HIDDEN_DESCRIPTION_MAX = 320;
+// A page built late in the evening may carry tomorrow's date in another time zone.
+const latestDate = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 const decode = value => value.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const attrs = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(m => [m[1], decode(m[2])]));
 function* files(dir) {
@@ -23,9 +30,15 @@ if (!fs.existsSync(dist)) throw new Error('Missing build directory; run npm run 
 for (const file of files(dist)) {
   const relative = path.relative(dist, file).split(path.sep).join('/');
   if (/^sitemap.*\.xml$/.test(relative)) {
-    for (const m of fs.readFileSync(file, 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)) {
+    const xml = fs.readFileSync(file, 'utf8');
+    for (const m of xml.matchAll(/<loc>(.*?)<\/loc>/g)) {
       const url = decode(m[1]);
       if (!url.endsWith('.xml')) sitemapUrls.add(url);
+    }
+    for (const m of xml.matchAll(/<url>(.*?)<\/url>/gs)) {
+      const loc = m[1].match(/<loc>(.*?)<\/loc>/)?.[1];
+      const lastmod = m[1].match(/<lastmod>(.*?)<\/lastmod>/)?.[1];
+      if (loc && lastmod !== undefined) lastmods.set(decode(loc), lastmod.trim());
     }
   }
   if (!file.endsWith('.html')) continue;
@@ -35,8 +48,14 @@ for (const file of files(dist)) {
   const canonicalTags = [...html.matchAll(/<link\b[^>]*>/g)].map(m => attrs(m[0])).filter(a => a.rel === 'canonical');
   const canonical = canonicalTags[0]?.href;
   const noindex = metas.some(a => a.name === 'robots' && /\bnoindex\b/.test(a.content || ''));
-  routes.set(route || '/', { html, file, canonical, noindex });
+  routes.set(route || '/', { html, file, canonical, noindex, declared: declaredModifiedDate(html) });
   const fail = message => errors.push(`${relative}: ${message}`);
+  const missingAsset = value => {
+    try {
+      const url = new URL(value);
+      return url.origin === origin && !fs.existsSync(path.join(dist, decodeURIComponent(url.pathname)));
+    } catch { return true; }
+  };
   if (html.includes('\uFFFD')) fail('damaged UTF-8 text');
   if (!/<html\b[^>]*\blang="uk"/.test(html)) fail('missing Ukrainian document language');
   const pageTitles = [...html.matchAll(/<title>(.*?)<\/title>/gs)];
@@ -50,8 +69,10 @@ for (const file of files(dist)) {
   const descriptions = metas.filter(a => a.name === 'description');
   if (descriptions.length !== 1 || !descriptions[0].content?.trim()) fail('expected one non-empty description');
   const description = descriptions[0]?.content?.trim() || '';
-  if (title.length > 120) fail(`title is ${title.length} characters; this is far beyond what search results can show`);
-  if (description && (description.length < 30 || description.length > 320)) fail(`description is ${description.length} characters; expected a real summary between 30 and 320`);
+  const titleMax = noindex ? HIDDEN_TITLE_MAX : TITLE_MAX;
+  if (title.length > titleMax) fail(`title is ${title.length} characters; the limit is ${titleMax}, search results cut longer titles`);
+  const descriptionMax = noindex ? HIDDEN_DESCRIPTION_MAX : DESCRIPTION_MAX;
+  if (description && (description.length < DESCRIPTION_MIN || description.length > descriptionMax)) fail(`description is ${description.length} characters; expected a real summary between ${DESCRIPTION_MIN} and ${descriptionMax}`);
   if (!noindex && description) {
     if (descriptionsSeen.has(description)) fail(`duplicate description also used by ${descriptionsSeen.get(description)}`);
     descriptionsSeen.set(description, relative);
@@ -67,22 +88,37 @@ for (const file of files(dist)) {
     let data;
     try { data = JSON.parse(m[1]); } catch { fail('invalid JSON-LD'); continue; }
     for (const item of [].concat(data)) {
+      if (item?.['@type'] === 'ProfessionalService') {
+        // Without a logo and an image the business markup is incomplete for search engines.
+        for (const [key, value] of [['logo', item.logo?.url ?? item.logo], ['image', item.image]]) {
+          if (typeof value !== 'string' || !value) fail(`ProfessionalService needs ${key}`);
+          else if (missingAsset(value)) fail(`ProfessionalService ${key} points to a missing file`);
+        }
+      }
       if (item?.['@type'] !== 'BreadcrumbList') continue;
       const list = item.itemListElement;
       if (!Array.isArray(list) || list.length < 2 || list.some(entry => !entry?.name || !entry?.item)) fail('BreadcrumbList needs at least two items with name and item');
     }
   }
   for (const meta of metas.filter(a => a.property === 'og:image')) {
-    try {
-      const image = new URL(meta.content);
-      if (image.origin === origin && !fs.existsSync(path.join(dist, decodeURIComponent(image.pathname)))) fail('missing Open Graph image asset');
-    } catch { fail('invalid Open Graph image URL'); }
+    try { new URL(meta.content); } catch { fail('invalid Open Graph image URL'); continue; }
+    if (missingAsset(meta.content)) fail('missing Open Graph image asset');
   }
 }
 for (const [route, page] of routes) {
   const label = path.relative(dist, page.file);
   if (page.noindex && sitemapUrls.has(page.canonical)) errors.push(`${label}: noindex page included in sitemap`);
   if (!page.noindex && !sitemapUrls.has(page.canonical)) errors.push(`${label}: indexable page missing from sitemap`);
+  // The sitemap date must be the date the page itself declares: a date nobody can
+  // trace back to the page teaches search engines to ignore every date in the file.
+  const lastmod = lastmods.get(page.canonical);
+  if (page.declared && page.declared > latestDate) errors.push(`${label}: dateModified ${page.declared} is in the future`);
+  if (lastmod !== undefined && !/^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z|[+-]\d{2}:\d{2}))?$/.test(lastmod)) errors.push(`${label}: sitemap lastmod is not a date: ${lastmod}`);
+  else if (!page.noindex) {
+    if (page.declared && lastmod === undefined) errors.push(`${label}: page declares dateModified ${page.declared} but its sitemap entry has no lastmod`);
+    if (!page.declared && lastmod !== undefined) errors.push(`${label}: sitemap lastmod ${lastmod} is not backed by dateModified on the page`);
+    if (page.declared && lastmod !== undefined && lastmod.slice(0, 10) !== page.declared) errors.push(`${label}: sitemap lastmod ${lastmod.slice(0, 10)} differs from dateModified ${page.declared} on the page`);
+  }
   for (const m of page.html.matchAll(/href="([^"]+)"/g)) {
     let url;
     try { url = new URL(decode(m[1]), new URL(route.endsWith('/') ? route : route + '/', origin)); } catch { continue; }
@@ -127,4 +163,4 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`SEO checks passed: ${routes.size} HTML pages, ${sitemapUrls.size} sitemap URLs, metadata and fragment targets.`);
+console.log(`SEO checks passed: ${routes.size} HTML pages, ${sitemapUrls.size} sitemap URLs (${lastmods.size} with a date), metadata and fragment targets.`);

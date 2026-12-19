@@ -12,6 +12,7 @@ import {
   STATUS, KIND, effectiveStatus, formatAmount, formatPeriod, formatDate,
   visibleCategories, visibleEntities, visibleRegions, visibleSectors,
 } from '../../lib/granty.js';
+import { grantMetaTitle, grantMetaDescription } from '../../lib/granty-seo.js';
 import Badge from '../../components/ui/Badge.astro';
 import TextLink from '../../components/ui/TextLink.astro';
 
@@ -32,7 +33,15 @@ const cats = visibleCategories(p);
 const regions = visibleRegions(p);
 const sectors = visibleSectors(p);
 
-const description = p.short.length > 300 ? p.short.slice(0, 297).trimEnd() + '…' : p.short;
+// Дата перевірки стоїть на сторінці («Перевірено …»), тож вона ж і дата зміни для пошуковика
+// та для <lastmod> у sitemap (astro.config.mjs).
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: p.title,
+  url: new URL(`/granty/${p.id}/`, site.url).href,
+  dateModified: p.last_checked,
+};
 
 // Що входить у повну карточку. Самих даних тут немає: вони лежать у закритій базі.
 const locked = [
@@ -44,7 +53,7 @@ const locked = [
   'посилання на першоджерела: постанови й сторінки операторів',
 ];
 ---
-<Layout title={`${p.title} | Гранти ГрантПлан`} description={description} path={`/granty/${p.id}`}>
+<Layout title={grantMetaTitle(p)} description={grantMetaDescription(p)} path={`/granty/${p.id}`} crumbName={p.title} schema={[pageSchema]}>
   <SiteHeader slot="header" />
 
   <div data-grant-status data-status={p.status} data-opens={p.period.opens ?? ''} data-closes={p.period.closes ?? ''}>

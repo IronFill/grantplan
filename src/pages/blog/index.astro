@@ -8,10 +8,20 @@ import LeadForm from '../../components/LeadForm.astro';
 import ChecklistCta from '../../components/ChecklistCta.astro';
 import Icon from '../../components/Icon.astro';
 import { sortedBlogPosts } from '../../data/blog';
+import { site } from '../../data/site';
 import Section from '../../components/ui/Section.astro';
 import Badge from '../../components/ui/Badge.astro';
 
 const posts = sortedBlogPosts();
+
+// Перелік змінюється, коли вийшла або оновилась стаття: беремо найсвіжішу дату.
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Новини програми і практичні поради',
+  url: new URL('/blog/', site.url).href,
+  dateModified: posts.map((p) => p.updatedDate ?? p.date).sort().at(-1),
+};
 
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -20,6 +30,7 @@ const fmtDate = (iso: string) =>
   title="Новини гранту «Власна справа» і поради | ГрантПлан"
   description="Новини про зміни в програмі «Власна справа» з 1 вересня 2026 та практичні поради з підготовки бізнес-плану — КВЕД, кошторис, фінансова модель."
   path="/blog"
+  schema={[pageSchema]}
 >
   <SiteHeader slot="header" />
 
