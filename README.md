@@ -51,11 +51,12 @@ npm run check:a11y       # усі сторінки в браузері: axe-core
 │  ├─ assets/          # фото кейсів: розміри під екран робить збірка
 │  ├─ data/            # site.ts (плейсхолдери), faq.ts, case-pages/ (кейси)
 │  └─ styles/          # global.css (дизайн-токени @theme), правила в docs/design-system.md
-├─ public/             # favicon, og-default.png, robots.txt, llms.txt
+├─ public/             # favicon, robots.txt, llms.txt
+├─ integrations/       # og-images.mjs: картинки сторінок для соцмереж, їх малює збірка
 ├─ functions/          # Cloudflare Pages: submit.js, comments.js (прод)
 ├─ netlify/functions/  # Netlify: submit.mjs, comments.mts (запасний хостинг)
 ├─ .github/workflows/  # ci.yml — типи, тести, збірка, биті посилання
-└─ scripts/            # og.svg, check-links.mjs, test-*.mjs
+└─ scripts/            # check-*.mjs (перевірки готового сайту), test-*.mjs
 ```
 
 ---
@@ -204,7 +205,8 @@ Netlify Function треба перенести у Vercel-формат: ство�
 
 ## 6. SEO та аналітика
 
-- **Meta/OG/Twitter** — у `Layout.astro`, OG-картинка `public/og-default.png` (джерело `scripts/og.svg`, перегенерувати: `node -e "require('sharp')('scripts/og.svg').png().toFile('public/og-default.png')"`).
+- **Meta/OG/Twitter** — у `Layout.astro`.
+- **Картинка для соцмереж** — у кожної сторінки, відкритої для пошуку, власна: 1200×630, знак, назва розділу (блог, каталог грантів, відео) і заголовок сторінки. Малює їх збірка (`integrations/og-images.mjs`) у `dist/og/<шлях сторінки>.png`, тож нова стаття чи програма каталогу отримує картинку сама, а текст на ній береться з `og:title` і не розходиться зі сторінкою. Службові сторінки, закриті від пошуку, показують картку головної. Стара адреса `/og-default.png` лишається копією картки головної. Якщо в заголовку трапиться знак, якого немає в шрифтах сайту, збірка зупиниться й назве його. Свій готовий файл сторінці можна задати через `ogImage` у `Layout`. Перевіряють `npm run check:seo` (своя картинка в кожної сторінки, справжній розмір файла, вага до 300 КБ) і `scripts/test-og.mjs`.
 - **Заголовок і опис** — `<title>` до 60 знаків, опис до 160: довші пошуковик обрізає. Межі й помічники в `src/lib/seo.js`, перевіряє `npm run check:seo`. Якщо заголовок із хвостом «| ГрантПлан» не вміщається, хвіст прибираємо, а формулювання лишаємо: назву сайту пошуковик бере з розмітки `WebSite` на головній. Сторінки каталогу грантів вкладаються самі (`src/lib/granty-seo.js`), короткі назви для найдовших програм лежать там само.
 - **Schema.org** — `ProfessionalService` з логотипом (усі сторінки), `WebSite` + `FAQPage` + `Service` (головна), `Article` (статті), `WebPage` і `CollectionPage` з датою (каталог грантів, перелік блогу).
 - **Sitemap** — генерується автоматично (`sitemap-index.xml`), закриті від пошуку сторінки виключено. `<lastmod>` отримують лише сторінки, які самі оголошують дату зміни в JSON-LD (`dateModified`): статті блогу, програми каталогу, умови програми. Дата береться зі сторінки під час збірки (`astro.config.mjs`), вручну її в sitemap не пишуть. Сторінкам без дати `lastmod` не ставимо: дата збірки була б неправдою.

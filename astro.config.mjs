@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { declaredModifiedDate } from './src/lib/seo.js';
+import ogImages from './integrations/og-images.mjs';
 
 // Замените на реальный домен перед деплоем (см. README).
 const SITE = process.env.SITE_URL || 'https://grantplan.com.ua';
@@ -48,6 +49,8 @@ export default defineConfig({
   integrations: [
     // Має стояти перед sitemap: хуки виконуються в порядку списку.
     collectPageDates,
+    // Картинки для соцмереж: по одній на сторінку, малюються з готових сторінок після збірки.
+    ogImages(),
     sitemap({
       // Закриті від пошуку сторінки: службові та сторінки результату заявки.
       filter: (page) => !['/privacy', '/granty/kabinet', '/moderatsiia', '/diakuiemo', '/zaiavka-ne-nadislana']
