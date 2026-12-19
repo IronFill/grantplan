@@ -338,7 +338,8 @@ export function readPages(root) {
 export async function buildCards(root) {
   const pages = readPages(root);
   const owners = pages.filter((page) => isOgCardPath(page.image) && page.image === ogCardPath(page.route));
-  // Спершу перевірки, малювання потім: помилка в даних видна одразу, а не після хвилини роботи.
+  // Спершу перевірки, малювання потім: помилку в даних видно одразу, а не тоді, коли
+  // частину карток уже намальовано.
   const owned = new Set(owners.map((page) => page.image));
   const orphans = pages.filter((page) => isOgCardPath(page.image) && !owned.has(page.image));
   if (orphans.length) {
