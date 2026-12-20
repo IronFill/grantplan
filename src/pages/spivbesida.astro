@@ -20,6 +20,8 @@ import IconTile from '../components/ui/IconTile.astro';
 import TextLink from '../components/ui/TextLink.astro';
 import ArrowLink from '../components/ui/ArrowLink.astro';
 import PageHero from '../components/ui/PageHero.astro';
+import ArticleByline from '../components/ArticleByline.astro';
+import { authorSchema } from '../data/author';
 
 const categories = [
   {
@@ -68,7 +70,7 @@ const schema = {
   '@type': 'Article',
   headline: 'Співбесіда в центрі зайнятості за грантом «Власна справа»: типові питання',
   image: new URL(ogCardPath('/spivbesida'), site.url).href,
-  author: { '@type': 'Organization', name: 'ГрантПлан' },
+  author: authorSchema,
   publisher: {
     '@type': 'Organization',
     name: 'ГрантПлан',
@@ -92,7 +94,9 @@ const schema = {
     badgeIcon="mic"
     title="Співбесіда в центрі зайнятості: типові питання комісії"
     lead="Співбесіда додає до 50 балів, а підсумково для розгляду потрібно 130 — і саме на ній «сипляться» люди з непоганими планами: не можуть своїми словами пояснити цифри, які самі ж подали. Тут — за якими критеріями оцінює комісія і які питання ставлять найчастіше."
-  />
+  >
+    <ArticleByline class="mt-4" />
+  </PageHero>
 
   {/* Тіло статті: колонка тексту + липкий зміст праворуч. Раніше кожна
        секція була окремою колонкою max-w-3xl по центру, через що сторінка
