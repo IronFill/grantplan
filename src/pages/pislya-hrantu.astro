@@ -17,6 +17,7 @@ import SectionHeader from '../components/ui/SectionHeader.astro';
 import Section from '../components/ui/Section.astro';
 import IconTile from '../components/ui/IconTile.astro';
 import PageHero from '../components/ui/PageHero.astro';
+import TextLink from '../components/ui/TextLink.astro';
 import ArticleByline from '../components/ArticleByline.astro';
 import { authorSchema } from '../data/author';
 
@@ -103,8 +104,8 @@ const schema = {
     lead="Ця інструкція стосується грантів за Порядком надання грантів на започаткування або масштабування власної справи, який діє з 1 вересня 2026 року. Строк вашого проєкту — 2, 3 або 5 років. Його зазначають у заяві про приєднання до договору."
   >
     <p class="mt-3 text-muted leading-relaxed">
-      Якщо ви отримали грант за іншим порядком або раніше уклали договір, звірте строки з умовами саме вашої програми й договору.
-      <a class="underline" href="https://zakon.rada.gov.ua/laws/show/738-2022-%D0%BF/print#n2440">Постанова КМУ № 738, пункти 21–23 цього Порядку</a>.
+      Якщо ви отримали грант за іншим порядком або раніше уклали договір, звірте строки з умовами саме вашої програми й договору.{' '}
+      <TextLink href="https://zakon.rada.gov.ua/laws/show/738-2022-%D0%BF/print#n2440">Постанова КМУ № 738, пункти 21–23 цього Порядку</TextLink>.
     </p>
     <ArticleByline class="mt-4" />
   </PageHero>
@@ -118,7 +119,7 @@ const schema = {
     <SectionHeader eyebrow="Дії після рішення" title="Що потрібно зробити і коли" width="none" />
     <ol class="mt-8 space-y-4">
       {timeline.map((t, i) => (
-        <li class="reveal flex gap-4 rounded-card bg-surface border border-border p-6">
+        <li class="reveal flex gap-4 max-w-none rounded-card bg-surface border border-border p-6">
           <IconTile icon={t.icon} class="shrink-0" />
           <div>
             <div class="flex items-center gap-2">

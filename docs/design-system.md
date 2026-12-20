@@ -33,7 +33,7 @@
 | `PageHero` | Шапка внутрішньої сторінки: хлібні крихти, бейдж, `h1`, лід | `width="wide"` або `"text"`, `badge`, `badgeIcon`, слот `lead` |
 | `Badge` | Бейдж над заголовком (`variant="label"`) і позначка статусу чи рубрики (`variant="tag"`) | `tone`: `neutral`, `success`, `muted`; `size`; `icon` |
 | `IconTile` | Плашка з іконкою | `size` від 9 до 14, `tone="success"` |
-| `TextLink` | Посилання в тексті | `variant`: `standalone`, `inline`, `plain` |
+| `TextLink` | Посилання в тексті: колір акценту, суцільна лінія з відступом 4 px, однакове всюди | |
 | `ArrowLink` | Посилання зі стрілкою «далі» | `size="sm"` або `"md"` |
 | `FieldLabel` | Підпис над полем форми | `optional` для сірої примітки |
 | `Checkbox` | Прапорець | `dense` для дрібного підпису |

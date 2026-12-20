@@ -3,6 +3,7 @@ import Icon from './Icon.astro';
 import { tiers, rework } from '../data/pricing';
 import SectionHeader from './ui/SectionHeader.astro';
 import Section from './ui/Section.astro';
+import TextLink from './ui/TextLink.astro';
 
 const plans = [
   {
@@ -95,7 +96,7 @@ const plans = [
         {p.termsHref ? (
           <a
             href={p.termsHref}
-            class="mt-1 py-3 text-center text-sm text-muted hover:text-accent underline underline-offset-2"
+            class="mt-1 py-3 text-center text-sm text-muted hover:text-accent underline underline-offset-4"
             data-analytics={p.termsAnalytics}
           >
             Умови співпраці
@@ -118,7 +119,7 @@ const plans = [
     Два раунди правок стосуються погодженого завдання; новий напрям або зміна вихідних даних можуть потребувати окремої оцінки.
   </p>
   <p class="reveal mt-3 text-center">
-    <a href="/blog/yak-pereviryty-koshtorys/" class="text-sm text-accent underline underline-offset-2" data-analytics="click_budget_guide">Як перевірити кошторис: приклад із розрахунком</a>
+    <TextLink href="/blog/yak-pereviryty-koshtorys/" class="text-sm" data-analytics="click_budget_guide">Як перевірити кошторис: приклад із розрахунком</TextLink>
   </p>
   <details class="reveal mt-4 max-w-3xl mx-auto rounded-card border border-border bg-surface/60">
     <summary class="cursor-pointer list-none px-5 py-3.5 text-sm text-muted hover:text-ink transition-colors flex items-center justify-between gap-3">

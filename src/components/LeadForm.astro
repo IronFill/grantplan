@@ -139,7 +139,7 @@ import Checkbox from './ui/Checkbox.astro';
             <div>
               <label class="flex items-start gap-3 text-sm text-muted">
                 <Checkbox name="consent" required aria-describedby="lf-consent-error" />
-                <span>Погоджуюсь на обробку персональних даних згідно з <TextLink href="/privacy/" variant="plain">політикою конфіденційності</TextLink> <span class="text-ink">*</span></span>
+                <span>Погоджуюсь на обробку персональних даних згідно з <TextLink href="/privacy/">політикою конфіденційності</TextLink> <span class="text-ink">*</span></span>
               </label>
               <p id="lf-consent-error" class="field-error hidden" role="alert" data-consent-error>Потрібна згода на обробку персональних даних.</p>
             </div>
@@ -444,7 +444,7 @@ import Checkbox from './ui/Checkbox.astro';
         }
         const tg = leadError?.dataset.tg || '';
         if (leadError) {
-          leadError.innerHTML = `Не вдалося надіслати автоматично. Напишіть нам у <a href="${tg}" target="_blank" rel="noopener" class="underline font-semibold">Telegram</a> або зателефонуйте.`;
+          leadError.innerHTML = `Не вдалося надіслати автоматично. Напишіть нам у <a href="${tg}" target="_blank" rel="noopener" class="underline underline-offset-4 font-semibold">Telegram</a> або зателефонуйте.`;
           leadError.classList.remove('hidden');
         }
       }

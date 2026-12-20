@@ -55,7 +55,7 @@ const stages = [
 
   <ol class="mt-10 grid md:grid-cols-2 gap-5 items-stretch">
     {stages.map((s, i) => (
-      <li class="reveal card-hover relative flex flex-col rounded-card bg-surface border border-border p-6 md:p-7" style={`transition-delay:${i * 60}ms`}>
+      <li class="reveal card-hover relative flex flex-col max-w-none rounded-card bg-surface border border-border p-6 md:p-7" style={`transition-delay:${i * 60}ms`}>
         <div class="flex items-center justify-between">
           <IconTile icon={s.icon} />
           <span class="font-display font-semibold text-2xl text-muted">{s.n}</span>

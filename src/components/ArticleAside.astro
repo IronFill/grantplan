@@ -63,6 +63,11 @@ const {
         const on = l.getAttribute('href') === `#${id}`;
         l.classList.toggle('border-border-strong', on);
         l.classList.toggle('border-transparent', !on);
+        // Текст поточного пункту темний: самої темнішої лінії зліва майже не видно.
+        l.classList.toggle('text-ink', on);
+        l.classList.toggle('text-muted', !on);
+        if (on) l.setAttribute('aria-current', 'location');
+        else l.removeAttribute('aria-current');
       });
     }
 

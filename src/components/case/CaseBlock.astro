@@ -214,9 +214,9 @@ const td = 'py-3.5 px-5';
     <h2 class={heading}>{block.title}</h2>
     <ul class="mt-6 space-y-3">
       {block.items.map((item) => (
-        <li class="reveal flex items-start gap-3 rounded-card bg-surface border border-border p-5">
+        <li class="reveal flex items-start gap-3 max-w-none rounded-card bg-surface border border-border p-5">
           <Icon name="check-circle" size={22} class="text-success shrink-0 mt-0.5" />
-          <span>{item}</span>
+          <p>{item}</p>
         </li>
       ))}
     </ul>
