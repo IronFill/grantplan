@@ -114,7 +114,8 @@ const UI_RULES = [
   ['Badge', (_tag, set) => all(set, 'inline-flex', 'items-center', 'rounded-full', 'border', 'border-border', 'bg-surface', 'px-3', 'py-1', 'text-xs', 'text-muted')],
   ['Badge variant="tag"', (_tag, set) => all(set, 'inline-flex', 'items-center', 'rounded-full', 'font-medium', 'py-1') && (set.has('px-2.5') || set.has('px-3'))],
   ['IconTile', (_tag, set, next) => next === 'Icon' && all(set, 'inline-grid', 'place-items-center') && (all(set, 'bg-raised', 'text-ink') || all(set, 'bg-success/10', 'text-success'))],
-  ['TextLink', (tag, set) => tag.name === 'a' && (all(set, 'text-accent', 'underline', 'underline-offset-4') || all(set, 'text-accent', 'underline', 'underline-offset-2', 'decoration-accent/40') || (set.size === 2 && all(set, 'text-accent', 'underline')))],
+  // Посилання з акцентним кольором і підкресленням: лише через TextLink, щоб підкреслення було одне.
+  ['TextLink', (tag, set) => tag.name === 'a' && all(set, 'text-accent', 'underline')],
   ['ArrowLink', (tag, set) => tag.name === 'a' && all(set, 'inline-flex', 'items-center', 'text-accent', 'transition-all') && (set.has('hover:gap-2') || set.has('hover:gap-3'))],
   ['FieldLabel', (tag, set) => tag.name === 'label' && all(set, 'block', 'text-sm', 'font-medium', 'mb-1.5')],
   ['Checkbox', (tag, set) => tag.name === 'input' && all(set, 'w-4', 'h-4', 'accent-accent')],

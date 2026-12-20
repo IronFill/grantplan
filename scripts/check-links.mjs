@@ -55,11 +55,24 @@ const broken = [];
 // тобто кожен такий перехід робить зайвий запит. Сторінки сайту живуть за
 // адресами зі слешем (/poslugy/), тож і посилатись треба так само.
 const noSlash = [];
+// Слово, склеєне з посиланням («на сторінці«Питання…»», «договору.Постанова»).
+// Astro прибирає перенос рядка між текстом і тегом <a>/<TextLink> з нового
+// рядка, тож пробіл перед посиланням треба ставити явно: {' '} у кінці рядка.
+const glued = [];
+const textOf = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
 
 for (const page of pages) {
   const html = fs.readFileSync(page, 'utf8');
   if (html.includes('\uFFFD')) {
     broken.push(`  ${path.relative(DIST, page)}: damaged UTF-8 text`);
+  }
+  const body = (html.match(/<body[\s\S]*<\/body>/) || [''])[0].replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, '');
+  for (const m of body.matchAll(/[\p{L}\p{N}.,:;!?»)](<a\b[^>]*>)([\s\S]*?)<\/a>/gu)) {
+    const before = textOf(body.slice(Math.max(0, m.index - 80), m.index + 1)).slice(-24);
+    glued.push(`  ${path.relative(DIST, page)}: …${before}|${textOf(m[2]).slice(0, 30)}`);
+  }
+  for (const m of body.matchAll(/<\/a>[\p{L}\p{N}«(]/gu)) {
+    glued.push(`  ${path.relative(DIST, page)}: …${textOf(body.slice(Math.max(0, m.index - 80), m.index + 30)).slice(-40)}`);
   }
   const links = [...html.matchAll(/(href|action)="([^"]+)"/g)].map((m) => [m[1], m[2]]);
   for (const [attr, href] of links) {
@@ -89,4 +102,10 @@ if (noSlash.length) {
   process.exit(1);
 }
 
-console.log(`✓ Внутрішні посилання цілі й ведуть без редиректу (перевірено ${pages.length} сторінок)`);
+if (glued.length) {
+  console.error(`✗ Посилання злиплося з сусіднім словом (${glued.length}). Поставте пробіл явно: {' '} у кінці рядка перед посиланням`);
+  console.error(glued.join('\n'));
+  process.exit(1);
+}
+
+console.log(`✓ Внутрішні посилання цілі, ведуть без редиректу й відділені від тексту пробілом (перевірено ${pages.length} сторінок)`);
