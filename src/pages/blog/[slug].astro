@@ -9,15 +9,15 @@ import ChecklistCta from '../../components/ChecklistCta.astro';
 import Icon from '../../components/Icon.astro';
 import ArticleAside from '../../components/ArticleAside.astro';
 import PracticalGuides from '../../components/PracticalGuides.astro';
-import { blogPosts } from '../../data/blog';
+import { getBlogPosts } from '../../lib/blog';
 import { site } from '../../data/site';
 import { ogCardPath } from '../../lib/og-path.js';
 import Badge from '../../components/ui/Badge.astro';
 import TextLink from '../../components/ui/TextLink.astro';
 import ArrowLink from '../../components/ui/ArrowLink.astro';
 
-export function getStaticPaths() {
-  return blogPosts.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+export async function getStaticPaths() {
+  return (await getBlogPosts()).map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 
 const { p } = Astro.props;
