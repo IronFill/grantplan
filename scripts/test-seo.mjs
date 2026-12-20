@@ -56,6 +56,10 @@ const dir = fs.mkdtempSync(path.join(tempRoot, '.grantplan-seo-'));
 const valid = '<html lang="uk"><head><title>Example</title><meta name="description" content="A real description that is long enough for search results"><meta property="og:title" content="Example"><meta property="og:description" content="A real description"><meta property="og:image" content="https://example.com/image.png"><link rel="canonical" href="https://grantplan.com.ua/"><script type="application/ld+json">{"name":"Example"}</script></head><body><h1>Example</h1><a href="#lead">Audit</a><section id="lead" class="scroll-mt-24"></section></body></html>';
 const robots = 'User-agent: *\nAllow: /\nSitemap: https://grantplan.com.ua/sitemap-0.xml\n';
 const sitemap = '<urlset><url><loc>https://grantplan.com.ua/</loc></url></urlset>';
+// A page with Article markup needs a named person as author and the same name in a visible byline.
+const author = '"author":{"@type":"Person","name":"Олександр","url":"https://grantplan.com.ua/pro-nas/"}';
+const byline = '<p class="text-sm" data-article-byline>Автор: <a href="/pro-nas/">Олександр</a>, грантовий консультант ГрантПлан</p>';
+const articlePage = (fields = '') => valid.replace('{"name":"Example"}', `{"@type":"Article",${author}${fields && ',' + fields}}`).replace('<h1>Example</h1>', '<h1>Example</h1>' + byline);
 function run(html, xml = sitemap, robotsText = robots) {
   fs.writeFileSync(path.join(dir, 'index.html'), html);
   fs.writeFileSync(path.join(dir, 'sitemap-0.xml'), xml);
@@ -100,9 +104,21 @@ try {
   const hidden = valid.replace('</head>', '<meta name="robots" content="noindex"></head>').replace('<title>Example</title>', `<title>${'x'.repeat(100)}</title>`);
   assert.equal(run(hidden, '<urlset></urlset>').status, 0, 'a hidden page may have a longer title');
   assert.equal(run(valid.replace('{"name":"Example"}', '{"@type":"ProfessionalService","logo":{"url":"https://example.com/l.png"},"image":"https://example.com/i.png"}')).status, 0, 'an organisation with logo and image must pass');
+  assert.equal(run(articlePage()).status, 0, 'an article by a named person with a byline must pass');
+  const authorCases = [
+    ['article by the organisation', run(articlePage().replace(author, '"author":{"@type":"Organization","name":"ГрантПлан"}')), /Article author must be a Person with name and url/],
+    ['article without an author', run(articlePage().replace(author, '"name":"x"')), /Article author must be a Person with name and url/],
+    ['person without a bio page', run(articlePage().replace(',"url":"https://grantplan.com.ua/pro-nas/"', '')), /Article author must be a Person with name and url/],
+    ['article without a byline', run(articlePage().replace(byline, '')), /Article page must show the author byline/],
+    ['byline names someone else', run(articlePage().replace('>Олександр</a>', '>Світлана</a>')), /Article page must show the author byline/],
+  ];
+  for (const [name, result, message] of authorCases) {
+    assert.equal(result.status, 1, `${name} must fail`);
+    assert.match(result.stderr, message, name);
+  }
 
   // Sitemap dates must be the dates the pages declare themselves.
-  const dated = valid.replace('{"name":"Example"}', '{"@type":"Article","dateModified":"2026-09-11"}');
+  const dated = articlePage('"dateModified":"2026-09-11"');
   const withLastmod = (value) => `<urlset><url><loc>https://grantplan.com.ua/</loc><lastmod>${value}</lastmod></url></urlset>`;
   assert.equal(run(dated, withLastmod('2026-09-11T00:00:00.000Z')).status, 0, 'matching lastmod must pass');
   assert.equal(run(dated, withLastmod('2026-09-11')).status, 0, 'a date-only lastmod must pass');
@@ -111,7 +127,7 @@ try {
     ['lastmod differs from the page', run(dated, withLastmod('2026-09-12T00:00:00.000Z')), /lastmod 2026-09-12 differs from dateModified 2026-09-11/],
     ['lastmod without a date on the page', run(valid, withLastmod('2026-09-11T00:00:00.000Z')), /is not backed by dateModified/],
     ['lastmod is not a date', run(dated, withLastmod('yesterday')), /lastmod is not a date/],
-    ['date in the future', run(valid.replace('{"name":"Example"}', '{"@type":"Article","dateModified":"2999-01-01"}'), withLastmod('2999-01-01')), /dateModified 2999-01-01 is in the future/],
+    ['date in the future', run(articlePage('"dateModified":"2999-01-01"'), withLastmod('2999-01-01')), /dateModified 2999-01-01 is in the future/],
   ];
   for (const [name, result, message] of dateCases) {
     assert.equal(result.status, 1, `${name} must fail`);
@@ -160,7 +176,7 @@ try {
     ['card without a declared size', withCard(pngStub(1200, 630), carded.replace(/<meta property="og:image:(?:width|height)"[^>]*>/g, '')), /needs og:image:width and og:image:height/],
     ['declared size differs from the file', withCard(pngStub(1200, 630), carded.replace('content="1200"', 'content="1000"')), /say 1000×630 but \/og\/index\.png is 1200×630/],
     ['twitter:image differs from og:image', withCard(pngStub(1200, 630), carded.replace(`<meta name="twitter:image" content="${cardUrl}">`, '<meta name="twitter:image" content="https://example.com/other.png">')), /twitter:image differs from og:image/],
-    ['article image file missing', run(valid.replace('{"name":"Example"}', '{"@type":"Article","image":"https://grantplan.com.ua/og/nowhere.png"}')), /Article image points to a missing file/],
+    ['article image file missing', run(articlePage('"image":"https://grantplan.com.ua/og/nowhere.png"')), /Article image points to a missing file/],
   ];
   // Two pages open to search must not share one picture; a hidden page may borrow it.
   fs.writeFileSync(cardFile, pngStub(1200, 630));
@@ -177,7 +193,7 @@ try {
     assert.equal(result.status, 1, `${name} must fail`);
     assert.match(result.stderr, message, name);
   }
-  console.log(`SEO guard: text helpers, valid fixture, ${cases.length} page regressions, ${dateCases.length} sitemap date regressions, ${imageCases.length} social image regressions and robots/sitemap regressions passed.`);
+  console.log(`SEO guard: text helpers, valid fixture, ${cases.length} page regressions, ${authorCases.length} article author regressions, ${dateCases.length} sitemap date regressions, ${imageCases.length} social image regressions and robots/sitemap regressions passed.`);
 } finally {
   // Remove only the exact directory created by mkdtemp above.
   assert.equal(path.dirname(path.resolve(dir)), path.resolve(tempRoot));

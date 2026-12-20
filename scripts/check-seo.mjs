@@ -109,6 +109,13 @@ for (const file of files(dist)) {
         }
       }
       if (item?.['@type'] === 'Article' && item.image !== undefined && (typeof item.image !== 'string' || missingAsset(item.image))) fail('Article image points to a missing file');
+      if (item?.['@type'] === 'Article') {
+        // On money and law topics search engines weigh who wrote the text: a named person
+        // with a bio page, and the same name visible under the headline (ArticleByline).
+        const author = item.author;
+        if (author?.['@type'] !== 'Person' || !author.name || !author.url) fail('Article author must be a Person with name and url');
+        else if (!/<p\b[^>]*data-article-byline/.test(html) || !html.includes(`>${author.name}</a>`)) fail('Article page must show the author byline');
+      }
       if (item?.['@type'] !== 'BreadcrumbList') continue;
       const list = item.itemListElement;
       if (!Array.isArray(list) || list.length < 2 || list.some(entry => !entry?.name || !entry?.item)) fail('BreadcrumbList needs at least two items with name and item');

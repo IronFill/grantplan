@@ -15,13 +15,15 @@ import { site } from '../data/site';
 import { ogCardPath } from '../lib/og-path.js';
 import Section from '../components/ui/Section.astro';
 import Badge from '../components/ui/Badge.astro';
+import ArticleByline from '../components/ArticleByline.astro';
+import { authorSchema } from '../data/author';
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: '10 причин, за якими відмовляють у гранті «Власна справа»',
   image: new URL(ogCardPath('/prychyny-vidmov'), site.url).href,
-  author: { '@type': 'Organization', name: 'ГрантПлан' },
+  author: authorSchema,
   publisher: {
     '@type': 'Organization',
     name: 'ГрантПлан',
@@ -49,6 +51,7 @@ const schema = {
       <p class="mt-5 text-muted text-lg">
         Перед поданням варто перевірити відповідність умовам програми, бізнес-план і супровідні документи. Нижче — 10 напрямів перевірки, які допоможуть виявити ризики. Це практичний перелік, а не рейтинг причин відмов за частотою.
       </p>
+      <ArticleByline class="mt-4" />
     </div>
   </section>
 

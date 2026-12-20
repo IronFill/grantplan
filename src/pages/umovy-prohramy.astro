@@ -16,6 +16,8 @@ import { site } from '../data/site';
 import { ogCardPath } from '../lib/og-path.js';
 import SectionHeader from '../components/ui/SectionHeader.astro';
 import Section from '../components/ui/Section.astro';
+import ArticleByline from '../components/ArticleByline.astro';
+import { authorSchema } from '../data/author';
 import Badge from '../components/ui/Badge.astro';
 import IconTile from '../components/ui/IconTile.astro';
 import TextLink from '../components/ui/TextLink.astro';
@@ -246,7 +248,7 @@ const schema = {
   datePublished: '2026-07-26',
   dateModified: '2026-11-29',
   image: new URL(ogCardPath('/umovy-prohramy'), site.url).href,
-  author: { '@type': 'Organization', name: 'ГрантПлан' },
+  author: authorSchema,
   publisher: {
     '@type': 'Organization',
     name: 'ГрантПлан',
@@ -275,7 +277,8 @@ const schema = {
         <p class="mt-5 text-muted text-lg leading-relaxed">
           Ми зібрали в одному місці те, що зараз написано на сторінках Державної служби зайнятості, Дії та в постанові Кабінету Міністрів — простою мовою і без «продажного» тону. Біля кожного розділу є посилання на першоджерело, щоб ви могли перевірити будь-яку цифру самостійно.
         </p>
-        <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+        <ArticleByline class="mt-4" />
+        <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
           <span class="inline-flex items-center gap-2">
             <Icon name="calendar-clock" size={16} class="text-ink" /> Звірено: {updated}
           </span>

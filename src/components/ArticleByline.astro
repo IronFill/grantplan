@@ -1,0 +1,14 @@
+---
+// Підпис автора під заголовком статті чи довідника. Ім'я веде на картку
+// автора на «Про нас». Дані в src/data/author.ts, звідти ж бере автора
+// розмітка Article; check:seo вимагає цей підпис на кожній сторінці з Article.
+import { author } from '../data/author';
+import { site } from '../data/site';
+import TextLink from './ui/TextLink.astro';
+
+interface Props { class?: string }
+const { class: extra } = Astro.props;
+---
+<p class:list={['text-sm text-muted', extra]} data-article-byline>
+  Автор: <TextLink href={author.href} variant="inline">{author.name}</TextLink>, {author.jobTitle} {site.brand}
+</p>

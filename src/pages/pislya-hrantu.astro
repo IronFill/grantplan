@@ -17,6 +17,8 @@ import SectionHeader from '../components/ui/SectionHeader.astro';
 import Section from '../components/ui/Section.astro';
 import IconTile from '../components/ui/IconTile.astro';
 import PageHero from '../components/ui/PageHero.astro';
+import ArticleByline from '../components/ArticleByline.astro';
+import { authorSchema } from '../data/author';
 
 const timeline = [
   {
@@ -75,7 +77,7 @@ const schema = {
   '@type': 'Article',
   headline: 'Що буде після отримання гранту «Власна справа»',
   image: new URL(ogCardPath('/pislya-hrantu'), site.url).href,
-  author: { '@type': 'Organization', name: 'ГрантПлан' },
+  author: authorSchema,
   publisher: {
     '@type': 'Organization',
     name: 'ГрантПлан',
@@ -104,6 +106,7 @@ const schema = {
       Якщо ви отримали грант за іншим порядком або раніше уклали договір, звірте строки з умовами саме вашої програми й договору.
       <a class="underline" href="https://zakon.rada.gov.ua/laws/show/738-2022-%D0%BF/print#n2440">Постанова КМУ № 738, пункти 21–23 цього Порядку</a>.
     </p>
+    <ArticleByline class="mt-4" />
   </PageHero>
 
   {/* Тіло статті: колонка тексту + липкий зміст праворуч, щоб сторінка
