@@ -1,10 +1,10 @@
 ---
-import { blogPosts } from '../data/blog';
+import { getBlogPosts } from '../lib/blog';
 import TextLink from './ui/TextLink.astro';
 interface Props { excludeSlug?: string; title?: string; level?: 2 | 3 }
 const { excludeSlug, title = 'Ціна, підготовка та наступні кроки', level = 3 } = Astro.props;
 const selectedSlugs = ['biznes-plan-dlya-grantu-tsina', 'dokumenty-dlya-konsultatsii', 'vidmova-u-granti-povtorna-zayavka'];
-const guides = blogPosts.filter(post => selectedSlugs.includes(post.slug) && post.slug !== excludeSlug);
+const guides = (await getBlogPosts()).filter(post => selectedSlugs.includes(post.slug) && post.slug !== excludeSlug);
 const Heading = level === 2 ? 'h2' : 'h3';
 ---
 {guides.length > 0 && (

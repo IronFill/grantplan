@@ -7,12 +7,12 @@ import MobileCta from '../../components/MobileCta.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import ChecklistCta from '../../components/ChecklistCta.astro';
 import Icon from '../../components/Icon.astro';
-import { sortedBlogPosts } from '../../data/blog';
+import { getBlogPosts } from '../../lib/blog';
 import { site } from '../../data/site';
 import Section from '../../components/ui/Section.astro';
 import Badge from '../../components/ui/Badge.astro';
 
-const posts = sortedBlogPosts();
+const posts = await getBlogPosts();
 
 // Перелік змінюється, коли вийшла або оновилась стаття: беремо найсвіжішу дату.
 const pageSchema = {

@@ -9,12 +9,12 @@ import Services from '../components/Services.astro';
 import PlanContents from '../components/PlanContents.astro';
 import Pricing from '../components/Pricing.astro';
 import LeadForm from '../components/LeadForm.astro';
-import { blogPosts } from '../data/blog';
+import { getBlogPosts } from '../lib/blog';
 import { tiers } from '../data/pricing';
 import Section from '../components/ui/Section.astro';
 import TextLink from '../components/ui/TextLink.astro';
 import PageHero from '../components/ui/PageHero.astro';
-const preparationGuides = blogPosts.slice(0, 3);
+const preparationGuides = (await getBlogPosts()).slice(0, 3);
 const serviceQuestions = [
   { question: 'Скільки коштує підготовка бізнес-плану для гранту?', answer: `Пакет «Бізнес-план» — ${tiers.plan.label}, «Під ключ» — ${tiers.turnkey.label}. Перший аудит — безкоштовний, ${tiers.audit.term}. Остаточну ціну та обсяг роботи погоджуємо до початку підготовки.`, href: '#pricing', label: 'Порівняти пакети' },
   { question: 'За який час буде готовий бізнес-план?', answer: `Орієнтир для пакета «Бізнес-план» — ${tiers.plan.term}, для «Під ключ» — ${tiers.turnkey.term}. Для бізнес-плану відлік починається після отримання заповненої анкети та авансу. Якщо бракує вихідних даних або змінюється завдання, строк уточнюємо.`, href: '/umovy-spivpratsi-biznes-plan/', label: 'Строки та умови співпраці' },
